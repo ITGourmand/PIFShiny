@@ -133,7 +133,9 @@ textarea { display: block; width: 100%; margin-top: 1rem; font-size: .8125rem; w
 <datalist id="everyPokemon"></datalist>
 
 <script type="module">
-const repository = 'https://raw.githubusercontent.com/infinitefusion/infinitefusion-e18/releases/';
+const listsOfTheGame = 'https://raw.githubusercontent.com/infinitefusion/pif-downloadables/master/';
+const sheetsOfTheGame = 'https://raw.githubusercontent.com/infinitefusion/infinitefusion-e18/releases/Graphics/CustomBattlers/spritesheets/';
+const spritesThatTheyMiss = 'https://raw.githubusercontent.com/ITGourmand/PIFShiny/sprites/';    // .github/workflows/sprites.yml puts them there
 const firstSprite = '364.186';
 const side = 96;    // of a sprite of the game
 
@@ -551,27 +553,30 @@ function clickOnAUsualColor(event, drawing) {
 const versionsOfSprites = new Map();    // '6.299' => ['', 'a', 'b']
 const sheets = new Map();
 let lastRequest = 0;
+let lastSprite;       // the last one of the game that was shown
+let missingSprite;    // the one that was asked for after it, and not found
 
+const nameOfTheFusion = ({ head, body }) => [head, body].filter(Boolean).map((number) => pokemonOfTheGame.get(number).english).join(' + ');
 const readTheName = (name) => name.match(/^(?<numbers>(?<head>\d+)(?:\.(?<body>\d+))?)(?<letters>[a-z]*)$/)?.groups;
 
-// Nothing when the game does not have this file.
-async function fetchFromTheGame(path) {
-    const answer = await fetch(repository + path);
+// Nothing when there is no such file.
+async function fetchTheFileAt(address) {
+    const answer = await fetch(address);
     if (!answer.ok && answer.status !== 404) {
         throw new Error(`answer ${answer.status}`);
     }
     return answer.ok ? answer : undefined;
 }
 
-async function readTheSheet(path) {
-    const answer = await fetchFromTheGame(`Graphics/CustomBattlers/spritesheets/${path}`);
+async function readThePngFileAt(address) {
+    const answer = await fetchTheFileAt(address);
     return answer && library.readPng(new Uint8Array(await answer.arrayBuffer()));
 }
 
 // The sheets are large: only the last ones are kept.
 async function sheetAt(path) {
     if (!sheets.has(path)) {
-        sheets.set(path, await readTheSheet(path));
+        sheets.set(path, await readThePngFileAt(sheetsOfTheGame + path));
         if (sheets.size > 4) {
             sheets.delete(sheets.keys().next().value);
         }
@@ -592,17 +597,18 @@ function pixelsInTheSheet(sheet, place) {
 }
 
 // A sheet holds all the bodies of a head, or all the versions of a Pokemon that is not fused.
-async function pixelsOfTheSprite({ head, body, letters }) {
+async function pixelsOfTheSprite({ numbers, head, body, letters }) {
     const versionNumber = [...letters].reduce((number, letter) => 26 * number + letter.charCodeAt(0) - 96, 0);
     const [path, place] = body ? [`spritesheets_custom/${head}/${head}${letters}.png`, Number(body)] : [`spritesheets_base/${head}.png`, versionNumber];
     const sheet = await sheetAt(path);
-    return sheet && pixelsInTheSheet(sheet, place);
+    const pixels = sheet && pixelsInTheSheet(sheet, place);
+    return pixels ?? (await readThePngFileAt(`${spritesThatTheyMiss}${head}/${numbers}${letters}.png`))?.pixels;
 }
 
 const originals = new Map();    // the sprites of the Pokemon that are not fused, by their numbers
 
 async function readTheOriginalOf(number) {
-    const sheet = await readTheSheet(`spritesheets_base/${number}.png`);
+    const sheet = await readThePngFileAt(`${sheetsOfTheGame}spritesheets_base/${number}.png`);
     const pixels = sheet && pixelsInTheSheet(sheet, 0);
     originals.set(number, pixels && { width: side, height: side, pixels });
     showEverything();
@@ -624,16 +630,15 @@ function takeTheRulesOf(name) {
     drawTheRules();
 }
 
-// Says whether the game has this sprite.
+// Says whether the sprite was found.
 async function showTheSprite(name) {
     const request = ++lastRequest;
     const numbers = readTheName(name);
     const [head, body] = [pokemonOfTheGame.get(numbers.head), pokemonOfTheGame.get(numbers.body)];
-    const title = `${head.english}${body ? ` + ${body.english}` : ''}`;
     element('spriteHead').value = head.english;
     element('spriteBody').value = body?.english ?? '';
     showTheVersions(name);
-    show(`Loading ${title}…`);
+    show(`Loading ${nameOfTheFusion(numbers)}…`);
     if (body) {
         [head, body].forEach(originalOf);    // asks for them now, so that they come with the sprite
     }
@@ -650,15 +655,32 @@ async function showTheSprite(name) {
         return true;
     }
     if (!pixels) {
-        show(`The game has no sprite of ${title} yet (${name}.png).`);
+        missingSprite = name;
+        sayWhichSpriteIsMissing();
         return false;
     }
+    lastSprite = name;
+    missingSprite = undefined;
     takeTheRulesOf(name);
     picture = { name, width: side, height: side, pixels };
     history.replaceState(null, '', `#${name}`);
     show('');
     showEverything();
     return true;
+}
+
+// The game has the sprites of its list. The list comes a little after the first sprite.
+function sayWhichSpriteIsMissing() {
+    const { numbers, letters, head, body } = readTheName(missingSprite);
+    if (versionsOfSprites.size > 0 && !versionsOfSprites.get(numbers)?.includes(letters)) {
+        show(`The game has no sprite of ${nameOfTheFusion({ head, body })} yet (${missingSprite}.png).`);
+        return;
+    }
+    const itsPicture = create('a', { href: `https://fusiondex.org/sprite/pif/${missingSprite}/`, target: '_blank', textContent: 'its picture on FusionDex' });
+    show(`This page cannot read ${missingSprite}.png yet. Copy `, itsPicture, ', then paste it here.');
+    if (lastSprite && readTheName(lastSprite).numbers === numbers) {
+        showTheVersions(lastSprite);
+    }
 }
 
 function showTheVersions(name) {
@@ -683,7 +705,7 @@ function showTheChosenFusion() {
 }
 
 async function readTheListOfSprites() {
-    const lists = await Promise.all(['CUSTOM_SPRITES', 'BASE_SPRITES'].map(async (name) => (await fetchFromTheGame(`Data/sprites/${name}`))?.text() ?? ''));
+    const lists = await Promise.all(['CUSTOM_SPRITES', 'BASE_SPRITES'].map(async (name) => (await fetchTheFileAt(listsOfTheGame + name))?.text() ?? ''));
     for (const [, numbers, letters] of lists.join('\n').matchAll(/^(\d+(?:\.\d+)?)([a-z]*)\.png\r?$/gm)) {
         versionsOfSprites.set(numbers, [...versionsOfSprites.get(numbers) ?? [], letters]);
     }
@@ -697,7 +719,7 @@ function isASprite(name) {
     return Boolean(numbers && pokemonOfTheGame.has(numbers.head) && (!numbers.body || pokemonOfTheGame.has(numbers.body)));
 }
 
-// The list names a few sprites that the sheets do not have yet: another one is then tried.
+// The list can name a sprite that is nowhere yet: another one is then tried.
 async function showARandomFusion() {
     const everySprite = [...versionsOfSprites.keys()];
     let isShown = false;
@@ -723,17 +745,17 @@ async function readThePicture(file) {
     return { width: bitmap.width, height: bitmap.height, pixels: context.getImageData(0, 0, bitmap.width, bitmap.height).data };
 }
 
-// A file named like a sprite of the game, 6.299.png, brings its rules.
-async function showMyPicture(file) {
+// A picture that is named like a sprite of the game, 6.299, brings its rules.
+async function showMyPicture(file, name = file.name.replace(/\.[^.]*$/, '')) {
     ++lastRequest;
     try {
-        const name = file.name.replace(/\.[^.]*$/, '');
         picture = { name, ...await readThePicture(file) };
+        missingSprite = undefined;
         if (isASprite(name)) {
             takeTheRulesOf(name);
         }
-        const sprite = element('version').value;
-        show(`${file.name}, with the rules below. `, create('button', { type: 'button', textContent: `Back to ${sprite}`, onclick: () => showTheSprite(sprite) }));
+        const sprite = lastSprite ?? firstSprite;
+        show(`${name}, with the rules below. `, create('button', { type: 'button', textContent: `Back to ${sprite}`, onclick: () => showTheSprite(sprite) }));
         showEverything();
     } catch (error) {
         show(`${file.name} cannot be read: ${error.message}`);
@@ -791,7 +813,7 @@ document.ondrop = (event) => {
         showMyPicture(event.dataTransfer.files[0]);
     }
 };
-document.onpaste = ({ clipboardData }) => clipboardData.files[0] && showMyPicture(clipboardData.files[0]);
+document.onpaste = ({ clipboardData }) => clipboardData.files[0] && showMyPicture(clipboardData.files[0], missingSprite);    // a picture that is pasted has no name
 
 const spriteInTheAddress = () => (isASprite(location.hash.slice(1)) ? location.hash.slice(1) : undefined);
 window.onhashchange = () => spriteInTheAddress() && showTheSprite(spriteInTheAddress());
@@ -802,6 +824,9 @@ await showTheSprite(spriteToShowFirst);
 readTheListOfSprites().then(() => {
     element('random').disabled = false;
     showTheVersions(element('version').value);
+    if (missingSprite) {
+        sayWhichSpriteIsMissing();
+    }
 }, () => {});
 </script>
 </body>

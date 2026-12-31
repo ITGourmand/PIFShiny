@@ -1,0 +1,44 @@
+name: Missing sprites
+
+# The page reads the sprites in the sheets of the game on GitHub, which miss some of them. The game downloads complete
+# sheets, but their server does not let a web page read them: this workflow does it, and puts the missing sprites in the
+# branch "sprites", which holds nothing else and is written again each time.
+on:
+  schedule:
+    - cron: "17 3 5 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sprites
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sprites:
+    name: Cut them and publish them
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pillow
+      - name: The sheets of the game on GitHub
+        run: |
+          git clone --quiet --depth 1 --branch releases --filter=blob:none --sparse https://github.com/infinitefusion/infinitefusion-e18.git "$RUNNER_TEMP/game"
+          git -C "$RUNNER_TEMP/game" sparse-checkout set Graphics/CustomBattlers/spritesheets
+      - name: The sprites that they miss
+        run: python .github/scripts/missing-sprites.py "$RUNNER_TEMP/game/Graphics/CustomBattlers/spritesheets" "$RUNNER_TEMP/sprites"
+      - name: The branch "sprites"
+        run: |
+          git switch --quiet --orphan sprites
+          cp -R "$RUNNER_TEMP/sprites/." .
+          echo "The sprites that the sheets of Pokémon Infinite Fusion miss on GitHub. They belong to their artists: see the [credits](https://infinitefusion.net/customsprites/Sprite_Credits.csv)." > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit --quiet -m "The sprites that the sheets of the game miss"
+          git push --force origin sprites

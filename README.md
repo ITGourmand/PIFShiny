@@ -111,5 +111,7 @@ GitHub Pages is on (Settings > Pages > Source: GitHub Actions), and every releas
 The project follows [ITGourmand/.Template](https://github.com/ITGourmand/.Template), whose README describes the options of the
 Makefile, the CI and the releases.
 
-The sprites are not in this repository: the page loads them from
-[the one of the game](https://github.com/infinitefusion/infinitefusion-e18), and they belong to their artists.
+The page loads the sprites, which belong to their artists, from
+[the repository of the game](https://github.com/infinitefusion/infinitefusion-e18). Those that it misses come from the branch
+`sprites` of this one, which Actions > Missing sprites > Run workflow makes, then makes again each month. The picture of a
+sprite that is nowhere can be pasted.

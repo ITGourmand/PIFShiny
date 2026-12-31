@@ -1,0 +1,1540 @@
+number_in_the_game,name_in_the_game,english,french
+1,BULBASAUR,Bulbasaur,Bulbizarre
+2,IVYSAUR,Ivysaur,Herbizarre
+3,VENUSAUR,Venusaur,Florizarre
+4,CHARMANDER,Charmander,Salamèche
+5,CHARMELEON,Charmeleon,Reptincel
+6,CHARIZARD,Charizard,Dracaufeu
+7,SQUIRTLE,Squirtle,Carapuce
+8,WARTORTLE,Wartortle,Carabaffe
+9,BLASTOISE,Blastoise,Tortank
+10,CATERPIE,Caterpie,Chenipan
+11,METAPOD,Metapod,Chrysacier
+12,BUTTERFREE,Butterfree,Papilusion
+13,WEEDLE,Weedle,Aspicot
+14,KAKUNA,Kakuna,Coconfort
+15,BEEDRILL,Beedrill,Dardargnan
+16,PIDGEY,Pidgey,Roucool
+17,PIDGEOTTO,Pidgeotto,Roucoups
+18,PIDGEOT,Pidgeot,Roucarnage
+19,RATTATA,Rattata,Rattata
+20,RATICATE,Raticate,Rattatac
+21,SPEAROW,Spearow,Piafabec
+22,FEAROW,Fearow,Rapasdepic
+23,EKANS,Ekans,Abo
+24,ARBOK,Arbok,Arbok
+25,PIKACHU,Pikachu,Pikachu
+26,RAICHU,Raichu,Raichu
+27,SANDSHREW,Sandshrew,Sabelette
+28,SANDSLASH,Sandslash,Sablaireau
+29,NIDORANfE,Nidoran♀,Nidoran♀
+30,NIDORINA,Nidorina,Nidorina
+31,NIDOQUEEN,Nidoqueen,Nidoqueen
+32,NIDORANmA,Nidoran♂,Nidoran♂
+33,NIDORINO,Nidorino,Nidorino
+34,NIDOKING,Nidoking,Nidoking
+35,CLEFAIRY,Clefairy,Mélofée
+36,CLEFABLE,Clefable,Mélodelfe
+37,VULPIX,Vulpix,Goupix
+38,NINETALES,Ninetales,Feunard
+39,JIGGLYPUFF,Jigglypuff,Rondoudou
+40,WIGGLYTUFF,Wigglytuff,Grodoudou
+41,ZUBAT,Zubat,Nosferapti
+42,GOLBAT,Golbat,Nosferalto
+43,ODDISH,Oddish,Mystherbe
+44,GLOOM,Gloom,Ortide
+45,VILEPLUME,Vileplume,Rafflesia
+46,PARAS,Paras,Paras
+47,PARASECT,Parasect,Parasect
+48,VENONAT,Venonat,Mimitoss
+49,VENOMOTH,Venomoth,Aéromite
+50,DIGLETT,Diglett,Taupiqueur
+51,DUGTRIO,Dugtrio,Triopikeur
+52,MEOWTH,Meowth,Miaouss
+53,PERSIAN,Persian,Persian
+54,PSYDUCK,Psyduck,Psykokwak
+55,GOLDUCK,Golduck,Akwakwak
+56,MANKEY,Mankey,Férosinge
+57,PRIMEAPE,Primeape,Colossinge
+58,GROWLITHE,Growlithe,Caninos
+59,ARCANINE,Arcanine,Arcanin
+60,POLIWAG,Poliwag,Ptitard
+61,POLIWHIRL,Poliwhirl,Têtarte
+62,POLIWRATH,Poliwrath,Tartard
+63,ABRA,Abra,Abra
+64,KADABRA,Kadabra,Kadabra
+65,ALAKAZAM,Alakazam,Alakazam
+66,MACHOP,Machop,Machoc
+67,MACHOKE,Machoke,Machopeur
+68,MACHAMP,Machamp,Mackogneur
+69,BELLSPROUT,Bellsprout,Chétiflor
+70,WEEPINBELL,Weepinbell,Boustiflor
+71,VICTREEBEL,Victreebel,Empiflor
+72,TENTACOOL,Tentacool,Tentacool
+73,TENTACRUEL,Tentacruel,Tentacruel
+74,GEODUDE,Geodude,Racaillou
+75,GRAVELER,Graveler,Gravalanch
+76,GOLEM,Golem,Grolem
+77,PONYTA,Ponyta,Ponyta
+78,RAPIDASH,Rapidash,Galopa
+79,SLOWPOKE,Slowpoke,Ramoloss
+80,SLOWBRO,Slowbro,Flagadoss
+81,MAGNEMITE,Magnemite,Magnéti
+82,MAGNETON,Magneton,Magnéton
+83,FARFETCHD,Farfetch'd,Canarticho
+84,DODUO,Doduo,Doduo
+85,DODRIO,Dodrio,Dodrio
+86,SEEL,Seel,Otaria
+87,DEWGONG,Dewgong,Lamantine
+88,GRIMER,Grimer,Tadmorv
+89,MUK,Muk,Grotadmorv
+90,SHELLDER,Shellder,Kokiyas
+91,CLOYSTER,Cloyster,Crustabri
+92,GASTLY,Gastly,Fantominus
+93,HAUNTER,Haunter,Spectrum
+94,GENGAR,Gengar,Ectoplasma
+95,ONIX,Onix,Onix
+96,DROWZEE,Drowzee,Soporifik
+97,HYPNO,Hypno,Hypnomade
+98,KRABBY,Krabby,Krabby
+99,KINGLER,Kingler,Krabboss
+100,VOLTORB,Voltorb,Voltorbe
+101,ELECTRODE,Electrode,Électrode
+102,EXEGGCUTE,Exeggcute,Noeunoeuf
+103,EXEGGUTOR,Exeggutor,Noadkoko
+104,CUBONE,Cubone,Osselait
+105,MAROWAK,Marowak,Ossatueur
+106,HITMONLEE,Hitmonlee,Kicklee
+107,HITMONCHAN,Hitmonchan,Tygnon
+108,LICKITUNG,Lickitung,Excelangue
+109,KOFFING,Koffing,Smogo
+110,WEEZING,Weezing,Smogogo
+111,RHYHORN,Rhyhorn,Rhinocorne
+112,RHYDON,Rhydon,Rhinoféros
+113,CHANSEY,Chansey,Leveinard
+114,TANGELA,Tangela,Saquedeneu
+115,KANGASKHAN,Kangaskhan,Kangourex
+116,HORSEA,Horsea,Hypotrempe
+117,SEADRA,Seadra,Hypocéan
+118,GOLDEEN,Goldeen,Poissirène
+119,SEAKING,Seaking,Poissoroy
+120,STARYU,Staryu,Stari
+121,STARMIE,Starmie,Staross
+122,MRMIME,Mr. Mime,M. Mime
+123,SCYTHER,Scyther,Insécateur
+124,JYNX,Jynx,Lippoutou
+125,ELECTABUZZ,Electabuzz,Élektek
+126,MAGMAR,Magmar,Magmar
+127,PINSIR,Pinsir,Scarabrute
+128,TAUROS,Tauros,Tauros
+129,MAGIKARP,Magikarp,Magicarpe
+130,GYARADOS,Gyarados,Léviator
+131,LAPRAS,Lapras,Lokhlass
+132,DITTO,Ditto,Métamorph
+133,EEVEE,Eevee,Évoli
+134,VAPOREON,Vaporeon,Aquali
+135,JOLTEON,Jolteon,Voltali
+136,FLAREON,Flareon,Pyroli
+137,PORYGON,Porygon,Porygon
+138,OMANYTE,Omanyte,Amonita
+139,OMASTAR,Omastar,Amonistar
+140,KABUTO,Kabuto,Kabuto
+141,KABUTOPS,Kabutops,Kabutops
+142,AERODACTYL,Aerodactyl,Ptéra
+143,SNORLAX,Snorlax,Ronflex
+144,ARTICUNO,Articuno,Artikodin
+145,ZAPDOS,Zapdos,Électhor
+146,MOLTRES,Moltres,Sulfura
+147,DRATINI,Dratini,Minidraco
+148,DRAGONAIR,Dragonair,Draco
+149,DRAGONITE,Dragonite,Dracolosse
+150,MEWTWO,Mewtwo,Mewtwo
+151,MEW,Mew,Mew
+152,CHIKORITA,Chikorita,Germignon
+153,BAYLEEF,Bayleef,Macronium
+154,MEGANIUM,Meganium,Méganium
+155,CYNDAQUIL,Cyndaquil,Héricendre
+156,QUILAVA,Quilava,Feurisson
+157,TYPHLOSION,Typhlosion,Typhlosion
+158,TOTODILE,Totodile,Kaiminus
+159,CROCONAW,Croconaw,Crocrodil
+160,FERALIGATR,Feraligatr,Aligatueur
+161,SENTRET,Sentret,Fouinette
+162,FURRET,Furret,Fouinar
+163,HOOTHOOT,Hoothoot,Hoothoot
+164,NOCTOWL,Noctowl,Noarfang
+165,LEDYBA,Ledyba,Coxy
+166,LEDIAN,Ledian,Coxyclaque
+167,SPINARAK,Spinarak,Mimigal
+168,ARIADOS,Ariados,Migalos
+169,CROBAT,Crobat,Nostenfer
+170,CHINCHOU,Chinchou,Loupio
+171,LANTURN,Lanturn,Lanturn
+172,PICHU,Pichu,Pichu
+173,CLEFFA,Cleffa,Mélo
+174,IGGLYBUFF,Igglybuff,Toudoudou
+175,TOGEPI,Togepi,Togepi
+176,TOGETIC,Togetic,Togetic
+177,NATU,Natu,Natu
+178,XATU,Xatu,Xatu
+179,MAREEP,Mareep,Wattouat
+180,FLAAFFY,Flaaffy,Lainergie
+181,AMPHAROS,Ampharos,Pharamp
+182,BELLOSSOM,Bellossom,Joliflor
+183,MARILL,Marill,Marill
+184,AZUMARILL,Azumarill,Azumarill
+185,SUDOWOODO,Sudowoodo,Simularbre
+186,POLITOED,Politoed,Tarpaud
+187,HOPPIP,Hoppip,Granivol
+188,SKIPLOOM,Skiploom,Floravol
+189,JUMPLUFF,Jumpluff,Cotovol
+190,AIPOM,Aipom,Capumain
+191,SUNKERN,Sunkern,Tournegrin
+192,SUNFLORA,Sunflora,Héliatronc
+193,YANMA,Yanma,Yanma
+194,WOOPER,Wooper,Axoloto
+195,QUAGSIRE,Quagsire,Maraiste
+196,ESPEON,Espeon,Mentali
+197,UMBREON,Umbreon,Noctali
+198,MURKROW,Murkrow,Cornèbre
+199,SLOWKING,Slowking,Roigada
+200,MISDREAVUS,Misdreavus,Feuforêve
+201,UNOWN,Unown,Zarbi
+202,WOBBUFFET,Wobbuffet,Qulbutoké
+203,GIRAFARIG,Girafarig,Girafarig
+204,PINECO,Pineco,Pomdepik
+205,FORRETRESS,Forretress,Foretress
+206,DUNSPARCE,Dunsparce,Insolourdo
+207,GLIGAR,Gligar,Scorplane
+208,STEELIX,Steelix,Steelix
+209,SNUBBULL,Snubbull,Snubbull
+210,GRANBULL,Granbull,Granbull
+211,QWILFISH,Qwilfish,Qwilfish
+212,SCIZOR,Scizor,Cizayox
+213,SHUCKLE,Shuckle,Caratroc
+214,HERACROSS,Heracross,Scarhino
+215,SNEASEL,Sneasel,Farfuret
+216,TEDDIURSA,Teddiursa,Teddiursa
+217,URSARING,Ursaring,Ursaring
+218,SLUGMA,Slugma,Limagma
+219,MAGCARGO,Magcargo,Volcaropod
+220,SWINUB,Swinub,Marcacrin
+221,PILOSWINE,Piloswine,Cochignon
+222,CORSOLA,Corsola,Corayon
+223,REMORAID,Remoraid,Rémoraid
+224,OCTILLERY,Octillery,Octillery
+225,DELIBIRD,Delibird,Cadoizo
+226,MANTINE,Mantine,Démanta
+227,SKARMORY,Skarmory,Airmure
+228,HOUNDOUR,Houndour,Malosse
+229,HOUNDOOM,Houndoom,Démolosse
+230,KINGDRA,Kingdra,Hyporoi
+231,PHANPY,Phanpy,Phanpy
+232,DONPHAN,Donphan,Donphan
+233,PORYGON2,Porygon2,Porygon2
+234,STANTLER,Stantler,Cerfrousse
+235,SMEARGLE,Smeargle,Queulorior
+236,TYROGUE,Tyrogue,Debugant
+237,HITMONTOP,Hitmontop,Kapoera
+238,SMOOCHUM,Smoochum,Lippouti
+239,ELEKID,Elekid,Élekid
+240,MAGBY,Magby,Magby
+241,MILTANK,Miltank,Écrémeuh
+242,BLISSEY,Blissey,Leuphorie
+243,RAIKOU,Raikou,Raikou
+244,ENTEI,Entei,Entei
+245,SUICUNE,Suicune,Suicune
+246,LARVITAR,Larvitar,Embrylex
+247,PUPITAR,Pupitar,Ymphect
+248,TYRANITAR,Tyranitar,Tyranocif
+249,LUGIA,Lugia,Lugia
+250,HOOH,Ho-Oh,Ho-Oh
+251,CELEBI,Celebi,Celebi
+252,AZURILL,Azurill,Azurill
+253,WYNAUT,Wynaut,Okéoké
+254,AMBIPOM,Ambipom,Capidextre
+255,MISMAGIUS,Mismagius,Magirêve
+256,HONCHKROW,Honchkrow,Corboss
+257,BONSLY,Bonsly,Manzaï
+258,MIMEJR,Mime Jr.,Mime Jr.
+259,HAPPINY,Happiny,Ptiravi
+260,MUNCHLAX,Munchlax,Goinfrex
+261,MANTYKE,Mantyke,Babimanta
+262,WEAVILE,Weavile,Dimoret
+263,MAGNEZONE,Magnezone,Magnézone
+264,LICKILICKY,Lickilicky,Coudlangue
+265,RHYPERIOR,Rhyperior,Rhinastoc
+266,TANGROWTH,Tangrowth,Bouldeneu
+267,ELECTIVIRE,Electivire,Élekable
+268,MAGMORTAR,Magmortar,Maganon
+269,TOGEKISS,Togekiss,Togekiss
+270,YANMEGA,Yanmega,Yanmega
+271,LEAFEON,Leafeon,Phyllali
+272,GLACEON,Glaceon,Givrali
+273,GLISCOR,Gliscor,Scorvol
+274,MAMOSWINE,Mamoswine,Mammochon
+275,PORYGONZ,Porygon-Z,Porygon-Z
+276,TREECKO,Treecko,Arcko
+277,GROVYLE,Grovyle,Massko
+278,SCEPTILE,Sceptile,Jungko
+279,TORCHIC,Torchic,Poussifeu
+280,COMBUSKEN,Combusken,Galifeu
+281,BLAZIKEN,Blaziken,Braségali
+282,MUDKIP,Mudkip,Gobou
+283,MARSHTOMP,Marshtomp,Flobio
+284,SWAMPERT,Swampert,Laggron
+285,RALTS,Ralts,Tarsal
+286,KIRLIA,Kirlia,Kirlia
+287,GARDEVOIR,Gardevoir,Gardevoir
+288,GALLADE,Gallade,Gallame
+289,SHEDINJA,Shedinja,Munja
+290,KECLEON,Kecleon,Kecleon
+291,BELDUM,Beldum,Terhal
+292,METANG,Metang,Métang
+293,METAGROSS,Metagross,Métalosse
+294,BIDOOF,Bidoof,Keunotor
+295,SPIRITOMB,Spiritomb,Spiritomb
+296,LUCARIO,Lucario,Lucario
+297,GIBLE,Gible,Griknot
+298,GABITE,Gabite,Carmache
+299,GARCHOMP,Garchomp,Carchacrok
+300,MAWILE,Mawile,Mysdibule
+301,LILEEP,Lileep,Lilia
+302,CRADILY,Cradily,Vacilys
+303,ANORITH,Anorith,Anorith
+304,ARMALDO,Armaldo,Armaldo
+305,CRANIDOS,Cranidos,Kranidos
+306,RAMPARDOS,Rampardos,Charkos
+307,SHIELDON,Shieldon,Dinoclier
+308,BASTIODON,Bastiodon,Bastiodon
+309,SLAKING,Slaking,Monaflèmit
+310,ABSOL,Absol,Absol
+311,DUSKULL,Duskull,Skelénox
+312,DUSCLOPS,Dusclops,Téraclope
+313,DUSKNOIR,Dusknoir,Noctunoir
+314,WAILORD,Wailord,Wailord
+315,ARCEUS,Arceus,Arceus
+316,TURTWIG,Turtwig,Tortipouss
+317,GROTLE,Grotle,Boskara
+318,TORTERRA,Torterra,Torterra
+319,CHIMCHAR,Chimchar,Ouisticram
+320,MONFERNO,Monferno,Chimpenfeu
+321,INFERNAPE,Infernape,Simiabraz
+322,PIPLUP,Piplup,Tiplouf
+323,PRINPLUP,Prinplup,Prinplouf
+324,EMPOLEON,Empoleon,Pingoléon
+325,NOSEPASS,Nosepass,Tarinor
+326,PROBOPASS,Probopass,Tarinorme
+327,HONEDGE,Honedge,Monorpale
+328,DOUBLADE,Doublade,Dimoclès
+329,AEGISLASH,Aegislash,Exagide
+330,PAWNIARD,Pawniard,Scalpion
+331,BISHARP,Bisharp,Scalproie
+332,LUXRAY,Luxray,Luxray
+333,AGGRON,Aggron,Galeking
+334,FLYGON,Flygon,Libégon
+335,MILOTIC,Milotic,Milobellus
+336,SALAMENCE,Salamence,Drattak
+337,KLINKLANG,Klinklang,Cliticlic
+338,ZOROARK,Zoroark,Zoroark
+339,SYLVEON,Sylveon,Nymphali
+340,KYOGRE,Kyogre,Kyogre
+341,GROUDON,Groudon,Groudon
+342,RAYQUAZA,Rayquaza,Rayquaza
+343,DIALGA,Dialga,Dialga
+344,PALKIA,Palkia,Palkia
+345,GIRATINA,Giratina,Giratina
+346,REGIGIGAS,Regigigas,Regigigas
+347,DARKRAI,Darkrai,Darkrai
+348,GENESECT,Genesect,Genesect
+349,RESHIRAM,Reshiram,Reshiram
+350,ZEKROM,Zekrom,Zekrom
+351,KYUREM,Kyurem,Kyurem
+352,ROSERADE,Roserade,Roserade
+353,DRIFBLIM,Drifblim,Grodrive
+354,LOPUNNY,Lopunny,Lockpin
+355,BRELOOM,Breloom,Chapignon
+356,NINJASK,Ninjask,Ninjask
+357,BANETTE,Banette,Branette
+358,ROTOM,Rotom,Motisma
+359,REUNICLUS,Reuniclus,Symbios
+360,WHIMSICOTT,Whimsicott,Farfaduvet
+361,KROOKODILE,Krookodile,Crocorible
+362,COFAGRIGUS,Cofagrigus,Tutankafer
+363,GALVANTULA,Galvantula,Mygavolt
+364,FERROTHORN,Ferrothorn,Noacier
+365,LITWICK,Litwick,Funécire
+366,LAMPENT,Lampent,Mélancolux
+367,CHANDELURE,Chandelure,Lugulabre
+368,HAXORUS,Haxorus,Tranchodon
+369,GOLURK,Golurk,Golemastoc
+370,PYUKUMUKU,Pyukumuku,Concombaffe
+371,KLEFKI,Klefki,Trousselin
+372,TALONFLAME,Talonflame,Flambusard
+373,MIMIKYU,Mimikyu,Mimiqui
+374,VOLCARONA,Volcarona,Pyrax
+375,DEINO,Deino,Solochi
+376,ZWEILOUS,Zweilous,Diamat
+377,HYDREIGON,Hydreigon,Trioxhydre
+378,LATIAS,Latias,Latias
+379,LATIOS,Latios,Latios
+380,DEOXYS,Deoxys,Deoxys
+381,JIRACHI,Jirachi,Jirachi
+382,NINCADA,Nincada,Ningale
+383,BIBAREL,Bibarel,Castorno
+384,RIOLU,Riolu,Riolu
+385,SLAKOTH,Slakoth,Parecool
+386,VIGOROTH,Vigoroth,Vigoroth
+387,WAILMER,Wailmer,Wailmer
+388,SHINX,Shinx,Lixy
+389,LUXIO,Luxio,Luxio
+390,ARON,Aron,Galekid
+391,LAIRON,Lairon,Galegon
+392,TRAPINCH,Trapinch,Kraknoix
+393,VIBRAVA,Vibrava,Vibraninf
+394,FEEBAS,Feebas,Barpau
+395,BAGON,Bagon,Draby
+396,SHELGON,Shelgon,Drackhaus
+397,KLINK,Klink,Tic
+398,KLANG,Klang,Clic
+399,ZORUA,Zorua,Zorua
+400,BUDEW,Budew,Rozbouton
+401,ROSELIA,Roselia,Rosélia
+402,DRIFLOON,Drifloon,Baudrive
+403,BUNEARY,Buneary,Laporeille
+404,SHROOMISH,Shroomish,Balignon
+405,SHUPPET,Shuppet,Polichombr
+406,SOLOSIS,Solosis,Nucléos
+407,DUOSION,Duosion,Méios
+408,COTTONEE,Cottonee,Doudouvet
+409,SANDILE,Sandile,Mascaïman
+410,KROKOROK,Krokorok,Escroco
+411,YAMASK,Yamask,Tutafeh
+412,JOLTIK,Joltik,Statitik
+413,FERROSEED,Ferroseed,Grindur
+414,AXEW,Axew,Coupenotte
+415,FRAXURE,Fraxure,Incisache
+416,GOLETT,Golett,Gringolem
+417,FLETCHLING,Fletchling,Passerouge
+418,FLETCHINDER,Fletchinder,Braisillon
+419,LARVESTA,Larvesta,Pyronille
+420,STUNFISK,Stunfisk,Limonde
+421,SABLEYE,Sableye,Ténéfix
+422,VENIPEDE,Venipede,Venipatte
+423,WHIRLIPEDE,Whirlipede,Scobolide
+424,SCOLIPEDE,Scolipede,Brutapode
+425,TYRUNT,Tyrunt,Ptyranidur
+426,TYRANTRUM,Tyrantrum,Rexillius
+427,SNORUNT,Snorunt,Stalgamin
+428,GLALIE,Glalie,Oniglali
+429,FROSLASS,Froslass,Momartik
+430,ORICORIO_1,Oricorio Baile,Plumeline Flamenco
+431,ORICORIO_2,Oricorio Pom-Pom,Plumeline Pom-Pom
+432,ORICORIO_3,Oricorio Pa'u,Plumeline Hula
+433,ORICORIO_4,Oricorio Sensu,Plumeline Buyō
+434,TRUBBISH,Trubbish,Miamiasme
+435,GARBODOR,Garbodor,Miasmax
+436,CARVANHA,Carvanha,Carvanha
+437,SHARPEDO,Sharpedo,Sharpedo
+438,PHANTUMP,Phantump,Brocélôme
+439,TREVENANT,Trevenant,Desséliande
+440,NOIBAT,Noibat,Sonistrelle
+441,NOIVERN,Noivern,Bruyverne
+442,SWABLU,Swablu,Tylton
+443,ALTARIA,Altaria,Altaria
+444,GOOMY,Goomy,Mucuscule
+445,SLIGGOO,Sliggoo,Colimucus
+446,GOODRA,Goodra,Muplodocus
+447,REGIROCK,Regirock,Regirock
+448,REGICE,Regice,Regice
+449,REGISTEEL,Registeel,Registeel
+450,NECROZMA,Necrozma,Necrozma
+451,STUFFUL,Stufful,Nounourson
+452,BEWEAR,Bewear,Chelours
+453,DHELMISE,Dhelmise,Sinistrail
+454,MAREANIE,Mareanie,Vorastérie
+455,TOXAPEX,Toxapex,Prédastérie
+456,HAWLUCHA,Hawlucha,Brutalibré
+457,CACNEA,Cacnea,Cacnea
+458,CACTURNE,Cacturne,Cacturne
+459,SANDYGAST,Sandygast,Bacabouh
+460,PALOSSAND,Palossand,Trépassable
+461,AMAURA,Amaura,Amagara
+462,AURORUS,Aurorus,Dragmara
+463,ROCKRUFF,Rockruff,Rocabot
+464,LYCANROC_D,Lycanroc Midday,Lougaroc Diurne
+465,LYCANROC_N,Lycanroc Midnight,Lougaroc Nocturne
+466,MELOETTA_A,Meloetta Aria,Meloetta Chant
+467,MELOETTA_P,Meloetta Pirouette,Meloetta Danse
+468,CRESSELIA,Cresselia,Cresselia
+469,BRUXISH,Bruxish,Denticrisse
+470,U_NECROZMA,Ultra Necrozma,Ultra-Necrozma
+471,JANGMOO,Jangmo-o,Bébécaille
+472,HAKAMOO,Hakamo-o,Écaïd
+473,KOMMOO,Kommo-o,Ékaïser
+474,WIMPOD,Wimpod,Sovkipou
+475,GOLISOPOD,Golisopod,Sarmuraï
+476,FOMANTIS,Fomantis,Mimantis
+477,LURANTIS,Lurantis,Floramantis
+478,CARBINK,Carbink,Strassie
+479,CHESPIN,Chespin,Marisson
+480,QUILLADIN,Quilladin,Boguérisse
+481,CHESNAUGHT,Chesnaught,Blindépique
+482,FENNEKIN,Fennekin,Feunnec
+483,BRAIXEN,Braixen,Roussil
+484,DELPHOX,Delphox,Goupelin
+485,FROAKIE,Froakie,Grenousse
+486,FROGADIER,Frogadier,Croâporal
+487,GRENINJA,Greninja,Amphinobi
+488,TORKOAL,Torkoal,Chartor
+489,PUMPKABOO,Pumpkaboo,Pitrouille
+490,GOURGEIST,Gourgeist,Banshitrouye
+491,SWIRLIX,Swirlix,Sucroquin
+492,SLURPUFF,Slurpuff,Cupcanaille
+493,SCRAGGY,Scraggy,Baggiguane
+494,SCRAFTY,Scrafty,Baggaïd
+495,LOTAD,Lotad,Nénupiot
+496,LOMBRE,Lombre,Lombre
+497,LUDICOLO,Ludicolo,Ludicolo
+498,MINIOR_M,Minior Meteor,Météno Météore
+499,MINIOR_C,Minior Core,Météno Noyau
+500,DIANCIE,Diancie,Diancie
+501,LUVDISC,Luvdisc,Lovdisc
+502,POOCHYENA,Poochyena,Medhyèna
+503,MIGHTYENA,Mightyena,Grahyèna
+504,ZIGZAGOON,Zigzagoon,Zigzaton
+505,LINOONE,Linoone,Linéon
+506,WURMPLE,Wurmple,Chenipotte
+507,SILCOON,Silcoon,Armulys
+508,BEAUTIFLY,Beautifly,Charmillon
+509,CASCOON,Cascoon,Blindalys
+510,DUSTOX,Dustox,Papinox
+511,SEEDOT,Seedot,Grainipiot
+512,NUZLEAF,Nuzleaf,Pifeuil
+513,SHIFTRY,Shiftry,Tengalice
+514,TAILLOW,Taillow,Nirondelle
+515,SWELLOW,Swellow,Hélédelle
+516,WINGULL,Wingull,Goélise
+517,PELIPPER,Pelipper,Bekipan
+518,SURSKIT,Surskit,Arakdo
+519,MASQUERAIN,Masquerain,Maskadra
+520,WHISMUR,Whismur,Chuchmur
+521,LOUDRED,Loudred,Ramboum
+522,EXPLOUD,Exploud,Brouhabam
+523,MAKUHITA,Makuhita,Makuhita
+524,HARIYAMA,Hariyama,Hariyama
+525,SKITTY,Skitty,Skitty
+526,DELCATTY,Delcatty,Delcatty
+527,MEDITITE,Meditite,Méditikka
+528,MEDICHAM,Medicham,Charmina
+529,ELECTRIKE,Electrike,Dynavolt
+530,MANECTRIC,Manectric,Élecsprint
+531,PLUSLE,Plusle,Posipi
+532,MINUN,Minun,Négapi
+533,VOLBEAT,Volbeat,Muciole
+534,ILLUMISE,Illumise,Lumivole
+535,GULPIN,Gulpin,Gloupti
+536,SWALOT,Swalot,Avaltout
+537,NUMEL,Numel,Chamallot
+538,CAMERUPT,Camerupt,Camérupt
+539,SPOINK,Spoink,Spoink
+540,GRUMPIG,Grumpig,Groret
+541,SPINDA,Spinda,Spinda
+542,ZANGOOSE,Zangoose,Mangriff
+543,SEVIPER,Seviper,Séviper
+544,LUNATONE,Lunatone,Séléroc
+545,SOLROCK,Solrock,Solaroc
+546,BARBOACH,Barboach,Barloche
+547,WHISCASH,Whiscash,Barbicha
+548,CORPHISH,Corphish,Écrapince
+549,CRAWDAUNT,Crawdaunt,Colhomard
+550,BALTOY,Baltoy,Balbuto
+551,CLAYDOL,Claydol,Kaorine
+552,CASTFORM,Castform,Morphéo
+553,CASTFORM_SUNNY,Castform Sunny,Morphéo Solaire
+554,CASTFORM_RAINY,Castform Rainy,Morphéo Eau de Pluie
+555,CASTFORM_SNOWY,Castform Snowy,Morphéo Blizzard
+556,TROPIUS,Tropius,Tropius
+557,CHINGLING,Chingling,Korillon
+558,CHIMECHO,Chimecho,Éoko
+559,SPHEAL,Spheal,Obalie
+560,SEALEO,Sealeo,Phogleur
+561,WALREIN,Walrein,Kaimorse
+562,CLAMPERL,Clamperl,Coquiperl
+563,HUNTAIL,Huntail,Serpang
+564,GOREBYSS,Gorebyss,Rosabyss
+565,RELICANTH,Relicanth,Relicanth
+566,WOOBAT,Woobat,Chovsourir
+567,SWOOBAT,Swoobat,Rhinolove
+568,TYNAMO,Tynamo,Anchwatt
+569,EELEKTRIK,Eelektrik,Lampéroie
+570,EELEKTROSS,Eelektross,Ohmassacre
+571,SKRELP,Skrelp,Venalgue
+572,DRAGALGE,Dragalge,Kravarech
+573,SHELLOS_E,Shellos East,Sancoki Orient
+574,GASTRODON_E,Gastrodon East,Tritosor Orient
+575,SHELLOS_W,Shellos West,Sancoki Occident
+576,GASTRODON_W,Gastrodon West,Tritosor Occident
+,VENUSAUR_1,Mega Venusaur,Méga-Florizarre
+,VENUSAUR_female,Female Venusaur,Florizarre femelle
+,CHARIZARD_1,Mega Charizard X,Méga-Dracaufeu X
+,CHARIZARD_2,Mega Charizard Y,Méga-Dracaufeu Y
+,BLASTOISE_1,Mega Blastoise,Méga-Tortank
+,BUTTERFREE_female,Female Butterfree,Papilusion femelle
+,BEEDRILL_1,Mega Beedrill,Méga-Dardargnan
+,PIDGEOT_1,Mega Pidgeot,Méga-Roucarnage
+,RATTATA_1,Alolan Rattata,Rattata d'Alola
+,RATTATA_female,Female Rattata,Rattata femelle
+,RATICATE_1,Alolan Raticate,Rattatac d'Alola
+,RATICATE_female,Female Raticate,Rattatac femelle
+,PIKACHU_2,Cosplay Pikachu,Pikachu Cosplayeur
+,PIKACHU_3,Pikachu Belle,Pikachu Lady
+,PIKACHU_3_female,Cosplay Pikachu (PIKACHU_3_female),Pikachu Cosplayeur
+,PIKACHU_4,Pikachu Libre,Pikachu Catcheur
+,PIKACHU_5,Pikachu Ph.D.,Pikachu Docteur
+,PIKACHU_6,Pikachu Pop Star,Pikachu Star
+,PIKACHU_7,Pikachu Rock Star,Pikachu Rockeur
+,PIKACHU_8,Original Cap Pikachu,Pikachu Casquette Originale
+,PIKACHU_9,Hoenn Cap Pikachu,Pikachu Casquette de Hoenn
+,PIKACHU_10,Sinnoh Cap Pikachu,Pikachu Casquette de Sinnoh
+,PIKACHU_11,Unova Cap Pikachu,Pikachu Casquette d'Unys
+,PIKACHU_12,Kalos Cap Pikachu,Pikachu Casquette de Kalos
+,PIKACHU_13,Alola Cap Pikachu,Pikachu Casquette d'Alola
+,PIKACHU_14,Partner Cap Pikachu,Pikachu Casquette Partenaire
+,PIKACHU_15,World Cap Pikachu,Pikachu Casquette Monde
+,PIKACHU_16,World Cap Pikachu (PIKACHU_16),Pikachu Casquette Monde
+,PIKACHU_female,Female Pikachu,Pikachu femelle
+,RAICHU_1,Alolan Raichu,Raichu d'Alola
+,RAICHU_female,Female Raichu,Raichu femelle
+,SANDSHREW_1,Alolan Sandshrew,Sabelette d'Alola
+,SANDSLASH_1,Alolan Sandslash,Sablaireau d'Alola
+,VULPIX_1,Alolan Vulpix,Goupix d'Alola
+,NINETALES_1,Alolan Ninetales,Feunard d'Alola
+,ZUBAT_female,Female Zubat,Nosferapti femelle
+,GOLBAT_female,Female Golbat,Nosferalto femelle
+,GLOOM_female,Female Gloom,Ortide femelle
+,VILEPLUME_female,Female Vileplume,Rafflesia femelle
+,DIGLETT_1,Alolan Diglett,Taupiqueur d'Alola
+,DUGTRIO_1,Alolan Dugtrio,Triopikeur d'Alola
+,MEOWTH_1,Alolan Meowth,Miaouss d'Alola
+,MEOWTH_2,Galarian Meowth,Miaouss de Galar
+,PERSIAN_1,Alolan Persian,Persian d'Alola
+,GROWLITHE_1,Hisuian Growlithe,Caninos de Hisui
+,ARCANINE_1,Hisuian Arcanine,Arcanin de Hisui
+,KADABRA_female,Female Kadabra,Kadabra femelle
+,ALAKAZAM_1,Mega Alakazam,Méga-Alakazam
+,ALAKAZAM_female,Female Alakazam,Alakazam femelle
+,GEODUDE_1,Alolan Geodude,Racaillou d'Alola
+,GRAVELER_1,Alolan Graveler,Gravalanch d'Alola
+,GOLEM_1,Alolan Golem,Grolem d'Alola
+,PONYTA_1,Galarian Ponyta,Ponyta de Galar
+,RAPIDASH_1,Galarian Rapidash,Galopa de Galar
+,SLOWPOKE_1,Galarian Slowpoke,Ramoloss de Galar
+,SLOWBRO_1,Galarian Slowbro,Flagadoss de Galar
+,SLOWBRO_2,Mega Slowbro,Méga-Flagadoss
+,FARFETCHD_1,Galarian Farfetch'd,Canarticho de Galar
+,DODUO_female,Female Doduo,Doduo femelle
+,DODRIO_female,Female Dodrio,Dodrio femelle
+,GRIMER_1,Alolan Grimer,Tadmorv d'Alola
+,MUK_1,Alolan Muk,Grotadmorv d'Alola
+,GENGAR_1,Mega Gengar,Méga-Ectoplasma
+,HYPNO_female,Female Hypno,Hypnomade femelle
+,VOLTORB_1,Hisuian Voltorb,Voltorbe de Hisui
+,ELECTRODE_1,Hisuian Electrode,Électrode de Hisui
+,EXEGGUTOR_1,Alolan Exeggutor,Noadkoko d'Alola
+,MAROWAK_1,Alolan Marowak,Ossatueur d'Alola
+,WEEZING_1,Galarian Weezing,Smogogo de Galar
+,RHYHORN_female,Female Rhyhorn,Rhinocorne femelle
+,RHYDON_female,Female Rhydon,Rhinoféros femelle
+,KANGASKHAN_1,Mega Kangaskhan,Méga-Kangourex
+,GOLDEEN_female,Female Goldeen,Poissirène femelle
+,SEAKING_female,Female Seaking,Poissoroy femelle
+,MRMIME_1,Galarian Mr. Mime,M. Mime de Galar
+,SCYTHER_female,Female Scyther,Insécateur femelle
+,PINSIR_1,Mega Pinsir,Méga-Scarabrute
+,TAUROS_1,Paldean Tauros (Combat Breed),Tauros de Paldea Race Combative
+,TAUROS_2,Paldean Tauros (Blaze Breed),Tauros de Paldea Race Flamboyante
+,TAUROS_3,Paldean Tauros (Aqua Breed),Tauros de Paldea Race Aquatique
+,MAGIKARP_female,Female Magikarp,Magicarpe femelle
+,GYARADOS_1,Mega Gyarados,Méga-Léviator
+,GYARADOS_female,Female Gyarados,Léviator femelle
+,AERODACTYL_1,Mega Aerodactyl,Méga-Ptéra
+,ARTICUNO_1,Galarian Articuno,Artikodin de Galar
+,ZAPDOS_1,Galarian Zapdos,Électhor de Galar
+,MOLTRES_1,Galarian Moltres,Sulfura de Galar
+,MEWTWO_1,Mega Mewtwo X,Méga-Mewtwo X
+,MEWTWO_2,Mega Mewtwo Y,Méga-Mewtwo Y
+,MEGANIUM_female,Female Meganium,Méganium femelle
+,TYPHLOSION_1,Hisuian Typhlosion,Typhlosion de Hisui
+,LEDYBA_female,Female Ledyba,Coxy femelle
+,LEDIAN_female,Female Ledian,Coxyclaque femelle
+,XATU_female,Female Xatu,Xatu femelle
+,AMPHAROS_1,Mega Ampharos,Méga-Pharamp
+,SUDOWOODO_female,Female Sudowoodo,Simularbre femelle
+,POLITOED_female,Female Politoed,Tarpaud femelle
+,AIPOM_female,Female Aipom,Capumain femelle
+,WOOPER_1,Paldean Wooper,Axoloto de Paldea
+,WOOPER_female,Female Wooper,Axoloto femelle
+,QUAGSIRE_female,Female Quagsire,Maraiste femelle
+,MURKROW_female,Female Murkrow,Cornèbre femelle
+,SLOWKING_1,Galarian Slowking,Roigada de Galar
+,UNOWN_1,Unown B,Zarbi B
+,UNOWN_2,Unown C,Zarbi C
+,UNOWN_3,Unown D,Zarbi D
+,UNOWN_4,Unown E,Zarbi E
+,UNOWN_5,Unown F,Zarbi F
+,UNOWN_6,Unown G,Zarbi G
+,UNOWN_7,Unown H,Zarbi H
+,UNOWN_8,Unown I,Zarbi I
+,UNOWN_9,Unown J,Zarbi J
+,UNOWN_10,Unown K,Zarbi K
+,UNOWN_11,Unown L,Zarbi L
+,UNOWN_12,Unown M,Zarbi M
+,UNOWN_13,Unown N,Zarbi N
+,UNOWN_14,Unown O,Zarbi O
+,UNOWN_15,Unown P,Zarbi P
+,UNOWN_16,Unown Q,Zarbi Q
+,UNOWN_17,Unown R,Zarbi R
+,UNOWN_18,Unown S,Zarbi S
+,UNOWN_19,Unown T,Zarbi T
+,UNOWN_20,Unown U,Zarbi U
+,UNOWN_21,Unown V,Zarbi V
+,UNOWN_22,Unown W,Zarbi W
+,UNOWN_23,Unown X,Zarbi X
+,UNOWN_24,Unown Y,Zarbi Y
+,UNOWN_25,Unown Z,Zarbi Z
+,UNOWN_26,Unown !,Zarbi !
+,UNOWN_27,Unown ?,Zarbi ?
+,WOBBUFFET_female,Female Wobbuffet,Qulbutoké femelle
+,GIRAFARIG_female,Female Girafarig,Girafarig femelle
+,GLIGAR_female,Female Gligar,Scorplane femelle
+,STEELIX_1,Mega Steelix,Méga-Steelix
+,STEELIX_female,Female Steelix,Steelix femelle
+,QWILFISH_1,Hisuian Qwilfish,Qwilfish de Hisui
+,SCIZOR_1,Mega Scizor,Méga-Cizayox
+,SCIZOR_female,Female Scizor,Cizayox femelle
+,HERACROSS_1,Mega Heracross,Méga-Scarhino
+,HERACROSS_female,Female Heracross,Scarhino femelle
+,SNEASEL_1,Hisuian Sneasel,Farfuret de Hisui
+,SNEASEL_1_female,Female Hisuian Sneasel,Farfuret de Hisui femelle
+,SNEASEL_female,Female Sneasel,Farfuret femelle
+,URSARING_female,Female Ursaring,Ursaring femelle
+,PILOSWINE_female,Female Piloswine,Cochignon femelle
+,CORSOLA_1,Galarian Corsola,Corayon de Galar
+,OCTILLERY_female,Female Octillery,Octillery femelle
+,HOUNDOOM_1,Mega Houndoom,Méga-Démolosse
+,HOUNDOOM_female,Female Houndoom,Démolosse femelle
+,DONPHAN_female,Female Donphan,Donphan femelle
+,TYRANITAR_1,Mega Tyranitar,Méga-Tyranocif
+,SCEPTILE_1,Mega Sceptile,Méga-Jungko
+,COMBUSKEN_female,Female Combusken,Galifeu femelle
+,BLAZIKEN_1,Mega Blaziken,Méga-Braségali
+,BLAZIKEN_female,Female Blaziken,Braségali femelle
+,SWAMPERT_1,Mega Swampert,Méga-Laggron
+,ZIGZAGOON_1,Galarian Zigzagoon,Zigzaton de Galar
+,LINOONE_1,Galarian Linoone,Linéon de Galar
+,BEAUTIFLY_female,Female Beautifly,Charmillon femelle
+,DUSTOX_female,Female Dustox,Papinox femelle
+,LUDICOLO_female,Female Ludicolo,Ludicolo femelle
+,NUZLEAF_female,Female Nuzleaf,Pifeuil femelle
+,SHIFTRY_female,Female Shiftry,Tengalice femelle
+,GARDEVOIR_1,Mega Gardevoir,Méga-Gardevoir
+,SABLEYE_1,Mega Sableye,Méga-Ténéfix
+,MAWILE_1,Mega Mawile,Méga-Mysdibule
+,AGGRON_1,Mega Aggron,Méga-Galeking
+,MEDITITE_female,Female Meditite,Méditikka femelle
+,MEDICHAM_1,Mega Medicham,Méga-Charmina
+,MEDICHAM_female,Female Medicham,Charmina femelle
+,MANECTRIC_1,Mega Manectric,Méga-Élecsprint
+,ROSELIA_female,Female Roselia,Rosélia femelle
+,GULPIN_female,Female Gulpin,Gloupti femelle
+,SWALOT_female,Female Swalot,Avaltout femelle
+,SHARPEDO_1,Mega Sharpedo,Méga-Sharpedo
+,NUMEL_female,Female Numel,Chamallot femelle
+,CAMERUPT_1,Mega Camerupt,Méga-Camérupt
+,CAMERUPT_female,Female Camerupt,Camérupt femelle
+,CACTURNE_female,Female Cacturne,Cacturne femelle
+,ALTARIA_1,Mega Altaria,Méga-Altaria
+,MILOTIC_female,Female Milotic,Milobellus femelle
+,CASTFORM_1,Sunny Castform,Morphéo Solaire
+,CASTFORM_2,Rainy Castform,Morphéo Eau de Pluie
+,CASTFORM_3,Snowy Castform,Morphéo Blizzard
+,BANETTE_1,Mega Banette,Méga-Branette
+,ABSOL_1,Mega Absol,Méga-Absol
+,GLALIE_1,Mega Glalie,Méga-Oniglali
+,RELICANTH_female,Female Relicanth,Relicanth femelle
+,SALAMENCE_1,Mega Salamence,Méga-Drattak
+,METAGROSS_1,Mega Metagross,Méga-Métalosse
+,LATIAS_1,Mega Latias,Méga-Latias
+,LATIOS_1,Mega Latios,Méga-Latios
+,KYOGRE_1,Primal Kyogre,Primo-Kyogre
+,GROUDON_1,Primal Groudon,Primo-Groudon
+,RAYQUAZA_1,Mega Rayquaza,Méga-Rayquaza
+,DEOXYS_1,Attack Deoxys,Deoxys Attaque
+,DEOXYS_2,Defense Deoxys,Deoxys Défense
+,DEOXYS_3,Speed Deoxys,Deoxys Vitesse
+,STARLY,Starly,Étourmi
+,STARLY_female,Female Starly,Étourmi femelle
+,STARAVIA,Staravia,Étourvol
+,STARAVIA_female,Female Staravia,Étourvol femelle
+,STARAPTOR,Staraptor,Étouraptor
+,STARAPTOR_female,Female Staraptor,Étouraptor femelle
+,BIDOOF_female,Female Bidoof,Keunotor femelle
+,BIBAREL_female,Female Bibarel,Castorno femelle
+,KRICKETOT,Kricketot,Crikzik
+,KRICKETOT_female,Female Kricketot,Crikzik femelle
+,KRICKETUNE,Kricketune,Mélokrik
+,KRICKETUNE_female,Female Kricketune,Mélokrik femelle
+,SHINX_female,Female Shinx,Lixy femelle
+,LUXIO_female,Female Luxio,Luxio femelle
+,LUXRAY_female,Female Luxray,Luxray femelle
+,ROSERADE_female,Female Roserade,Roserade femelle
+,BURMY,Burmy,Cheniti
+,BURMY_1,Sandy Burmy,Cheniti Sable
+,BURMY_2,Trash Burmy,Cheniti Déchet
+,WORMADAM,Wormadam,Cheniselle
+,WORMADAM_1,Sandy Wormadam,Cheniselle Sable
+,WORMADAM_2,Trash Wormadam,Cheniselle Déchet
+,MOTHIM,Mothim,Papilord
+,COMBEE,Combee,Apitrini
+,COMBEE_female,Female Combee,Apitrini femelle
+,VESPIQUEN,Vespiquen,Apireine
+,PACHIRISU,Pachirisu,Pachirisu
+,PACHIRISU_female,Female Pachirisu,Pachirisu femelle
+,BUIZEL,Buizel,Mustébouée
+,FLOATZEL,Floatzel,Mustéflott
+,CHERUBI,Cherubi,Ceribou
+,CHERRIM,Cherrim,Ceriflor
+,CHERRIM_1,Sunshine Cherrim,Ceriflor Ensoleillé
+,SHELLOS_1,East Shellos,Sancoki Orient
+,GASTRODON_1,East Gastrodon,Tritosor Orient
+,AMBIPOM_female,Female Ambipom,Capidextre femelle
+,LOPUNNY_1,Mega Lopunny,Méga-Lockpin
+,GLAMEOW,Glameow,Chaglam
+,PURUGLY,Purugly,Chaffreux
+,STUNKY,Stunky,Moufouette
+,SKUNTANK,Skuntank,Moufflair
+,BRONZOR,Bronzor,Archéomire
+,BRONZONG,Bronzong,Archéodong
+,CHATOT,Chatot,Pijako
+,GIBLE_female,Female Gible,Griknot femelle
+,GABITE_female,Female Gabite,Carmache femelle
+,GARCHOMP_1,Mega Garchomp,Méga-Carchacrok
+,GARCHOMP_female,Female Garchomp,Carchacrok femelle
+,LUCARIO_1,Mega Lucario,Méga-Lucario
+,HIPPOPOTAS,Hippopotas,Hippopotas
+,HIPPOPOTAS_female,Female Hippopotas,Hippopotas femelle
+,HIPPOWDON,Hippowdon,Hippodocus
+,HIPPOWDON_female,Female Hippowdon,Hippodocus femelle
+,SKORUPI,Skorupi,Rapion
+,DRAPION,Drapion,Drascore
+,CROAGUNK,Croagunk,Cradopaud
+,CROAGUNK_female,Female Croagunk,Cradopaud femelle
+,TOXICROAK,Toxicroak,Coatox
+,TOXICROAK_female,Female Toxicroak,Coatox femelle
+,CARNIVINE,Carnivine,Vortente
+,FINNEON,Finneon,Écayon
+,FINNEON_female,Female Finneon,Écayon femelle
+,LUMINEON,Lumineon,Luminéon
+,LUMINEON_female,Female Lumineon,Luminéon femelle
+,SNOVER,Snover,Blizzi
+,SNOVER_female,Female Snover,Blizzi femelle
+,ABOMASNOW,Abomasnow,Blizzaroi
+,ABOMASNOW_1,Mega Abomasnow,Méga-Blizzaroi
+,ABOMASNOW_female,Female Abomasnow,Blizzaroi femelle
+,WEAVILE_female,Female Weavile,Dimoret femelle
+,RHYPERIOR_female,Female Rhyperior,Rhinastoc femelle
+,TANGROWTH_female,Female Tangrowth,Bouldeneu femelle
+,MAMOSWINE_female,Female Mamoswine,Mammochon femelle
+,GALLADE_1,Mega Gallade,Méga-Gallame
+,ROTOM_1,Heat Rotom,Motisma Chaleur
+,ROTOM_2,Wash Rotom,Motisma Lavage
+,ROTOM_3,Frost Rotom,Motisma Froid
+,ROTOM_4,Fan Rotom,Motisma Hélice
+,ROTOM_5,Mow Rotom,Motisma Tonte
+,UXIE,Uxie,Créhelf
+,MESPRIT,Mesprit,Créfollet
+,AZELF,Azelf,Créfadet
+,DIALGA_1,Origin Dialga,Diagla Originel
+,PALKIA_1,Origin Palkia,Palkia Originel
+,HEATRAN,Heatran,Heatran
+,GIRATINA_1,Origin Giratina,Giratina Originel
+,PHIONE,Phione,Phione
+,MANAPHY,Manaphy,Manaphy
+,SHAYMIN,Shaymin,Shaymin
+,SHAYMIN_1,Sky Shaymin,Shaymin Céleste
+,ARCEUS_1,Fighting Arceus,Arceus Combat
+,ARCEUS_2,Flying Arceus,Arceus Vol
+,ARCEUS_3,Poison Arceus,Arceus Poison
+,ARCEUS_4,Ground Arceus,Arceus Sol
+,ARCEUS_5,Rock Arceus,Arceus Roche
+,ARCEUS_6,Bug Arceus,Arceus Insecte
+,ARCEUS_7,Ghost Arceus,Arceus Spectre
+,ARCEUS_8,Steel Arceus,Arceus Acier
+,ARCEUS_10,Fire Arceus,Arceus Feu
+,ARCEUS_11,Water Arceus,Arceus Eau
+,ARCEUS_12,Grass Arceus,Arceus Plante
+,ARCEUS_13,Electric Arceus,Arceus Électrik
+,ARCEUS_14,Psychic Arceus,Arceus Psy
+,ARCEUS_15,Ice Arceus,Arceus Glace
+,ARCEUS_16,Dragon Arceus,Arceus Dragon
+,ARCEUS_17,Dark Arceus,Arceus Ténèbres
+,ARCEUS_18,Fairy Arceus,Arceus Fée
+,VICTINI,Victini,Victini
+,SNIVY,Snivy,Vipélierre
+,SERVINE,Servine,Lianaja
+,SERPERIOR,Serperior,Majaspic
+,TEPIG,Tepig,Gruikui
+,PIGNITE,Pignite,Grotichon
+,EMBOAR,Emboar,Roitiflam
+,OSHAWOTT,Oshawott,Moustillon
+,DEWOTT,Dewott,Mateloutre
+,SAMUROTT,Samurott,Clamiral
+,SAMUROTT_1,Hisuian Samurott,Clamiral de Hisui
+,PATRAT,Patrat,Ratentif
+,WATCHOG,Watchog,Miradar
+,LILLIPUP,Lillipup,Ponchiot
+,HERDIER,Herdier,Ponchien
+,STOUTLAND,Stoutland,Mastouffe
+,PURRLOIN,Purrloin,Chacripan
+,LIEPARD,Liepard,Léopardus
+,PANSAGE,Pansage,Feuillajou
+,SIMISAGE,Simisage,Feuiloutan
+,PANSEAR,Pansear,Flamajou
+,SIMISEAR,Simisear,Flamoutan
+,PANPOUR,Panpour,Flotajou
+,SIMIPOUR,Simipour,Flotoutan
+,MUNNA,Munna,Munna
+,MUSHARNA,Musharna,Mushana
+,PIDOVE,Pidove,Poichigeon
+,TRANQUILL,Tranquill,Colombeau
+,UNFEZANT,Unfezant,Déflaisan
+,UNFEZANT_female,Female Unfezant,Déflaisan femelle
+,BLITZLE,Blitzle,Zébibron
+,ZEBSTRIKA,Zebstrika,Zéblitz
+,ROGGENROLA,Roggenrola,Nodulithe
+,BOLDORE,Boldore,Géolithe
+,GIGALITH,Gigalith,Gigalithe
+,DRILBUR,Drilbur,Rototaupe
+,EXCADRILL,Excadrill,Minotaupe
+,AUDINO,Audino,Nanméouïe
+,AUDINO_1,Mega Audino,Méga-Nanméouïe
+,TIMBURR,Timburr,Charpenti
+,GURDURR,Gurdurr,Ouvrifier
+,CONKELDURR,Conkeldurr,Bétochef
+,TYMPOLE,Tympole,Tritonde
+,PALPITOAD,Palpitoad,Batracné
+,SEISMITOAD,Seismitoad,Crapustule
+,THROH,Throh,Judokrak
+,SAWK,Sawk,Karaclée
+,SEWADDLE,Sewaddle,Larveyette
+,SWADLOON,Swadloon,Couverdure
+,LEAVANNY,Leavanny,Manternel
+,PETILIL,Petilil,Chlorobule
+,LILLIGANT,Lilligant,Fragilady
+,LILLIGANT_1,Hisuian Lilligant,Fragilady de Hisui
+,BASCULIN,Basculin,Bargantua
+,BASCULIN_1,Blue-Striped Basculin,Bargantua Bleu
+,BASCULIN_2,White-Striped Basculin,Bargantua Blanc
+,DARUMAKA,Darumaka,Darumarond
+,DARUMAKA_1,Galarian Darumaka,Darumarond de Galar
+,DARUMAKA_2,Galarian Darumaka (DARUMAKA_2),Darumarond de Galar
+,DARMANITAN,Darmanitan,Darumacho
+,DARMANITAN_1,Zen Darmanitan,Darumacho Transe
+,DARMANITAN_2,Standard Galarian Darmanitan,Darumacho de Galar Normal
+,DARMANITAN_3,Zen Galarian Darmanitan,Darumacho de Galar Transe
+,MARACTUS,Maractus,Maracachi
+,DWEBBLE,Dwebble,Crabicoque
+,CRUSTLE,Crustle,Crabaraque
+,SIGILYPH,Sigilyph,Cryptéro
+,YAMASK_1,Galarian Yamask,Tutafeh de Galar
+,TIRTOUGA,Tirtouga,Carapagos
+,CARRACOSTA,Carracosta,Mégapagos
+,ARCHEN,Archen,Arkéapti
+,ARCHEOPS,Archeops,Aéroptéryx
+,ZORUA_1,Hisuian Zorua,Zorua de Hisui
+,ZOROARK_1,Hisuian Zoroark,Zoroark de Hisui
+,MINCCINO,Minccino,Chinchidou
+,CINCCINO,Cinccino,Pashmilla
+,GOTHITA,Gothita,Scrutella
+,GOTHORITA,Gothorita,Mesmérella
+,GOTHITELLE,Gothitelle,Sidérella
+,DUCKLETT,Ducklett,Couaneton
+,SWANNA,Swanna,Lakmécygne
+,VANILLITE,Vanillite,Sorbébé
+,VANILLISH,Vanillish,Sorboul
+,VANILLUXE,Vanilluxe,Sorbouboul
+,DEERLING,Deerling,Vivaldaim
+,DEERLING_1,Summer Deerling,Vivaldaim Été
+,DEERLING_2,Autumn Deerling,Vivaldaim Automne
+,DEERLING_3,Winter Deerling,Vivaldaim Hiver
+,SAWSBUCK,Sawsbuck,Haydaim
+,SAWSBUCK_1,Summer Sawsbuck,Haydaim Été
+,SAWSBUCK_2,Autumn Sawsbuck,Haydaim Automne
+,SAWSBUCK_3,Winter Sawsbuck,Haydaim Hiver
+,EMOLGA,Emolga,Emolga
+,KARRABLAST,Karrablast,Carabing
+,ESCAVALIER,Escavalier,Lançargot
+,FOONGUS,Foongus,Trompignon
+,AMOONGUSS,Amoonguss,Gaulet
+,FRILLISH,Frillish,Viskuse
+,FRILLISH_female,Female Frillish,Viskuse femelle
+,JELLICENT,Jellicent,Moyade
+,JELLICENT_female,Female Jellicent,Moyade femelle
+,ALOMOMOLA,Alomomola,Mamanbo
+,ELGYEM,Elgyem,Lewsor
+,BEHEEYEM,Beheeyem,Neitram
+,CUBCHOO,Cubchoo,Polarhume
+,BEARTIC,Beartic,Polagriffe
+,CRYOGONAL,Cryogonal,Hexagel
+,SHELMET,Shelmet,Escargaume
+,ACCELGOR,Accelgor,Limaspeed
+,STUNFISK_1,Galarian Stunfisk,Limonde de Galar
+,MIENFOO,Mienfoo,Kungfouine
+,MIENSHAO,Mienshao,Shaofouine
+,DRUDDIGON,Druddigon,Drakkarmin
+,BOUFFALANT,Bouffalant,Frison
+,RUFFLET,Rufflet,Furaiglon
+,BRAVIARY,Braviary,Gueriaigle
+,BRAVIARY_1,Hisuian Braviary,Gueriaigle de Hisui
+,VULLABY,Vullaby,Vostourno
+,MANDIBUZZ,Mandibuzz,Vaututrice
+,HEATMOR,Heatmor,Aflamanoir
+,DURANT,Durant,Fermite
+,COBALION,Cobalion,Cobaltium
+,TERRAKION,Terrakion,Terrakium
+,VIRIZION,Virizion,Viridium
+,TORNADUS,Tornadus,Boréas
+,TORNADUS_1,Therian Tornadus,Boréas Totémique
+,THUNDURUS,Thundurus,Fulguris
+,THUNDURUS_1,Therian Thundurus,Fulguris Totémique
+,LANDORUS,Landorus,Démétéros
+,LANDORUS_1,Therian Landorus,Démétéros Totémique
+,KYUREM_1,White Kyurem,Kyurem Blanc
+,KYUREM_2,Black Kyurem,Kyurem Noir
+,KYUREM_3,Overdrive White Kyurem,Kyurem Blanc surchargé
+,KYUREM_4,Overdrive Black Kyurem,Kyurem Noir surchargé
+,KELDEO,Keldeo,Keldeo
+,KELDEO_1,Resolute Keldeo,Keldeo Décidé
+,MELOETTA_1,Pirouette Meloetta,Meloetta Danse
+,GENESECT_1,Shock Genesect,Genesect Choc
+,GENESECT_2,Burn Genesect,Genesect Pyro
+,GENESECT_3,Chill Genesect,Genesect Cryo
+,GENESECT_4,Douse Genesect,Genesect Aqua
+,GRENINJA_2,Ash's Greninja,Amphinobi Forme Sacha
+,BUNNELBY,Bunnelby,Sapereau
+,DIGGERSBY,Diggersby,Excavarenne
+,SCATTERBUG,Scatterbug,Lépidonille
+,SPEWPA,Spewpa,Pérégrain
+,VIVILLON,Vivillon,Prismillon
+,VIVILLON_1,Continental Vivillon,Prismillon Continent
+,VIVILLON_2,Elegant Vivillon,Prismillon Monarchie
+,VIVILLON_3,Garden Vivillon,Prismillon Verdure
+,VIVILLON_4,High Plains Vivillon,Prismillon Sécheresse
+,VIVILLON_5,Icy Snow Vivillon,Prismillon Blizzard
+,VIVILLON_6,Jungle Vivillon,Prismillon Jungle
+,VIVILLON_7,Marine Vivillon,Prismillon Rivage
+,VIVILLON_8,Meadow Vivillon,Prismillon Floraison
+,VIVILLON_9,Modern Vivillon,Prismillon Métropole
+,VIVILLON_10,Monsoon Vivillon,Prismillon Cyclone
+,VIVILLON_11,Ocean Vivillon,Prismillon Soleil Levant
+,VIVILLON_12,Polar Vivillon,Prismillon Banquise
+,VIVILLON_13,River Vivillon,Prismillon Delta
+,VIVILLON_14,Sandstorm Vivillon,Prismillon Sable
+,VIVILLON_15,Savanna Vivillon,Prismillon Mangrove
+,VIVILLON_16,Sun Vivillon,Prismillon Zénith
+,VIVILLON_17,Tundra Vivillon,Prismillon Glace
+,VIVILLON_18,Fancy Vivillon,Prismillon Fantaisie
+,VIVILLON_19,Poké Ball Vivillon,Prismillon Poké Ball
+,LITLEO,Litleo,Hélionceau
+,PYROAR,Pyroar,Némélios
+,PYROAR_female,Female Pyroar,Némélios femelle
+,FLABEBE,Flabébé,Flabébé
+,FLABEBE_1,Yellow Flabébé,Flabébé Jaune
+,FLABEBE_2,Orange Flabébé,Flabébé Orange
+,FLABEBE_3,Blue Flabébé,Flabébé Bleu
+,FLABEBE_4,White Flabébé,Flabébé Blanc
+,FLOETTE,Floette,Floette
+,FLOETTE_1,Yellow Floette,Floette Jaune
+,FLOETTE_2,Orange Floette,Floette Orange
+,FLOETTE_3,Blue Floette,Floette Bleu
+,FLOETTE_4,White Floette,Floette Blanc
+,FLOETTE_5,Eternal Floette,Floette Éternel
+,FLORGES,Florges,Florges
+,FLORGES_1,Yellow Florges,Florges Jaune
+,FLORGES_2,Orange Florges,Florges Orange
+,FLORGES_3,Blue Florges,Florges Bleu
+,FLORGES_4,White Florges,Florges Blanc
+,SKIDDO,Skiddo,Cabriolaine
+,GOGOAT,Gogoat,Chevroum
+,PANCHAM,Pancham,Pandespiègle
+,PANGORO,Pangoro,Pandarbare
+,FURFROU,Furfrou,Couafarel
+,FURFROU_1,Heart Furfrou,Couafarel Cœur
+,FURFROU_2,Star Furfrou,Couafarel Étoile
+,FURFROU_3,Diamond Furfrou,Couafarel Diamant
+,FURFROU_4,Debutante Furfrou,Couafarel Demoiselle
+,FURFROU_5,Matron Furfrou,Couafarel Madame
+,FURFROU_6,Dandy Furfrou,Couafarel Monsieur
+,FURFROU_7,La Reine Furfrou,Couafarel Reine
+,FURFROU_8,Kabuki Furfrou,Couafarel Kabuki
+,FURFROU_9,Pharaoh Furfrou,Couafarel Pharaon
+,ESPURR,Espurr,Psystigri
+,MEOWSTIC,Meowstic,Mistigrix
+,MEOWSTIC_1,Female Meowstic,Mistigrix femelle
+,AEGISLASH_1,Blade Aegislash,Exagide Assaut
+,SPRITZEE,Spritzee,Fluvetin
+,AROMATISSE,Aromatisse,Cocotine
+,INKAY,Inkay,Sepiatop
+,MALAMAR,Malamar,Sepiatroce
+,BINACLE,Binacle,Opermine
+,BARBARACLE,Barbaracle,Golgopathe
+,CLAUNCHER,Clauncher,Flingouste
+,CLAWITZER,Clawitzer,Gamblast
+,HELIOPTILE,Helioptile,Galvaran
+,HELIOLISK,Heliolisk,Iguolta
+,DEDENNE,Dedenne,Dedenne
+,SLIGGOO_1,Hisuian Sliggoo,Colimucus de Hisui
+,GOODRA_1,Hisuian Goodra,Muplodocus de Hisui
+,PUMPKABOO_1,Small Pumpkaboo,Pitrouille Mini
+,PUMPKABOO_2,Large Pumpkaboo,Pitrouille Maxi
+,PUMPKABOO_3,Super Pumpkaboo,Pitrouille Ultra
+,GOURGEIST_1,Small Gourgeist,Banshitrouye Mini
+,GOURGEIST_2,Large Gourgeist,Banshitrouye Maxi
+,GOURGEIST_3,Super Gourgeist,Banshitrouye Ultra
+,BERGMITE,Bergmite,Grelaçon
+,AVALUGG,Avalugg,Séracrawl
+,AVALUGG_1,Hisuian Avalugg,Séracrawl de Hisui
+,XERNEAS,Xerneas,Xerneas
+,XERNEAS_1,Active Xerneas,Xerneas Déchaîné
+,YVELTAL,Yveltal,Yveltal
+,ZYGARDE,Zygarde,Zygarde
+,ZYGARDE_1,10% Zygarde,Zygarde Forme 10 %
+,ZYGARDE_2,Complete Zygarde,Zygarde Forme Parfaite
+,ZYGARDE_3,Complete Zygarde (ZYGARDE_3),Zygarde Forme Parfaite
+,DIANCIE_1,Mega Diancie,Méga-Diancie
+,HOOPA,Hoopa,Hoopa
+,HOOPA_1,Hoopa Unbound,Hoopa Déchaîné
+,VOLCANION,Volcanion,Volcanion
+,ROWLET,Rowlet,Brindibou
+,DARTRIX,Dartrix,Efflèche
+,DECIDUEYE,Decidueye,Archéduc
+,DECIDUEYE_1,Hisuian Decidueye,Archéduc de Hisui
+,LITTEN,Litten,Flamiaou
+,TORRACAT,Torracat,Matoufeu
+,INCINEROAR,Incineroar,Félinferno
+,POPPLIO,Popplio,Otaquin
+,BRIONNE,Brionne,Otarlette
+,PRIMARINA,Primarina,Oratoria
+,PIKIPEK,Pikipek,Picassaut
+,TRUMBEAK,Trumbeak,Piclairon
+,TOUCANNON,Toucannon,Bazoucan
+,YUNGOOS,Yungoos,Manglouton
+,GUMSHOOS,Gumshoos,Argouste
+,GRUBBIN,Grubbin,Larvibule
+,CHARJABUG,Charjabug,Chrysapile
+,VIKAVOLT,Vikavolt,Lucanon
+,CRABRAWLER,Crabrawler,Crabagarre
+,CRABOMINABLE,Crabominable,Crabominable
+,CUTIEFLY,Cutiefly,Bombydou
+,RIBOMBEE,Ribombee,Rubombelle
+,LYCANROC_1,Midnight Lycanroc,Lougaroc Forme Nocturne
+,LYCANROC_2,Dusk Lycanroc,Lougaroc Forme Crépusculaire
+,WISHIWASHI,Wishiwashi,Froussardine
+,WISHIWASHI_1,School Wishiwashi,Froussardine Forme Banc
+,MUDBRAY,Mudbray,Tiboudet
+,MUDSDALE,Mudsdale,Bourrinos
+,DEWPIDER,Dewpider,Araqua
+,ARAQUANID,Araquanid,Tarenbulle
+,MORELULL,Morelull,Spododo
+,SHIINOTIC,Shiinotic,Lampignon
+,SALANDIT,Salandit,Tritox
+,SALAZZLE,Salazzle,Malamandre
+,BOUNSWEET,Bounsweet,Croquine
+,STEENEE,Steenee,Candine
+,TSAREENA,Tsareena,Sucreine
+,COMFEY,Comfey,Guérilande
+,ORANGURU,Oranguru,Gouroutan
+,PASSIMIAN,Passimian,Quartermac
+,TYPENULL,Type: Null,Type:0
+,SILVALLY,Silvally,Silvallié
+,SILVALLY_1,Silvally Type: Fighting,Silvallié Type : Combat
+,SILVALLY_2,Silvally Type: Flying,Silvallié Type : Vol
+,SILVALLY_3,Silvally Type: Poison,Silvallié Type : Poison
+,SILVALLY_4,Silvally Type: Ground,Silvallié Type : Sol
+,SILVALLY_5,Silvally Type: Rock,Silvallié Type : Roche
+,SILVALLY_6,Silvally Type: Bug,Silvallié Type : Insecte
+,SILVALLY_7,Silvally Type: Ghost,Silvallié Type : Spectre
+,SILVALLY_8,Silvally Type: Steel,Silvallié Type : Acier
+,SILVALLY_10,Silvally Type: Fire,Silvallié Type : Feu
+,SILVALLY_11,Silvally Type: Dragon,Silvallié Type : Dragon
+,SILVALLY_12,Silvally Type: Grass,Silvallié Type : Plante
+,SILVALLY_13,Silvally Type: Electric,Silvallié Type : Électrik
+,SILVALLY_14,Silvally Type: Psychic,Silvallié Type : Psy
+,SILVALLY_15,Silvally Type: Ice,Silvallié Type : Glace
+,SILVALLY_16,Silvally Type: Water,Silvallié Type : Eau
+,SILVALLY_17,Silvally Type: Dark,Silvallié Type : Ténèbres
+,SILVALLY_18,Silvally Type: Fairy,Silvallié Type : Fée
+,MINIOR_7,Red Core Minior,Météno Noyau Rouge
+,MINIOR_8,Orange Core Minior,Météno Noyau Orange
+,MINIOR_9,Yellow Core Minior,Météno Noyau Jaune
+,MINIOR_10,Green Core Minior,Météno Noyau Vert
+,MINIOR_11,Blue Core Minior,Météno Noyau Bleu
+,MINIOR_12,Indigo Core Minior,Météno Noyau Indigo
+,MINIOR_13,Violet Core Minior,Météno Noyau Violet
+,KOMALA,Komala,Dodoala
+,TURTONATOR,Turtonator,Boumata
+,TOGEDEMARU,Togedemaru,Togedemaru
+,MIMIKYU_1,Busted Mimikyu,Mimiqui Forme Démasquée
+,DRAMPA,Drampa,Draïeul
+,TAPUKOKO,Tapu Koko,Tokorico
+,TAPULELE,Tapu Lele,Tokopiyon
+,TAPUBULU,Tapu Bulu,Tokotoro
+,TAPUFINI,Tapu Fini,Tokopisco
+,COSMOG,Cosmog,Cosmog
+,COSMOEM,Cosmoem,Cosmovum
+,SOLGALEO,Solgaleo,Solgaleo
+,SOLGALEO_1,Radiant Sun Solgaleo,Solgaleo Soleil Radieux
+,LUNALA,Lunala,Lunala
+,LUNALA_1,Full Moon Lunala,Lunala Pleine Lune
+,NIHILEGO,Nihilego,Zéroïd
+,BUZZWOLE,Buzzwole,Mouscoto
+,PHEROMOSA,Pheromosa,Cancrelove
+,XURKITREE,Xurkitree,Câblifère
+,CELESTEELA,Celesteela,Bamboiselle
+,KARTANA,Kartana,Katagami
+,GUZZLORD,Guzzlord,Engloutyran
+,NECROZMA_1,Dusk Necrozma,Necrozma Crinière du Couchant
+,NECROZMA_2,Dawn Necrozma,Necrozma Ailes de l'Aurore
+,NECROZMA_3,Ultra Necrozma (NECROZMA_3),Ultra-Necrozma
+,NECROZMA_4,Ultra Necrozma (NECROZMA_4),Ultra-Necrozma
+,MAGEARNA,Magearna,Magearna
+,MAGEARNA_1,Original Magearna,Magearna Couleur du Passé
+,MARSHADOW,Marshadow,Marshadow
+,MARSHADOW_1,Zenith Marshadow,Marshadow Zénith
+,POIPOLE,Poipole,Vémini
+,NAGANADEL,Naganadel,Mandrillon
+,STAKATAKA,Stakataka,Ama-Ama
+,BLACEPHALON,Blacephalon,Pierroteknik
+,ZERAORA,Zeraora,Zeraora
+,MELTAN,Meltan,Meltan
+,MELMETAL,Melmetal,Melmetal
+,GROOKEY,Grookey,Ouistempo
+,THWACKEY,Thwackey,Badabouin
+,RILLABOOM,Rillaboom,Gorythmic
+,SCORBUNNY,Scorbunny,Flambino
+,RABOOT,Raboot,Lapyro
+,CINDERACE,Cinderace,Pyrobut
+,SOBBLE,Sobble,Larméléon
+,DRIZZILE,Drizzile,Arrozard
+,INTELEON,Inteleon,Lézargus
+,SKWOVET,Skwovet,Rongourmand
+,GREEDENT,Greedent,Rongrigou
+,ROOKIDEE,Rookidee,Minisange
+,CORVISQUIRE,Corvisquire,Bleuseille
+,CORVIKNIGHT,Corviknight,Corvaillus
+,BLIPBUG,Blipbug,Larvadar
+,DOTTLER,Dottler,Coléodôme
+,ORBEETLE,Orbeetle,Astronelle
+,NICKIT,Nickit,Goupilou
+,THIEVUL,Thievul,Roublenard
+,GOSSIFLEUR,Gossifleur,Tournicoton
+,ELDEGOSS,Eldegoss,Blancoton
+,WOOLOO,Wooloo,Moumouton
+,DUBWOOL,Dubwool,Moumouflon
+,CHEWTLE,Chewtle,Khélocrok
+,DREDNAW,Drednaw,Torgamord
+,YAMPER,Yamper,Voltoutou
+,BOLTUND,Boltund,Fulgudog
+,ROLYCOLY,Rolycoly,Charbi
+,CARKOL,Carkol,Wagomine
+,COALOSSAL,Coalossal,Monthracite
+,APPLIN,Applin,Verpom
+,FLAPPLE,Flapple,Pomdrapi
+,APPLETUN,Appletun,Dratatin
+,SILICOBRA,Silicobra,Dunaja
+,SANDACONDA,Sandaconda,Dunaconda
+,CRAMORANT,Cramorant,Nigosier
+,CRAMORANT_1,Gulping Cramorant,Nigosier Forme Gobe-Tout
+,CRAMORANT_2,Gorging Cramorant,Nigosier Forme Gobe-Chu
+,ARROKUDA,Arrokuda,Embrochet
+,BARRASKEWDA,Barraskewda,Hastacuda
+,TOXEL,Toxel,Toxizap
+,TOXTRICITY,Toxtricity,Salarsen
+,TOXTRICITY_1,Low Key Toxtricity,Salarsen Forme Grave
+,SIZZLIPEDE,Sizzlipede,Grillepattes
+,CENTISKORCH,Centiskorch,Scolocendre
+,CLOBBOPUS,Clobbopus,Poulpaf
+,GRAPPLOCT,Grapploct,Krakos
+,SINISTEA,Sinistea,Théffroi
+,POLTEAGEIST,Polteageist,Polthégeist
+,HATENNA,Hatenna,Bibichut
+,HATTREM,Hattrem,Chapotus
+,HATTERENE,Hatterene,Sorcilence
+,IMPIDIMP,Impidimp,Grimalin
+,MORGREM,Morgrem,Fourbelin
+,GRIMMSNARL,Grimmsnarl,Angoliath
+,OBSTAGOON,Obstagoon,Ixon
+,PERRSERKER,Perrserker,Berserkatt
+,CURSOLA,Cursola,Corayôme
+,SIRFETCHD,Sirfetch'd,Palarticho
+,MRRIME,Mr. Rime,M. Glaquette
+,RUNERIGUS,Runerigus,Tutétékri
+,MILCERY,Milcery,Crèmy
+,ALCREMIE,Alcremie,Charmilly
+,ALCREMIE_1,Vanilla Cream Berry Sweet Alcremie,Charmilly Lait Vanille Baie en Sucre
+,ALCREMIE_2,Vanilla Cream Love Sweet Alcremie,Charmilly Lait Vanille Cœur en Sucre
+,ALCREMIE_3,Vanilla Cream Star Sweet Alcremie,Charmilly Lait Vanille Étoile en Sucre
+,ALCREMIE_4,Vanilla Cream Clover Sweet Alcremie,Charmilly Lait Vanille Trèfle en Sucre
+,ALCREMIE_5,Vanilla Cream Flower Sweet Alcremie,Charmilly Lait Vanille Fleur en Sucre
+,ALCREMIE_6,Vanilla Cream Ribbon Sweet Alcremie,Charmilly Lait Vanille Ruban en Sucre
+,ALCREMIE_7,Ruby Cream Strawberry Sweet Alcremie,Charmilly Lait Ruby Fraise en Sucre
+,ALCREMIE_8,Ruby Cream Berry Sweet Alcremie,Charmilly Lait Ruby Baie en Sucre
+,ALCREMIE_9,Ruby Cream Love Sweet Alcremie,Charmilly Lait Ruby Cœur en Sucre
+,ALCREMIE_10,Ruby Cream Star Sweet Alcremie,Charmilly Lait Ruby Étoile en Sucre
+,ALCREMIE_11,Ruby Cream Clover Sweet Alcremie,Charmilly Lait Ruby Trèfle en Sucre
+,ALCREMIE_12,Ruby Cream Flower Sweet Alcremie,Charmilly Lait Ruby Fleur en Sucre
+,ALCREMIE_13,Ruby Cream Ribbon Sweet Alcremie,Charmilly Lait Ruby Ruban en Sucre
+,ALCREMIE_14,Matcha Cream Strawberry Sweet Alcremie,Charmilly Lait Matcha Fraise en Sucre
+,ALCREMIE_15,Matcha Cream Berry Sweet Alcremie,Charmilly Lait Matcha Baie en Sucre
+,ALCREMIE_16,Matcha Cream Love Sweet Alcremie,Charmilly Lait Matcha Cœur en Sucre
+,ALCREMIE_17,Matcha Cream Star Sweet Alcremie,Charmilly Lait Matcha Étoile en Sucre
+,ALCREMIE_18,Matcha Cream Clover Sweet Alcremie,Charmilly Lait Matcha Trèfle en Sucre
+,ALCREMIE_19,Matcha Cream Flower Sweet Alcremie,Charmilly Lait Matcha Fleur en Sucre
+,ALCREMIE_20,Matcha Cream Ribbon Sweet Alcremie,Charmilly Lait Matcha Ruban en Sucre
+,ALCREMIE_21,Mint Cream Strawberry Sweet Alcremie,Charmilly Lait Menthe Fraise en Sucre
+,ALCREMIE_22,Mint Cream Berry Sweet Alcremie,Charmilly Lait Menthe Baie en Sucre
+,ALCREMIE_23,Mint Cream Love Sweet Alcremie,Charmilly Lait Menthe Cœur en Sucre
+,ALCREMIE_24,Mint Cream Star Sweet Alcremie,Charmilly Lait Menthe Étoile en Sucre
+,ALCREMIE_25,Mint Cream Clover Sweet Alcremie,Charmilly Lait Menthe Trèfle en Sucre
+,ALCREMIE_26,Mint Cream Flower Sweet Alcremie,Charmilly Lait Menthe Fleur en Sucre
+,ALCREMIE_27,Mint Cream Ribbon Sweet Alcremie,Charmilly Lait Menthe Ruban en Sucre
+,ALCREMIE_28,Lemon Cream Strawberry Sweet Alcremie,Charmilly Lait Citron Fraise en Sucre
+,ALCREMIE_29,Lemon Cream Berry Sweet Alcremie,Charmilly Lait Citron Baie en Sucre
+,ALCREMIE_30,Lemon Cream Love Sweet Alcremie,Charmilly Lait Citron Cœur en Sucre
+,ALCREMIE_31,Lemon Cream Star Sweet Alcremie,Charmilly Lait Citron Étoile en Sucre
+,ALCREMIE_32,Lemon Cream Clover Sweet Alcremie,Charmilly Lait Citron Trèfle en Sucre
+,ALCREMIE_33,Lemon Cream Flower Sweet Alcremie,Charmilly Lait Citron Fleur en Sucre
+,ALCREMIE_34,Lemon Cream Ribbon Sweet Alcremie,Charmilly Lait Citron Ruban en Sucre
+,ALCREMIE_35,Salted Cream Strawberry Sweet Alcremie,Charmilly Lait Salé Fraise en Sucre
+,ALCREMIE_36,Salted Cream Berry Sweet Alcremie,Charmilly Lait Salé Baie en Sucre
+,ALCREMIE_37,Salted Cream Love Sweet Alcremie,Charmilly Lait Salé Cœur en Sucre
+,ALCREMIE_38,Salted Cream Star Sweet Alcremie,Charmilly Lait Salé Étoile en Sucre
+,ALCREMIE_39,Salted Cream Clover Sweet Alcremie,Charmilly Lait Salé Trèfle en Sucre
+,ALCREMIE_40,Salted Cream Flower Sweet Alcremie,Charmilly Lait Salé Fleur en Sucre
+,ALCREMIE_41,Salted Cream Ribbon Sweet Alcremie,Charmilly Lait Salé Ruban en Sucre
+,ALCREMIE_42,Ruby Swirl Strawberry Sweet Alcremie,Charmilly Mélange Ruby Fraise en Sucre
+,ALCREMIE_43,Ruby Swirl Berry Sweet Alcremie,Charmilly Mélange Ruby Baie en Sucre
+,ALCREMIE_44,Ruby Swirl Love Sweet Alcremie,Charmilly Mélange Ruby Cœur en Sucre
+,ALCREMIE_45,Ruby Swirl Star Sweet Alcremie,Charmilly Mélange Ruby Étoile en Sucre
+,ALCREMIE_46,Ruby Swirl Clover Sweet Alcremie,Charmilly Mélange Ruby Trèfle en Sucre
+,ALCREMIE_47,Ruby Swirl Flower Sweet Alcremie,Charmilly Mélange Ruby Fleur en Sucre
+,ALCREMIE_48,Ruby Swirl Ribbon Sweet Alcremie,Charmilly Mélange Ruby Ruban en Sucre
+,ALCREMIE_49,Caramel Swirl Strawberry Sweet Alcremie,Charmilly Mélange Caramel Fraise en Sucre
+,ALCREMIE_50,Caramel Swirl Berry Sweet Alcremie,Charmilly Mélange Caramel Baie en Sucre
+,ALCREMIE_51,Caramel Swirl Love Sweet Alcremie,Charmilly Mélange Caramel Cœur en Sucre
+,ALCREMIE_52,Caramel Swirl Star Sweet Alcremie,Charmilly Mélange Caramel Étoile en Sucre
+,ALCREMIE_53,Caramel Swirl Clover Sweet Alcremie,Charmilly Mélange Caramel Trèfle en Sucre
+,ALCREMIE_54,Caramel Swirl Flower Sweet Alcremie,Charmilly Mélange Caramel Fleur en Sucre
+,ALCREMIE_55,Caramel Swirl Ribbon Sweet Alcremie,Charmilly Mélange Caramel Ruban en Sucre
+,ALCREMIE_56,Rainbow Swirl Strawberry Sweet Alcremie,Charmilly Mélange Tricolore Fraise en Sucre
+,ALCREMIE_57,Rainbow Swirl Berry Sweet Alcremie,Charmilly Mélange Tricolore Baie en Sucre
+,ALCREMIE_58,Rainbow Swirl Love Sweet Alcremie,Charmilly Mélange Tricolore Cœur en Sucre
+,ALCREMIE_59,Rainbow Swirl Star Sweet Alcremie,Charmilly Mélange Tricolore Étoile en Sucre
+,ALCREMIE_60,Rainbow Swirl Clover Sweet Alcremie,Charmilly Mélange Tricolore Trèfle en Sucre
+,ALCREMIE_61,Rainbow Swirl Flower Sweet Alcremie,Charmilly Mélange Tricolore Fleur en Sucre
+,ALCREMIE_62,Rainbow Swirl Ribbon Sweet Alcremie,Charmilly Mélange Tricolore Ruban en Sucre
+,FALINKS,Falinks,Hexadron
+,PINCURCHIN,Pincurchin,Wattapik
+,SNOM,Snom,Frissonille
+,FROSMOTH,Frosmoth,Beldeneige
+,STONJOURNER,Stonjourner,Dolman
+,EISCUE,Eiscue,Bekaglaçon
+,EISCUE_1,Noice Eiscue,Bekaglaçon Tête Dégel
+,INDEEDEE,Indeedee,Wimessir
+,INDEEDEE_1,Female Indeedee,Wimessir Femelle
+,INDEEDEE_female,Female Indeedee (INDEEDEE_female),Wimessir Femelle
+,MORPEKO,Morpeko,Morpeko
+,MORPEKO_1,Hangry Morpeko,Morpeko Affamé
+,CUFANT,Cufant,Charibari
+,COPPERAJAH,Copperajah,Pachyradjah
+,DRACOZOLT,Dracozolt,Galvagon
+,ARCTOZOLT,Arctozolt,Galvagla
+,DRACOVISH,Dracovish,Hydragon
+,ARCTOVISH,Arctovish,Hydragla
+,DURALUDON,Duraludon,Duralugon
+,DREEPY,Dreepy,Fantyrm
+,DRAKLOAK,Drakloak,Dispareptil
+,DRAGAPULT,Dragapult,Lanssorien
+,ZACIAN,Zacian,Zacian
+,ZACIAN_1,Crowned Zacian,Zacian Épée Suprême
+,ZACIAN_2,Crowned Zacian (ZACIAN_2),Zacian Épée Suprême
+,ZAMAZENTA,Zamazenta,Zamazenta
+,ZAMAZENTA_1,Crowned Zamazenta,Zamazenta Bouclier Suprême
+,ZAMAZENTA_2,Crowned Zamazenta (ZAMAZENTA_2),Zamazenta Bouclier Suprême
+,ETERNATUS,Eternatus,Éthernatos
+,KUBFU,Kubfu,Wushours
+,URSHIFU,Urshifu,Shifours
+,URSHIFU_1,Rapid Strike Urshifu,Shifours Style Mille Poings
+,ZARUDE,Zarude,Zarude
+,ZARUDE_1,Dada Zarude,Zarude Papa
+,REGIELEKI,Regieleki,Regieleki
+,REGIDRAGO,Regidrago,Regidrago
+,GLASTRIER,Glastrier,Blizzeval
+,SPECTRIER,Spectrier,Spectreval
+,CALYREX,Calyrex,Sylveroy
+,CALYREX_1,Ice Calyrex,Calyrex Cavalier du Froid
+,CALYREX_2,Shadow Calyrex,Calyrex Cavalier d'Effroi
+,WYRDEER,Wyrdeer,Cerbyllin
+,KLEAVOR,Kleavor,Hachécateur
+,URSALUNA,Ursaluna,Ursaking
+,URSALUNA_1,Bloodmoon Ursaluna,Ursaking Lune Vermeille
+,BASCULEGION,Basculegion,Paragruel
+,BASCULEGION_female,Female Basculegion,Paragruel Femelle
+,SNEASLER,Sneasler,Farfurex
+,OVERQWIL,Overqwil,Qwilpik
+,ENAMORUS,Enamorus,Amovénus
+,ENAMORUS_1,Therian Enamorus,Amovénus Totémique
+,SPRIGATITO,Sprigatito,Poussacha
+,FLORAGATO,Floragato,Matourgeon
+,MEOWSCARADA,Meowscarada,Miascarade
+,FUECOCO,Fuecoco,Chochodile
+,CROCALOR,Crocalor,Crocogril
+,SKELEDIRGE,Skeledirge,Flâmigator
+,QUAXLY,Quaxly,Coiffeton
+,QUAXWELL,Quaxwell,Canarbello
+,QUAQUAVAL,Quaquaval,Palmaval
+,LECHONK,Lechonk,Gourmelet
+,OINKOLOGNE,Oinkologne,Fragroin
+,OINKOLOGNE_1,Female Oinkologne,Fragroin Femelle
+,TAROUNTULA,Tarountula,Tissenboule
+,SPIDOPS,Spidops,Filentrappe
+,NYMBLE,Nymble,Lilliterelle
+,LOKIX,Lokix,Gambex
+,PAWMI,Pawmi,Pohm
+,PAWMO,Pawmo,Pohmotte
+,PAWMOT,Pawmot,Pohmarmotte
+,TANDEMAUS,Tandemaus,Compagnol
+,MAUSHOLD,Maushold,Famignol
+,MAUSHOLD_1,Maushold (Family of Three),Famignol Famille de Trois
+,FIDOUGH,Fidough,Pâtachiot
+,DACHSBUN,Dachsbun,Briochien
+,SMOLIV,Smoliv,Olivini
+,DOLLIV,Dolliv,Olivado
+,ARBOLIVA,Arboliva,Arboliva
+,SQUAWKABILLY,Squawkabilly,Tapatoès
+,SQUAWKABILLY_1,Blue Plumage Squawkabilly,Tapatoès Plumage Bleu
+,SQUAWKABILLY_2,Yellow Plumage Squawkabilly,Tapatoès Plumage Jaune
+,SQUAWKABILLY_3,White Plumage Squawkabilly,Tapatoès Plumage Blanc
+,NACLI,Nacli,Selutin
+,NACLSTACK,Naclstack,Amassel
+,GARGANACL,Garganacl,Gigansel
+,CHARCADET,Charcadet,Charbambin
+,ARMAROUGE,Armarouge,Carmadura
+,CERULEDGE,Ceruledge,Malvalame
+,TADBULB,Tadbulb,Têtampoule
+,BELLIBOLT,Bellibolt,Ampibidou
+,WATTREL,Wattrel,Zapétrel
+,KILOWATTREL,Kilowattrel,Fulgulairo
+,MASCHIFF,Maschiff,Grondogue
+,MABOSSTIFF,Mabosstiff,Dogrino
+,SHROODLE,Shroodle,Gribouraigne
+,GRAFAIAI,Grafaiai,Tag-Tag
+,BRAMBLIN,Bramblin,Virovent
+,BRAMBLEGHAST,Brambleghast,Virevorreur
+,TOEDSCOOL,Toedscool,Terracool
+,TOEDSCRUEL,Toedscruel,Terracruel
+,KLAWF,Klawf,Craparoi
+,CAPSAKID,Capsakid,Pimito
+,SCOVILLAIN,Scovillain,Scovilain
+,RELLOR,Rellor,Léboulérou
+,RABSCA,Rabsca,Bérasca
+,FLITTLE,Flittle,Flotillon
+,ESPATHRA,Espathra,Cléopsytra
+,TINKATINK,Tinkatink,Forgerette
+,TINKATUFF,Tinkatuff,Forgella
+,TINKATON,Tinkaton,Forgelina
+,WIGLETT,Wiglett,Taupikeau
+,WUGTRIO,Wugtrio,Triopikeau
+,BOMBIRDIER,Bombirdier,Lestombaile
+,FINIZEN,Finizen,Dofin
+,PALAFIN,Palafin,Superdofin
+,PALAFIN_1,Hero Form Palafin,Superdofin Forme Super
+,VAROOM,Varoom,Vrombi
+,REVAVROOM,Revavroom,Vrombotor
+,CYCLIZAR,Cyclizar,Motorizard
+,ORTHWORM,Orthworm,Ferdeter
+,GLIMMET,Glimmet,Germéclat
+,GLIMMORA,Glimmora,Floréclat
+,GREAVARD,Greavard,Toutombe
+,HOUNDSTONE,Houndstone,Tomberro
+,FLAMIGO,Flamigo,Flamenroule
+,CETODDLE,Cetoddle,Piétacé
+,CETITAN,Cetitan,Balbalèze
+,VELUZA,Veluza,Délestin
+,DONDOZO,Dondozo,Oyacata
+,TATSUGIRI,Tatsugiri,Nigirigon
+,TATSUGIRI_1,Droopy Form Tatsugiri,Nigirigon Forme Affalée
+,TATSUGIRI_2,Stretchy Form Tatsugiri,Nigirigon Forme Raide
+,ANNIHILAPE,Annihilape,Courrousinge
+,CLODSIRE,Clodsire,Terraiste
+,FARIGIRAF,Farigiraf,Farigiraf
+,DUDUNSPARCE,Dudunsparce,Deusolourdo
+,DUDUNSPARCE_1,Three-Segment Form Dudunsparce,Deusolourdo Forme Triple
+,KINGAMBIT,Kingambit,Scalpereur
+,GREATTUSK,Great Tusk,Fort-Ivoire
+,SCREAMTAIL,Scream Tail,Hurle-Queue
+,BRUTEBONNET,Brute Bonnet,Fongus-Furie
+,FLUTTERMANE,Flutter Mane,Flotte-Mèche
+,SLITHERWING,Slither Wing,Rampe-Ailes
+,SANDYSHOCKS,Sandy Shocks,Pelage-Sablé
+,IRONTREADS,Iron Treads,Roue-de-Fer
+,IRONBUNDLE,Iron Bundle,Hotte-de-Fer
+,IRONHANDS,Iron Hands,Paume-de-Fer
+,IRONJUGULIS,Iron Jugulis,Têtes-de-Fer
+,IRONMOTH,Iron Moth,Mite-de-Fer
+,IRONTHORNS,Iron Thorns,Épine-de-Fer
+,FRIGIBAX,Frigibax,Frigodo
+,ARCTIBAX,Arctibax,Cryodo
+,BAXCALIBUR,Baxcalibur,Glaivodo
+,GIMMIGHOUL,Gimmighoul,Mordudor
+,GIMMIGHOUL_1,Roaming Form Gimmighoul,Mordudor Forme Marche
+,GHOLDENGO,Gholdengo,Gromago
+,WOCHIEN,Wo-Chien,Chongjian
+,CHIENPAO,Chien-Pao,Baojian
+,TINGLU,Ting-Lu,Dinglu
+,CHIYU,Chi-Yu,Yuyu
+,ROARINGMOON,Roaring Moon,Rugit-Lune
+,IRONVALIANT,Iron Valiant,Garde-de-Fer
+,KORAIDON,Koraidon,Koraidon
+,MIRAIDON,Miraidon,Miraidon
+,WALKINGWAKE,Walking Wake,Serpente-Eau
+,IRONLEAVES,Iron Leaves,Vert-de-Fer
+,DIPPLIN,Dipplin,Pomdramour
+,POLTCHAGEIST,Poltchageist,Poltchageist
+,SINISTCHA,Sinistcha,Théffroyable
+,OKIDOGI,Okidogi,Félicanis
+,MUNKIDORI,Munkidori,Fortusimia
+,FEZANDIPITI,Fezandipiti,Favianos
+,OGERPON,Ogerpon,Ogerpon
+,OGERPON_1,Wellspring Mask Ogerpon,Ogerpon du Puits
+,OGERPON_2,Hearthflame Mask Ogerpon,Ogerpon du Fourneau
+,OGERPON_3,Cornerstone Mask Ogerpon,Ogerpon de la Pierre
+,OGERPON_4,Ogerpon (form 4),Ogerpon (forme 4)
+,OGERPON_5,Wellspring Mask Ogerpon (OGERPON_5),Ogerpon du Puits
+,OGERPON_6,Hearthflame Mask Ogerpon (OGERPON_6),Ogerpon du Fourneau
+,OGERPON_7,Cornerstone Mask Ogerpon (OGERPON_7),Ogerpon de la Pierre
+,OGERPON_8,Ogerpon (form 8),Ogerpon (forme 8)
+,OGERPON_9,Wellspring Mask Ogerpon (OGERPON_9),Ogerpon du Puits
+,OGERPON_10,Hearthflame Mask Ogerpon (OGERPON_10),Ogerpon du Fourneau
+,OGERPON_11,Cornerstone Mask Ogerpon (OGERPON_11),Ogerpon de la Pierre
+,ARCHALUDON,Archaludon,Pondralugon
+,HYDRAPPLE,Hydrapple,Pomdorochi
+,GOUGINGFIRE,Gouging Fire,Feu-Perçant
+,RAGINGBOLT,Raging Bolt,Ire-Foudre
+,IRONBOULDER,Iron Boulder,Roc-de-Fer
+,IRONCROWN,Iron Crown,Chef-de-Fer
+,TERAPAGOS,Terapagos,Terapagos
+,TERAPAGOS_1,Terastal Form Terapagos,Terapagos Téracristal
+,TERAPAGOS_2,Stellar Form Terapagos,Terapagos Stellaire
+,PECHARUNT,Pecharunt,Pêchaminus

@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 3.30)
+project(pifshiny LANGUAGES CXX)
+
+if("cxx_std_26" IN_LIST CMAKE_CXX_COMPILE_FEATURES)
+    set(CMAKE_CXX_STANDARD 26)
+else()
+    set(CMAKE_CXX_STANDARD 23)
+endif()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS ON)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+
+find_package(Python 3.10 REQUIRED COMPONENTS Interpreter Development.Module ${SKBUILD_SABI_COMPONENT})
+find_package(nanobind CONFIG REQUIRED)
+
+# nanobind calls fprintf(stderr) without <cstdio>; Python.h omits it under the stable ABI, libc++ from C++23 on.
+if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+    add_compile_options(/FIcstdio)
+else()
+    add_compile_options("SHELL:-include cstdio")
+endif()
+
+set(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../..")
+file(GLOB_RECURSE LIBRARY_SOURCES CONFIGURE_DEPENDS "${PROJECT_ROOT}/include/PIFShiny/*.cpp")
+file(STRINGS "${PROJECT_ROOT}/VERSION" PROJECT_VERSION_TEXT LIMIT_COUNT 1)
+
+nanobind_add_module(_pifshiny NB_STATIC STABLE_ABI FREE_THREADED Bindings.cpp ${LIBRARY_SOURCES})
+target_include_directories(_pifshiny PRIVATE "${PROJECT_ROOT}/include")
+target_compile_definitions(_pifshiny PRIVATE PROJECT_VERSION="${PROJECT_VERSION_TEXT}")
+
+if(EMSCRIPTEN)
+    set(DEPENDENCY_SYSTEM web)
+elseif(WIN32)
+    set(DEPENDENCY_SYSTEM windows)
+elseif(APPLE)
+    set(DEPENDENCY_SYSTEM macos)
+else()
+    set(DEPENDENCY_SYSTEM linux)
+endif()
+file(GLOB DEPENDENCY_ROOTS LIST_DIRECTORIES true "${PROJECT_ROOT}/include/*/${DEPENDENCY_SYSTEM}")
+foreach(DEPENDENCY_ROOT IN LISTS DEPENDENCY_ROOTS)
+    if(IS_DIRECTORY "${DEPENDENCY_ROOT}/include")
+        target_include_directories(_pifshiny SYSTEM PRIVATE "${DEPENDENCY_ROOT}/include")
+    endif()
+    file(GLOB DEPENDENCY_LIBRARIES "${DEPENDENCY_ROOT}/lib/*.a" "${DEPENDENCY_ROOT}/lib/*.lib")
+    target_link_libraries(_pifshiny PRIVATE ${DEPENDENCY_LIBRARIES})
+endforeach()
+
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT APPLE)
+    include(CheckLinkerFlag)
+    check_linker_flag(CXX "-static-libstdc++" CAN_LINK_LIBSTDCXX_STATICALLY)
+    if(CAN_LINK_LIBSTDCXX_STATICALLY)
+        target_link_options(_pifshiny PRIVATE -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL)
+    endif()
+endif()
+
+install(TARGETS _pifshiny LIBRARY DESTINATION pifshiny)
+install(DIRECTORY pifshiny/ DESTINATION pifshiny PATTERN "__pycache__" EXCLUDE)
+
+# The stubs are read from the module, which only runs in the browser when it is built for it.
+if(NOT EMSCRIPTEN)
+    nanobind_add_stub(_pifshiny_stub INSTALL_TIME MODULE pifshiny._pifshiny OUTPUT pifshiny/_pifshiny.pyi
+        PYTHON_PATH "." MARKER_FILE pifshiny/py.typed)
+endif()

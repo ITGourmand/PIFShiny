@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIFShiny</title>
+<meta name="description" content="See the shiny versions of the sprites of Pokémon Infinite Fusion, and change their colors.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'><path fill='%23EE8329' d='M0 0h2v1H0z'/><path fill='%23837B94' d='M0 1h2v1H0z'/></svg>">
+<style>
+:root {
+    color-scheme: light dark;
+    --paper: light-dark(#fff, #161616);
+    --stage: light-dark(#f3f3f3, #4a4a4a);
+    --ink: light-dark(#111, #eee);
+    --quiet: light-dark(#666, #a3a3a3);
+    --rule: light-dark(#ddd, #3a3a3a);
+    --swatch: 2.25rem;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { max-width: 80rem; margin: 0 auto; padding: 2.5rem 1rem; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; font-weight: 600; }
+h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+p { margin: 0 0 1.5rem; max-width: 46rem; }
+a { color: inherit; }
+input, select, textarea, output { font: 1rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+input:not([type=color]), select, textarea { padding: .4rem .5rem; border: 1px solid var(--quiet); border-radius: 0; background: var(--paper); color: inherit; }
+input:not([type=color]), select { height: 2.5rem; }
+button, .button { padding: .35rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+button:disabled { color: var(--quiet); text-decoration: none; cursor: default; }
+:focus-visible, .button:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+#sprite { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: end; }
+#sprite label:not(.button) { display: grid; }
+#sprite input[list] { width: 14rem; }
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+#message { min-height: 1.5em; margin: .75rem 0; }
+#pictures { display: grid; grid-template-columns: repeat(4, minmax(0, 18rem)); gap: 1rem; justify-content: space-between; }
+figure { display: flex; flex-wrap: wrap; align-content: start; margin: 0; }
+canvas { display: block; background: var(--stage); image-rendering: pixelated; }
+.sprite { width: 100%; }
+.original { width: 50%; }
+#usual canvas { cursor: pointer; }
+.picking #usual { outline: 2px solid var(--ink); outline-offset: .25rem; }
+.picking #usual canvas { cursor: crosshair; }
+figcaption { display: flex; justify-content: space-between; width: 100%; margin-top: .25rem; }
+#color { display: block; min-height: 1.5rem; margin: .5rem 0 2rem; color: var(--quiet); font-size: .9375rem; }
+
+#rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); gap: 2.5rem 3rem; }
+.title { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin-bottom: 1rem; }
+.title input { flex: 1 1 12rem; }
+.buttons { display: flex; gap: 1rem; }
+.zone { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; margin-bottom: .75rem; }
+.zone > input { height: auto; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; }
+.zone > * { align-self: start; }
+.zone > input:hover, .zone > input:focus { border-color: var(--quiet); }
+.shades { display: flex; flex-wrap: wrap; gap: 1px; }
+.shade { position: relative; width: var(--swatch); outline: 1px solid var(--rule); }
+.shade input { appearance: none; display: block; width: 100%; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.shade input::-webkit-color-swatch-wrapper { padding: 0; }
+.shade input::-webkit-color-swatch { border: 0; border-radius: 0; }
+.shade input::-moz-color-swatch { border: 0; border-radius: 0; }
+.shade input:focus-visible { position: relative; z-index: 1; }
+.lent { height: 3.5rem; }
+.remove { position: absolute; z-index: 2; top: -.6rem; right: -.6rem; width: 1.2rem; height: 1.2rem; padding: 0; border-radius: 50%; background: var(--ink); color: var(--paper); line-height: 1.2rem; text-align: center; text-decoration: none; opacity: 0; }
+.shade:hover .remove, .shade:focus-within .remove { opacity: 1; }
+.add { width: var(--swatch); height: 3.5rem; padding: 0; border: 1px dashed var(--quiet); color: var(--quiet); text-align: center; text-decoration: none; }
+.add:hover, .add[aria-pressed=true] { border: 1px solid var(--ink); color: var(--ink); }
+select.add { height: 3.5rem; appearance: none; text-align-last: center; cursor: pointer; }
+textarea { display: block; width: 100%; margin-top: 1rem; font-size: .8125rem; white-space: pre; resize: vertical; field-sizing: content; }
+.error { min-height: 1.5rem; margin: .25rem 0; }
+#help { margin-top: 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+
+@media (max-width: 36rem) {
+    #pictures { grid-template-columns: repeat(2, 1fr); }
+    #color { min-height: 4.5rem; }
+}
+@media (max-width: 48rem) {
+    #sprite label:not(.button) { flex: 1 1 10rem; }
+    #sprite input[list] { width: 100%; }
+    .zone { grid-template-columns: 5.5rem 1fr; }
+}
+</style>
+</head>
+<body>
+<h1>PIFShiny</h1>
+<p>The shiny versions of the sprites of Pokémon Infinite Fusion. Choose a sprite, change its colors and see the result. <a href="https://github.com/ITGourmand/PIFShiny">Source</a></p>
+
+<form id="sprite">
+    <label>Head <input id="spriteHead" list="pokemonOfTheGame" autocomplete="off" spellcheck="false"></label>
+    <label>Body <input id="spriteBody" list="pokemonOfTheGame" placeholder="not fused" autocomplete="off" spellcheck="false"></label>
+    <label>Version <select id="version"></select></label>
+    <button type="button" id="swap">Swap</button>
+    <button type="button" id="random" disabled>Random fusion</button>
+    <label class="button">Use my own picture<input type="file" id="ownPicture" accept="image/*"></label>
+</form>
+<p id="message" role="status">Loading…</p>
+
+<section id="pictures" aria-label="The sprite and the Pokémon that it is made of, in their usual and in their shiny colors">
+    <figure id="usual">
+        <canvas class="sprite" width="96" height="96"></canvas>
+        <canvas class="original head" width="96" height="96"></canvas><canvas class="original body" width="96" height="96"></canvas>
+        <figcaption>Usual</figcaption>
+    </figure>
+    <figure id="head">
+        <canvas class="sprite" width="96" height="96"></canvas>
+        <canvas class="original head" width="96" height="96"></canvas><canvas class="original body" width="96" height="96"></canvas>
+        <figcaption><span>Shiny head</span><a href="#">Save</a></figcaption>
+    </figure>
+    <figure id="body">
+        <canvas class="sprite" width="96" height="96"></canvas>
+        <canvas class="original head" width="96" height="96"></canvas><canvas class="original body" width="96" height="96"></canvas>
+        <figcaption><span>Shiny body</span><a href="#">Save</a></figcaption>
+    </figure>
+    <figure id="both">
+        <canvas class="sprite" width="96" height="96"></canvas>
+        <canvas class="original head" width="96" height="96"></canvas><canvas class="original body" width="96" height="96"></canvas>
+        <figcaption><span>Both</span><a href="#">Save</a></figcaption>
+    </figure>
+</section>
+<output id="color"></output>
+
+<section id="rules"></section>
+
+<section id="help">
+    <p>In a rule, the upper color of a pair is a usual color of the Pokémon, and the lower one is its shiny color. The colors of the sprite that are close to it follow. Point at a zone to see its part of the pictures, and click on one of the Usual pictures to change the shiny color of what you clicked.</p>
+    <p>Some fusions hardly show one of their halves. When this half is shiny, it lends its colors to the largest parts of the sprite: the first one to the largest part, the second one to the next.</p>
+    <p>The text of a rule goes in <code>SHINY_ZONES.rb</code>, in the game, and a text of this file can be pasted here. The sprites are those of the game and belong to their artists. A picture of yours can also be dropped or pasted on the page, and it stays on your computer.</p>
+</section>
+
+<datalist id="pokemonOfTheGame"></datalist>
+<datalist id="everyPokemon"></datalist>
+
+<script type="module">
+const repository = 'https://raw.githubusercontent.com/infinitefusion/infinitefusion-e18/releases/';
+const firstSprite = '364.186';
+const side = 96;    // of a sprite of the game
+
+const element = (id) => document.getElementById(id);
+
+function create(tag, properties = {}, ...children) {
+    const created = Object.assign(document.createElement(tag), properties);
+    created.append(...children);
+    return created;
+}
+
+// ─── The files that the page holds ───────────────────────────────────────────
+
+// The Makefile puts them in it, so that it opens from a disk, without a server.
+const contentOf = (name) => element(name).textContent;
+
+async function loadTheLibrary() {
+    try {
+        const { default: createModule } = await import(`data:text/javascript;charset=utf-8,${encodeURIComponent(contentOf('pifshiny.mjs'))}`);
+        return await createModule();
+    } catch (error) {
+        element('message').textContent = 'The page cannot start here. Open it in a recent version of Chrome or Firefox.';
+        throw error;
+    }
+}
+
+const library = await loadTheLibrary();
+const rulesOfTheGame = new library.RuleBook(contentOf('SHINY_ZONES.rb') + contentOf('SHINY_ZONES_NOT_YET_IN_THE_GAME.rb'));
+
+const everyPokemon = contentOf('pokemon.csv').trim().split('\n').slice(1).map((line) => {
+    const [number, name, english, french] = line.split(',');
+    return { number, name, english, french };
+});
+
+// Without the capitals, the accents and the spaces.
+const simplified = (text) => text.normalize('NFD').replace(/[^\p{L}\p{N}♀♂]/gu, '').toLowerCase();
+
+// By its English name, its French name, its name in the scripts or its number in the game.
+function pokemonNamed(text) {
+    const wanted = simplified(text);
+    return everyPokemon.find((pokemon) => [pokemon.english, pokemon.french, pokemon.name, pokemon.number].some((name) => name && simplified(name) === wanted));
+}
+
+const pokemonOfTheGame = new Map(everyPokemon.filter(({ number }) => number).map((pokemon) => [pokemon.number, pokemon]));
+
+const optionOf = ({ number, english, french }) => create('option', { value: english, label: number ? `${french}, ${number}` : french });
+element('pokemonOfTheGame').append(...Array.from(pokemonOfTheGame.values(), optionOf));
+element('everyPokemon').append(...everyPokemon.map(optionOf));
+
+// ─── What is shown ───────────────────────────────────────────────────────────
+
+let picture;                                               // { name, width, height, pixels }: the sprite that was chosen
+const pokemonOf = { head: undefined, body: undefined };    // the body has none when the Pokemon is not fused
+const rulesInUse = new Map();                              // the changes of the visitor stay when the sprite changes
+let picking;                                               // { rule, zone } when the next click on a drawing adds a color to a zone
+
+// Each column shows three drawings: the sprite, and the two Pokemon of the fusion below it.
+const drawings = { sprite: undefined, head: undefined, body: undefined };
+
+// What is shiny in the drawings of each column. A Pokemon that is alone shines as a whole.
+const shinyHalves = {
+    usual: {},
+    head: { sprite: 'head', head: 'both' },
+    body: { sprite: 'body', body: 'both' },
+    both: { sprite: 'both', head: 'both', body: 'both' },
+};
+const columns = Object.keys(shinyHalves);
+
+const show = (...message) => element('message').replaceChildren(...message);
+
+// A lent shade is one of the shades of the zones: when one changes, so does the other.
+function withItsLentShades(rule) {
+    const shades = rule.zones.flatMap((zone) => zone.shades);
+    rule.lends = rule.lends.map((lent) => shades.find(({ usual, shiny }) => usual === lent.usual && shiny === lent.shiny) ?? lent);
+    return rule;
+}
+
+// A Pokemon that is fused with itself has only one rule.
+function ruleOf(half) {
+    const name = pokemonOf[half]?.name;
+    if (name && !rulesInUse.has(name)) {
+        rulesInUse.set(name, withItsLentShades(rulesOfTheGame.find(name)));
+    }
+    return rulesInUse.get(name);
+}
+
+const isFused = () => Boolean(pokemonOf.body);
+
+// Its versions are its pixels in each column.
+function drawingOf(part, { width, height, pixels }, head, body) {
+    const versions = Object.fromEntries(columns.map((column) => {
+        const halves = shinyHalves[column][part];
+        return [column, halves ? library.shine(pixels, head, body, halves) : pixels];
+    }));
+    return { width, height, pixels, versions, rules: { head, body }, ...library.findTheZones(pixels, head, body) };
+}
+
+function drawingOfTheOriginal(half) {
+    const original = isFused() && originalOf(pokemonOf[half]);
+    return original ? drawingOf(half, original, ruleOf(half), ruleOf(half)) : undefined;
+}
+
+function showEverything() {
+    if (!picture) {
+        return;
+    }
+    drawings.sprite = drawingOf('sprite', picture, ruleOf('head'), ruleOf(isFused() ? 'body' : 'head'));
+    drawings.head = drawingOfTheOriginal('head');
+    drawings.body = drawingOfTheOriginal('body');
+    for (const column of columns) {
+        element(column).hidden = !isFused() && ['head', 'body'].includes(column);
+        for (const part of Object.keys(drawings)) {
+            draw(column, part, drawings[part]?.versions[column]);
+        }
+    }
+    element('both').querySelector('span').textContent = isFused() ? 'Both' : 'Shiny';
+    element('color').textContent = '';
+}
+
+const canvasOf = (column, part) => element(column).querySelector(`canvas.${part}`);
+
+// The place of a Pokemon stays empty until its sprite comes.
+function draw(column, part, pixels) {
+    const canvas = canvasOf(column, part);
+    const { width, height } = drawings[part] ?? { width: side, height: side };
+    Object.assign(canvas, { width, height, hidden: part !== 'sprite' && !isFused() });
+    if (pixels) {
+        canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
+    }
+}
+
+// What looks like a zone, and the rest behind it.
+function showOnly(zone) {
+    for (const [part, drawing] of Object.entries(drawings).filter(([, drawing]) => drawing)) {
+        const isThisZone = drawing.zones.map(({ half, place }) => drawing.rules[half].zones[place] === zone);
+        const pixels = drawing.pixels.slice();
+        drawing.zoneOfEachPixel.forEach((number, place) => {
+            if (!isThisZone[number - 1]) {
+                pixels[4 * place + 3] /= 6;
+            }
+        });
+        draw('usual', part, pixels);
+    }
+}
+
+function showTheUsualColors() {
+    Object.entries(drawings).forEach(([part, drawing]) => draw('usual', part, drawing?.pixels));
+}
+
+// ─── The colors under the pointer ────────────────────────────────────────────
+
+const codeAt = (pixels, place) => `#${[0, 1, 2].map((level) => pixels[4 * place + level].toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+
+// The place of the pixel under the pointer, or nothing when it is invisible.
+function placeUnder(event, drawing) {
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const column = Math.floor((event.clientX - left) / width * drawing.width);
+    const row = Math.floor((event.clientY - top) / height * drawing.height);
+    const isInside = column >= 0 && column < drawing.width && row >= 0 && row < drawing.height;
+    const place = row * drawing.width + column;
+    return isInside && drawing.pixels[4 * place + 3] > 0 ? place : undefined;
+}
+
+function zoneAt({ rules, zones, zoneOfEachPixel }, place) {
+    const found = zones[zoneOfEachPixel[place] - 1];
+    return found && { rule: rules[found.half], zone: rules[found.half].zones[found.place] };
+}
+
+function descriptionOf(drawing, place) {
+    const colorIn = (column) => codeAt(drawing.versions[column], place);
+    const hasOneRule = drawing.rules.head === drawing.rules.body;
+    const shinyColors = hasOneRule ? `shiny ${colorIn('both')}` : `shiny head ${colorIn('head')}, shiny body ${colorIn('body')}, both ${colorIn('both')}`;
+    const found = zoneAt(drawing, place);
+    const zone = found ? ` (${found.zone.name} of ${everyPokemon.find(({ name }) => name === found.rule.pokemon).english})` : '';
+    return `usual ${colorIn('usual')}${zone}, ${shinyColors}`;
+}
+
+function describeThePixelUnder(event, drawing) {
+    const place = drawing && placeUnder(event, drawing);
+    element('color').textContent = place === undefined ? '' : descriptionOf(drawing, place);
+}
+
+// ─── The rules ───────────────────────────────────────────────────────────────
+
+const editors = {};
+
+function drawTheRules() {
+    drawTheRule('head');
+    drawTheRule('body');
+}
+
+function drawTheRule(half) {
+    const { title, pokemon, buttons, zones, lends, text, error } = editors[half];
+    const rule = ruleOf(half);
+    title.textContent = half === 'body' ? 'Body' : isFused() ? 'Head' : 'Pokémon';
+    pokemon.value = pokemonOf[half]?.english ?? '';
+    [buttons, zones, lends, text, error].forEach((part) => { part.hidden = !rule; });
+    error.textContent = '';
+    if (rule) {
+        const newZone = create('button', { type: 'button', textContent: 'New zone', onclick: () => startPicking(rule) });
+        zones.replaceChildren(...rule.zones.map((zone) => rowOfTheZone(half, zone)), newZone);
+        drawWhatFollowsTheColors(half);
+    }
+}
+
+function drawWhatFollowsTheColors(half) {
+    const { lends, text, reset } = editors[half];
+    lends.replaceChildren(rowOfTheLentShades(ruleOf(half)));
+    text.value = library.textOf(ruleOf(half));
+    reset.disabled = text.value === library.textOf(rulesOfTheGame.find(pokemonOf[half].name));
+}
+
+function changeTheRule(rule, change) {
+    change();
+    rule.zones = rule.zones.filter((zone) => zone.shades.length > 0);
+    drawTheRules();
+    showEverything();
+}
+
+// The fields of this half stay where they are: one of them is being used.
+function changeAColor(half, shade, usualOrShiny, field) {
+    shade[usualOrShiny] = field.value.toUpperCase();
+    field.title = titleOf(shade, usualOrShiny);
+    drawWhatFollowsTheColors(half);
+    if (pokemonOf.head === pokemonOf.body) {
+        drawTheRule(half === 'head' ? 'body' : 'head');
+    }
+    showEverything();
+}
+
+const titleOf = (shade, usualOrShiny) => `${usualOrShiny} color ${shade[usualOrShiny]}`;
+
+function colorField(half, shade, usualOrShiny) {
+    const field = create('input', { type: 'color', value: shade[usualOrShiny].toLowerCase(), title: titleOf(shade, usualOrShiny) });
+    field.oninput = () => changeAColor(half, shade, usualOrShiny, field);
+    return field;
+}
+
+function removeButton(onclick) {
+    return create('button', { type: 'button', className: 'remove', textContent: '×', ariaLabel: 'Remove', onclick });
+}
+
+function removeTheShade(rule, zone, shade) {
+    changeTheRule(rule, () => {
+        zone.shades = zone.shades.filter((other) => other !== shade);
+        rule.lends = rule.lends.filter((other) => other !== shade);
+    });
+}
+
+const canBeNamed = (zone, name, rule) => /^[\p{L}_][\p{L}\p{N}_]*$/u.test(name) && name !== 'lends' && !rule.zones.some((other) => other !== zone && other.name === name);
+
+function rowOfTheZone(half, zone) {
+    const rule = ruleOf(half);
+    const name = create('input', { value: zone.name, ariaLabel: 'Name of the zone', spellcheck: false });
+    name.onchange = () => changeTheRule(rule, () => { zone.name = canBeNamed(zone, name.value, rule) ? name.value : zone.name; });
+    const shades = zone.shades.map((shade) => {
+        const column = create('div', { className: 'shade' }, colorField(half, shade, 'usual'), colorField(half, shade, 'shiny'), removeButton(() => removeTheShade(rule, zone, shade)));
+        column.shade = shade;
+        return column;
+    });
+    const add = create('button', { type: 'button', className: 'add', textContent: '+', ariaLabel: `Add a color to ${zone.name}`, ariaPressed: String(picking?.zone === zone), onclick: () => startPicking(rule, zone) });
+    const row = create('div', { className: 'zone' }, name, create('div', { className: 'shades' }, ...shades, add));
+    row.onpointerenter = () => showOnly(zone);
+    row.onpointerleave = showTheUsualColors;
+    return row;
+}
+
+function rowOfTheLentShades(rule) {
+    const lentShades = rule.lends.map((shade) => create('div', { className: 'shade' },
+        create('div', { className: 'lent', title: `${shade.usual} > ${shade.shiny}`, style: `background: linear-gradient(${shade.usual} 50%, ${shade.shiny} 50%)` }),
+        removeButton(() => changeTheRule(rule, () => { rule.lends = rule.lends.filter((other) => other !== shade); }))));
+    const others = rule.zones.flatMap((zone) => zone.shades.filter((shade) => !rule.lends.includes(shade)).map((shade) => ({ zone, shade })));
+    const add = create('select', { className: 'add', ariaLabel: 'Lend another color' }, create('option', { textContent: '+' }),
+        ...others.map(({ zone, shade }) => create('option', { textContent: `${zone.name}  ${shade.usual} > ${shade.shiny}` })));
+    add.onchange = () => changeTheRule(rule, () => rule.lends.push(others[add.selectedIndex - 1].shade));
+    return create('div', { className: 'zone' }, create('span', { textContent: 'lends' }), create('div', { className: 'shades' }, ...lentShades, add));
+}
+
+// The text of another Pokemon brings this Pokemon.
+function readTheTextOf(half) {
+    const { text, error } = editors[half];
+    const written = text.value;
+    try {
+        const rule = withItsLentShades(library.readRule(written));
+        pokemonOf[half] = everyPokemon.find(({ name }) => name === rule.pokemon) ?? pokemonOf[half];
+        rule.pokemon = pokemonOf[half].name;
+        rulesInUse.set(rule.pokemon, rule);
+        stopPicking();
+        drawTheRules();
+        text.value = written;
+        showEverything();
+    } catch (refusal) {
+        error.textContent = refusal.message;
+    }
+}
+
+function chooseThePokemonOf(half) {
+    const { value } = editors[half].pokemon;
+    const chosen = pokemonNamed(value);
+    if (chosen || (half === 'body' && value.trim() === '')) {
+        pokemonOf[half] = chosen;
+        stopPicking();
+        showEverything();
+    } else {
+        show(`No Pokémon is named ${value}.`);
+    }
+    drawTheRules();
+}
+
+function takeTheRuleOfTheGame(half) {
+    rulesInUse.delete(pokemonOf[half].name);
+    stopPicking();
+    drawTheRules();
+    showEverything();
+}
+
+function startFromNothing(rule) {
+    changeTheRule(rule, () => Object.assign(rule, { zones: [], lends: [] }));
+    startPicking(rule);
+}
+
+async function copyTheTextOf(half, button) {
+    const { text } = editors[half];
+    try {
+        await navigator.clipboard.writeText(text.value);
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    } catch {
+        text.select();
+    }
+}
+
+function createTheEditorOf(half) {
+    const title = create('h2');
+    const pokemon = create('input', { ariaLabel: `Pokémon of the ${half} rule`, autocomplete: 'off', spellcheck: false, placeholder: 'not fused', onchange: () => chooseThePokemonOf(half) });
+    pokemon.setAttribute('list', 'everyPokemon');
+    const reset = create('button', { type: 'button', textContent: 'Reset', onclick: () => takeTheRuleOfTheGame(half) });
+    const empty = create('button', { type: 'button', textContent: 'Start from nothing', onclick: () => startFromNothing(ruleOf(half)) });
+    const copy = create('button', { type: 'button', textContent: 'Copy', onclick: () => copyTheTextOf(half, copy) });
+    const buttons = create('div', { className: 'buttons' }, reset, empty, copy);
+    const zones = create('div');
+    const lends = create('div');
+    const text = create('textarea', { ariaLabel: `Text of the ${half} rule`, spellcheck: false, rows: 9, oninput: () => readTheTextOf(half) });
+    const error = create('div', { className: 'error', role: 'alert' });
+    editors[half] = { title, pokemon, buttons, reset, zones, lends, text, error };
+    element('rules').append(create('article', {}, create('div', { className: 'title' }, title, pokemon, buttons), zones, lends, text, error));
+}
+
+// ─── A click on a usual color ────────────────────────────────────────────────
+
+function startPicking(rule, zone) {
+    picking = { rule, zone };
+    document.body.classList.add('picking');
+    drawTheRules();
+    show(`Click a color of the Usual pictures to ${zone ? `add it to ${zone.name}` : 'start a new zone'}.`);
+    element('message').scrollIntoView({ block: 'nearest' });
+}
+
+function stopPicking() {
+    if (picking) {
+        picking = undefined;
+        document.body.classList.remove('picking');
+        drawTheRules();
+        show('');
+    }
+}
+
+function nameOfANewZone(rule) {
+    let number = 1;
+    while (rule.zones.some((zone) => zone.name === `zone${number}`)) {
+        ++number;
+    }
+    return `zone${number}`;
+}
+
+// Gives the shade that now has this color.
+function addTheColor(color) {
+    const { rule, zone } = picking;
+    const knownShade = zone?.shades.find(({ usual }) => usual === color);
+    const shade = knownShade ?? { usual: color, shiny: color };
+    stopPicking();
+    changeTheRule(rule, () => {
+        if (!zone) {
+            rule.zones.push({ name: nameOfANewZone(rule), shades: [shade] });
+        } else if (!knownShade) {
+            zone.shades.push(shade);
+        }
+    });
+    return shade;
+}
+
+// The shade that the color of a pixel follows.
+function shadeAt(drawing, place) {
+    const distanceTo = ({ usual }) => library.distanceBetween(usual, codeAt(drawing.pixels, place));
+    return zoneAt(drawing, place)?.zone.shades.reduce((closest, shade) => (distanceTo(shade) < distanceTo(closest) ? shade : closest));
+}
+
+function openTheShinyColorOf(shade) {
+    const column = Array.from(element('rules').querySelectorAll('.shade')).find((other) => other.shade === shade);
+    const [, shinyColor] = column.querySelectorAll('input');
+    shinyColor.focus();
+    shinyColor.showPicker?.();
+}
+
+function clickOnAUsualColor(event, drawing) {
+    const place = drawing && placeUnder(event, drawing);
+    const shade = place !== undefined && (picking ? addTheColor(codeAt(drawing.pixels, place)) : shadeAt(drawing, place));
+    if (shade) {
+        openTheShinyColorOf(shade);
+    }
+}
+
+// ─── The sprites of the game ─────────────────────────────────────────────────
+
+const versionsOfSprites = new Map();    // '6.299' => ['', 'a', 'b']
+const sheets = new Map();
+let lastRequest = 0;
+
+const readTheName = (name) => name.match(/^(?<numbers>(?<head>\d+)(?:\.(?<body>\d+))?)(?<letters>[a-z]*)$/)?.groups;
+
+// Nothing when the game does not have this file.
+async function fetchFromTheGame(path) {
+    const answer = await fetch(repository + path);
+    if (!answer.ok && answer.status !== 404) {
+        throw new Error(`answer ${answer.status}`);
+    }
+    return answer.ok ? answer : undefined;
+}
+
+async function readTheSheet(path) {
+    const answer = await fetchFromTheGame(`Graphics/CustomBattlers/spritesheets/${path}`);
+    return answer && library.readPng(new Uint8Array(await answer.arrayBuffer()));
+}
+
+// The sheets are large: only the last ones are kept.
+async function sheetAt(path) {
+    if (!sheets.has(path)) {
+        sheets.set(path, await readTheSheet(path));
+        if (sheets.size > 4) {
+            sheets.delete(sheets.keys().next().value);
+        }
+    }
+    return sheets.get(path);
+}
+
+// Nothing when the sheet has no drawing at this place.
+function pixelsInTheSheet(sheet, place) {
+    const spritesPerRow = sheet.width / side;
+    const [column, row] = [place % spritesPerRow, Math.floor(place / spritesPerRow)];
+    const pixels = new Uint8ClampedArray(4 * side * side);
+    for (let line = 0; line < side; ++line) {
+        const start = 4 * ((row * side + line) * sheet.width + column * side);
+        pixels.set(sheet.pixels.subarray(start, start + 4 * side), 4 * line * side);
+    }
+    return pixels.some((level) => level > 0) ? pixels : undefined;
+}
+
+// A sheet holds all the bodies of a head, or all the versions of a Pokemon that is not fused.
+async function pixelsOfTheSprite({ head, body, letters }) {
+    const versionNumber = [...letters].reduce((number, letter) => 26 * number + letter.charCodeAt(0) - 96, 0);
+    const [path, place] = body ? [`spritesheets_custom/${head}/${head}${letters}.png`, Number(body)] : [`spritesheets_base/${head}.png`, versionNumber];
+    const sheet = await sheetAt(path);
+    return sheet && pixelsInTheSheet(sheet, place);
+}
+
+const originals = new Map();    // the sprites of the Pokemon that are not fused, by their numbers
+
+async function readTheOriginalOf(number) {
+    const sheet = await readTheSheet(`spritesheets_base/${number}.png`);
+    const pixels = sheet && pixelsInTheSheet(sheet, 0);
+    originals.set(number, pixels && { width: side, height: side, pixels });
+    showEverything();
+}
+
+// Nothing the first time: the sprite is asked for, and shown when it comes.
+function originalOf({ number }) {
+    if (number && !originals.has(number)) {
+        originals.set(number, undefined);
+        readTheOriginalOf(number).catch(() => originals.delete(number));
+    }
+    return originals.get(number);
+}
+
+function takeTheRulesOf(name) {
+    const { head, body } = readTheName(name);
+    Object.assign(pokemonOf, { head: pokemonOfTheGame.get(head), body: pokemonOfTheGame.get(body) });
+    stopPicking();
+    drawTheRules();
+}
+
+// Says whether the game has this sprite.
+async function showTheSprite(name) {
+    const request = ++lastRequest;
+    const numbers = readTheName(name);
+    const [head, body] = [pokemonOfTheGame.get(numbers.head), pokemonOfTheGame.get(numbers.body)];
+    const title = `${head.english}${body ? ` + ${body.english}` : ''}`;
+    element('spriteHead').value = head.english;
+    element('spriteBody').value = body?.english ?? '';
+    showTheVersions(name);
+    show(`Loading ${title}…`);
+    if (body) {
+        [head, body].forEach(originalOf);    // asks for them now, so that they come with the sprite
+    }
+    let pixels;
+    try {
+        pixels = await pixelsOfTheSprite(numbers);
+    } catch (error) {
+        if (request === lastRequest) {
+            show(`The sprites of the game cannot be loaded (${error.message}). A picture of yours works without them.`);
+        }
+        return true;
+    }
+    if (request !== lastRequest) {
+        return true;
+    }
+    if (!pixels) {
+        show(`The game has no sprite of ${title} yet (${name}.png).`);
+        return false;
+    }
+    takeTheRulesOf(name);
+    picture = { name, width: side, height: side, pixels };
+    history.replaceState(null, '', `#${name}`);
+    show('');
+    showEverything();
+    return true;
+}
+
+function showTheVersions(name) {
+    const { numbers } = readTheName(name);
+    const versions = versionsOfSprites.get(numbers) ?? [readTheName(name).letters];
+    element('version').replaceChildren(...versions.map((letters) => create('option', { value: numbers + letters, textContent: numbers + letters })));
+    element('version').value = name;
+    element('version').disabled = versions.length < 2;
+}
+
+function showTheChosenFusion() {
+    const fields = [element('spriteHead'), element('spriteBody')];
+    const isFused = fields[1].value.trim() !== '';
+    const chosen = fields.slice(0, isFused ? 2 : 1).map((field) => ({ text: field.value, pokemon: pokemonNamed(field.value) }));
+    const unknown = chosen.find(({ pokemon }) => !pokemon?.number);
+    if (unknown) {
+        show(`No Pokémon of the game is named ${unknown.text || 'like that'}.`);
+        return;
+    }
+    const numbers = chosen.map(({ pokemon }) => pokemon.number).join('.');
+    showTheSprite(numbers + (versionsOfSprites.get(numbers)?.[0] ?? ''));
+}
+
+async function readTheListOfSprites() {
+    const lists = await Promise.all(['CUSTOM_SPRITES', 'BASE_SPRITES'].map(async (name) => (await fetchFromTheGame(`Data/sprites/${name}`))?.text() ?? ''));
+    for (const [, numbers, letters] of lists.join('\n').matchAll(/^(\d+(?:\.\d+)?)([a-z]*)\.png\r?$/gm)) {
+        versionsOfSprites.set(numbers, [...versionsOfSprites.get(numbers) ?? [], letters]);
+    }
+    for (const versions of versionsOfSprites.values()) {
+        versions.sort((one, other) => one.length - other.length || (one < other ? -1 : 1));
+    }
+}
+
+function isASprite(name) {
+    const numbers = readTheName(name);
+    return Boolean(numbers && pokemonOfTheGame.has(numbers.head) && (!numbers.body || pokemonOfTheGame.has(numbers.body)));
+}
+
+// The list names a few sprites that the sheets do not have yet: another one is then tried.
+async function showARandomFusion() {
+    const everySprite = [...versionsOfSprites.keys()];
+    let isShown = false;
+    while (!isShown) {
+        const numbers = everySprite[Math.floor(Math.random() * everySprite.length)];
+        if (numbers.includes('.') && isASprite(numbers)) {
+            isShown = await showTheSprite(numbers + versionsOfSprites.get(numbers)[0]);
+        }
+    }
+}
+
+// ─── A picture of the visitor ────────────────────────────────────────────────
+
+// The library reads the PNG files itself: some browsers change the colors a little to protect their users.
+async function readThePicture(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (bytes[0] === 0x89 && bytes[1] === 0x50) {
+        return library.readPng(bytes);
+    }
+    const bitmap = await createImageBitmap(file, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    context.drawImage(bitmap, 0, 0);
+    return { width: bitmap.width, height: bitmap.height, pixels: context.getImageData(0, 0, bitmap.width, bitmap.height).data };
+}
+
+// A file named like a sprite of the game, 6.299.png, brings its rules.
+async function showMyPicture(file) {
+    ++lastRequest;
+    try {
+        const name = file.name.replace(/\.[^.]*$/, '');
+        picture = { name, ...await readThePicture(file) };
+        if (isASprite(name)) {
+            takeTheRulesOf(name);
+        }
+        const sprite = element('version').value;
+        show(`${file.name}, with the rules below. `, create('button', { type: 'button', textContent: `Back to ${sprite}`, onclick: () => showTheSprite(sprite) }));
+        showEverything();
+    } catch (error) {
+        show(`${file.name} cannot be read: ${error.message}`);
+    }
+}
+
+function saveThePicture(halves, link) {
+    const file = new Blob([library.writePng(picture.width, picture.height, drawings.sprite.versions[halves])], { type: 'image/png' });
+    const address = URL.createObjectURL(file);
+    link.href = address;
+    link.download = `${picture.name}_${isFused() ? `${halves}_` : ''}shiny.png`;
+    setTimeout(() => URL.revokeObjectURL(address), 60_000);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
+createTheEditorOf('head');
+createTheEditorOf('body');
+
+for (const column of columns) {
+    for (const part of Object.keys(drawings)) {
+        const canvas = canvasOf(column, part);
+        canvas.onpointermove = (event) => describeThePixelUnder(event, drawings[part]);
+        canvas.onpointerdown = canvas.onpointermove;
+        canvas.onpointerleave = () => { element('color').textContent = ''; };
+        if (column === 'usual') {
+            canvas.onclick = (event) => clickOnAUsualColor(event, drawings[part]);
+        }
+    }
+    const link = element(column).querySelector('a');
+    if (link) {
+        link.onclick = () => saveThePicture(column, link);
+    }
+}
+document.onkeydown = (event) => { if (event.key === 'Escape') { stopPicking(); } };
+
+element('sprite').onsubmit = (event) => event.preventDefault();
+element('spriteHead').onchange = showTheChosenFusion;
+element('spriteBody').onchange = showTheChosenFusion;
+element('version').onchange = () => showTheSprite(element('version').value);
+element('swap').onclick = () => {
+    const [head, body] = [element('spriteHead'), element('spriteBody')];
+    if (body.value.trim() !== '') {
+        [head.value, body.value] = [body.value, head.value];
+        showTheChosenFusion();
+    }
+};
+element('random').onclick = showARandomFusion;
+
+element('ownPicture').onchange = ({ target }) => target.files[0] && showMyPicture(target.files[0]);
+document.ondragover = (event) => event.preventDefault();
+document.ondrop = (event) => {
+    event.preventDefault();
+    if (event.dataTransfer.files[0]) {
+        showMyPicture(event.dataTransfer.files[0]);
+    }
+};
+document.onpaste = ({ clipboardData }) => clipboardData.files[0] && showMyPicture(clipboardData.files[0]);
+
+const spriteInTheAddress = () => (isASprite(location.hash.slice(1)) ? location.hash.slice(1) : undefined);
+window.onhashchange = () => spriteInTheAddress() && showTheSprite(spriteInTheAddress());
+
+const spriteToShowFirst = spriteInTheAddress() ?? firstSprite;
+takeTheRulesOf(spriteToShowFirst);
+await showTheSprite(spriteToShowFirst);
+readTheListOfSprites().then(() => {
+    element('random').disabled = false;
+    showTheVersions(element('version').value);
+}, () => {});
+</script>
+</body>
+</html>

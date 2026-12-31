@@ -1,0 +1,8 @@
+{
+  "name": "pifshiny",
+  "version": "0.0.0",
+  "description": "The shiny versions of the sprites of Pokémon Infinite Fusion",
+  "type": "module",
+  "exports": "./pifshiny.mjs",
+  "files": ["pifshiny.mjs"]
+}

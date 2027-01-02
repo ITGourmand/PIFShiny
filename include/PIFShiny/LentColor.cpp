@@ -8,7 +8,7 @@ namespace {
 
 constexpr double black = 0;
 constexpr double white = 1;
-constexpr double leastContrast = 0.3;    // the lights keep at least 30% of their contrast, even when the lent color is white
+constexpr double leastContrast = 0.3;    // the lights keep at least 30% of their contrast, even when the color that it takes is white
 constexpr double leastHeight = 0.01;     // nothing can be divided by 0
 
 }

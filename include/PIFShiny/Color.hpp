@@ -13,7 +13,12 @@ struct Color {
 
     [[nodiscard]] double distanceTo(const Color& other) const;
     [[nodiscard]] bool looksLike(const Color& other) const;
+    // The lines of a drawing.
     [[nodiscard]] bool isAlmostBlack() const;
+    // A black fur.
+    [[nodiscard]] bool isDarkGrey() const;
+    // A white belly, a yellow wing...
+    [[nodiscard]] bool isLight() const;
     // 0 for a grey, more for a bright red or a bright blue.
     [[nodiscard]] double vividness() const;
     [[nodiscard]] bool hasTheTintOf(const Color& other) const;

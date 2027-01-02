@@ -85,7 +85,7 @@ std::size_t Half::newPixelCount() const
 
 void Half::lendItsColors()
 {
-    lend(palette.lentShades(), otherAreas, shinyColors);
+    lend(palette.lentZones(), otherAreas, shinyColors);
 }
 
 void Half::paintTheAreasThatLookLikeIt()

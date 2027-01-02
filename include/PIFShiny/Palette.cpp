@@ -21,26 +21,41 @@ std::vector<Shade> asTheEyeSeesThem(const std::vector<Rule::Shade>& writtenShade
 }
 
 Palette::Palette(const Rule& rule)
+    : Palette(std::span(&rule, 1))
 {
-    add(rule);
 }
 
 Palette::Palette(std::span<const Rule> rules)
 {
     for (const Rule& rule : rules) {
-        add(rule);
+        addTheZonesOf(rule);
+    }
+    for (const Rule& rule : rules) {
+        addTheLentZonesOf(rule);
     }
 }
 
-void Palette::add(const Rule& rule)
+void Palette::addTheZonesOf(const Rule& rule)
 {
     for (const Rule::Zone& zone : rule.zones) {
         if (!zone.shades.empty()) {
             everyZone.emplace_back(asTheEyeSeesThem(zone.shades));
         }
     }
-    const std::vector<Shade> lentShades = asTheEyeSeesThem(rule.lends);
-    everyLentShade.insert(everyLentShade.end(), lentShades.begin(), lentShades.end());
+}
+
+void Palette::addTheLentZonesOf(const Rule& rule)
+{
+    for (const Shade& lentShade : asTheEyeSeesThem(rule.lends)) {
+        everyLentZone.emplace_back(lentShade, zoneOf(lentShade));
+    }
+}
+
+// A lent shade that is in no zone is a zone by itself.
+Zone Palette::zoneOf(const Shade& lentShade) const
+{
+    const auto itsZone = std::ranges::find_if(everyZone, [&](const Zone& zone) { return std::ranges::contains(zone.shades(), lentShade); });
+    return itsZone == everyZone.end() ? Zone({lentShade}) : *itsZone;
 }
 
 bool Palette::owns(const Zone& zone) const
@@ -50,7 +65,7 @@ bool Palette::owns(const Zone& zone) const
 
 bool Palette::lendsAShadeOf(const Zone& zone) const
 {
-    return std::ranges::any_of(zone.shades(), [&](const Shade& shade) { return std::ranges::contains(everyLentShade, shade); });
+    return std::ranges::any_of(everyLentZone, [&](const LentZone& lentZone) { return std::ranges::contains(zone.shades(), lentZone.middleShade()); });
 }
 
 }

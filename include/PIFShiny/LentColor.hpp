@@ -5,7 +5,7 @@
 
 namespace PIFShiny {
 
-// A color that the shiny half lends to an area: it becomes the middle color of this area.
+// A color that an area takes: it becomes the middle color of this area.
 // The lights of the area stay lighter than it, and the shadows stay darker.
 class LentColor {
 public:

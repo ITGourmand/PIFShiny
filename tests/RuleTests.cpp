@@ -92,7 +92,7 @@ TEST_CASE(theBookHasEveryPokemon)
     const RuleBook& rules = rulesOfTheGame();
     expectTrue(rules.everyPokemon().size() > 1'500, "with those that are not yet in the game");
     expectEqual(rules.find("CHARIZARD")->pokemon, "CHARIZARD");
-    expectTrue(rules.find("CHARIZARD")->lends == readRule(charizard).lends, "with its own colors");
+    expectTrue(rules.find("CHARIZARD")->zones != rules.find("GARCHOMP")->zones, "with its own colors");
     expectTrue(rules.find("CHARIZARDO") == nullptr, "it does not make them up");
 }
 

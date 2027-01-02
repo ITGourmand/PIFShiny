@@ -12,6 +12,9 @@ struct Shade {
     Color shiny;
 
     [[nodiscard]] bool changes() const { return !usual.looksLike(shiny); }
+    // A color that is a little lighter than the usual one becomes a little lighter than the shiny one.
+    [[nodiscard]] Color shinyColorOf(const Color& color) const;
+
     bool operator==(const Shade&) const = default;
 };
 
@@ -27,12 +30,11 @@ public:
     [[nodiscard]] Color shinyColorOf(const Color& color) const;
     [[nodiscard]] bool changesTheColor(const Color& color) const;
     [[nodiscard]] bool changes() const;
+    [[nodiscard]] const Shade& closestShadeTo(const Color& color) const;
 
     bool operator==(const Zone&) const = default;
 
 private:
-    [[nodiscard]] const Shade& closestShadeTo(const Color& color) const;
-
     std::vector<Shade> everyShade;
 };
 

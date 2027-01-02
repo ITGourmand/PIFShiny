@@ -5,6 +5,11 @@
 
 namespace PIFShiny {
 
+Color Shade::shinyColorOf(const Color& color) const
+{
+    return shiny.withLightness(shiny.lightness + color.lightness - usual.lightness);
+}
+
 Zone::Zone(std::vector<Shade> itsShades)
     : everyShade(std::move(itsShades))
 {
@@ -15,14 +20,10 @@ double Zone::distanceTo(const Color& color) const
     return closestShadeTo(color).usual.distanceTo(color);
 }
 
-// A color that is a little lighter than its closest shade stays a little lighter than the shiny color of this shade.
 Color Zone::shinyColorOf(const Color& color) const
 {
     const Shade& shade = closestShadeTo(color);
-    if (shade.usual == shade.shiny) {
-        return color;
-    }
-    return shade.shiny.withLightness(shade.shiny.lightness + color.lightness - shade.usual.lightness);
+    return shade.usual == shade.shiny ? color : shade.shinyColorOf(color);
 }
 
 bool Zone::changesTheColor(const Color& color) const

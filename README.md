@@ -23,9 +23,13 @@ CHARIZARD: {
 ```
 
 - `#EE8329 > #837B94`: this usual color becomes this shiny color, and the colors close to it follow.
-- `orange`, `teal`, `black`: the zones of the Pokémon. Their names are only labels.
-- `lends`: some fusions hardly show one of their halves. When this half is shiny, it lends these colors: the first one to the
-  largest part of the sprite, the second one to the next.
+- `orange`, `teal`, `black`: the zones of the Pokémon. Their names are only labels, but keep its blacks and its dark greys
+  together in a zone of their own: in another zone, the black parts of a fusion would change with it.
+- `lends`: some fusions hardly show one of their halves. When this half is shiny, it lends the zones of these colors: the
+  first one to the largest part of the sprite, the second one to the next. The color goes to the middle of the part, and
+  the other colors of its zone go to its shadows and its lights. A black part refuses a light color and a light part
+  refuses a black one: the color goes to the next part. The best choice is the middle color of each large zone, from the
+  largest zone to the smallest.
 
 When both halves are shiny, a color that both of them change becomes the mix of its two shiny colors.
 
@@ -83,11 +87,11 @@ sprite:
 | | |
 |---|---|
 | `Rule`, `RuleReader`, `RuleBook` | what `SHINY_ZONES.rb` says |
-| `Palette`, `Zone` | the zones of a Pokémon and the shades that it lends, as the eye sees them |
+| `Palette`, `Zone` | the zones of a Pokémon and those that it lends, as the eye sees them |
 | `Drawing` | the colors of the sprite, and how many pixels have each of them |
 | `AreaFinder`, `Area` | each color goes to the zone of the head or of the body that it looks like |
 | `Painter`, `Half` | what a shiny half changes, or both |
-| `Lender`, `LentColor` | the colors that a half lends when nobody would see that it is shiny |
+| `Lender`, `LentZone`, `LentColor` | the zones that a half lends when nobody would see that it is shiny |
 | `Color`, `Eye` | what a color is ([OKLab](https://bottosson.github.io/posts/oklab/)) |
 | `Png`, `Zlib` | the files |
 

@@ -9,6 +9,9 @@ namespace {
 
 constexpr double weightOfLightness = 0.5;    // light fur and dark fur are the same fur: lightness counts half as much as the tint
 constexpr double almostBlack = 0.24;         // the lines of a drawing are darker than this
+constexpr double darkGrey = 0.42;            // a black fur is darker than this...
+constexpr double tintOfADarkGrey = 0.035;    // ...and less vivid than this: a more vivid one is dark blue, dark green...
+constexpr double light = 0.75;               // a white belly is lighter than this
 constexpr double almostGrey = 0.04;          // a color that is less vivid than this hardly has a tint
 constexpr double sameTint = 0.5;             // light green and dark green have the same tint, green and yellow do not
 constexpr double mostVividMix = 2.2;         // a mix does not become more than 2.2 times as vivid
@@ -47,6 +50,16 @@ bool Color::looksLike(const Color& other) const
 bool Color::isAlmostBlack() const
 {
     return lightness < almostBlack;
+}
+
+bool Color::isDarkGrey() const
+{
+    return lightness < darkGrey && vividness() < tintOfADarkGrey;
+}
+
+bool Color::isLight() const
+{
+    return lightness > light;
 }
 
 double Color::vividness() const

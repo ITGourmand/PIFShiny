@@ -11,9 +11,14 @@
 # #000000 > #000000     This color never changes.
 # orange, teal, black   The zones of the Pokemon: its fur, its wings, its lines... Their names are only labels.
 # lends                 Some fusions are drawn with the colors of one half only: when the other half is shiny,
-#                       nobody would see it. So it lends these colors: the first one to the largest area of the
-#                       drawing, the second one to the next area... Each becomes the middle shade of its area, and
-#                       the lights and shadows follow. A color changed in its zone must change here too.
+#                       nobody would see it. So it lends the zones of these colors: the first one to the largest area
+#                       of the drawing, the second one to the next area... The color goes to the middle of the area,
+#                       and the other colors of its zone go to the shadows and to the lights. A black area refuses a
+#                       light color and a light area refuses a black one: the color goes to the next area.
+#                       The best choice: the middle color of each large zone, from the largest zone to the smallest.
+#                       A color changed in its zone must change here too.
+#
+# The blacks and the dark greys go in the black zone: in another zone, the black parts of a fusion would change with it.
 #
 # The order of the zones and of their colors changes nothing: only the order of "lends" counts.
 # A triple fusion has the colors of its three Pokemon.
@@ -23,7 +28,7 @@ SHINY_ZONES = {
     light_yellow: "#5A3908 > #8B5218, #835A10 > #AC6A29, #AC8B18 > #CD9C20, #CDBD20 > #EECD31, #FFE629 > #FFF683",
     dark_yellow:  "#5A3900 > #5A3139, #836208 > #8B626A, #AC8329 > #BD8B94, #F6F6A4 > #FFF6DE",
     black:        "#101010 > #101010",
-    lends:        "#FFE629 > #FFF683, #AC8329 > #BD8B94",
+    lends:        "#CDBD20 > #EECD31, #AC8329 > #BD8B94",
   },
   ABSOL: {
     purple: "#626283 > #7B5A8B, #8B8BAC > #BD9CCD, #B4B4D5 > #DEBDEE, #D5DEEE > #EEDEF6, #FFFFFF > #FFFFFF",
@@ -77,7 +82,7 @@ SHINY_ZONES = {
     light_blue: "#73739C > #838394, #ACB4C5 > #ACB4C5, #CDCDE6 > #BDBDD5, #DEE6EE > #DEDEEE, #FFFFFF > #EEF6FF",
     dark_blue:  "#29395A > #A46A00, #4A6294 > #C58B39, #109CCD > #DEAC5A, #5AC5FF > #FFE662, #9CDEFF > #FFFFA4",
     black:      "#000000 > #101010, #101010 > #101010",
-    lends:      "#FFFFFF > #EEF6FF, #109CCD > #DEAC5A",
+    lends:      "#CDCDE6 > #BDBDD5, #109CCD > #DEAC5A",
   },
   AMAURA: {
     light_blue: "#537180 > #6E6E81, #85B4CC > #B1CBCD, #A6E1FF > #E9FDF1, #FFF2B2 > #F8FABA",
@@ -100,7 +105,7 @@ SHINY_ZONES = {
     white:  "#626A6A > #626A6A, #ACACAC > #ACACAC, #E6E6E6 > #E6E6E6, #FFFFFF > #FFFFFF",
     red:    "#5A0000 > #001094, #8B2000 > #0839C5, #C54100 > #316AEE, #FF6200 > #7BB4F6",
     black:  "#101010 > #101010",
-    lends:  "#FFEE4A > #FFC5EE, #E6E6E6 > #E6E6E6",
+    lends:  "#FFC510 > #D5A4C5, #FFFFFF > #FFFFFF",
   },
   ANORITH: {
     dark_grey:  "#5A735A > #B4834A, #738B73 > #CD9C62, #8BAC8B > #EECD83, #ACCDAC > #FFE6AC",
@@ -168,7 +173,7 @@ SHINY_ZONES = {
     grey:       "#4B6F76 > #405B78, #4D7793 > #496482, #94B7BD > #6F94C1, #84BED8 > #7499C6, #D4EDF3 > #8FBAE7",
     light_blue: "#3689B3 > #259FAA, #1490E1 > #35AAB5, #4CC3FF > #27EEFF",
     black:      "#101010 > #101010",
-    lends:      "#657DAC > #B1CBCD, #FFF2B2 > #F9F9C0",
+    lends:      "#81A0DC > #E9FDF1, #FFF2B2 > #F9F9C0, #D4EDF3 > #8FBAE7",
   },
   AXEW: {
     dark_green:  "#313929 > #413929, #4A5239 > #5A5239, #626A4A > #736A4A, #6A7B4A > #8B7B4A, #94A45A > #C5B473, #ACBD62 > #C5BD62, #D5E694 > #FFFF94",
@@ -215,7 +220,7 @@ SHINY_ZONES = {
     teal:  "#315A83 > #9C6A00, #1073AC > #A47B00, #2094BD > #CD9400, #31B4E6 > #E6C500, #62CDF6 > #FFEE00",
     grey:  "#293141 > #394152, #525252 > #737383, #8B94A4 > #949CAC, #BDBDC5 > #B4B4BD, #D5D5DE > #D5D5DE",
     black: "#000000 > #101010, #101010 > #101010",
-    lends: "#31B4E6 > #E6C500, #8B94A4 > #949CAC",
+    lends: "#2094BD > #CD9400, #8B94A4 > #949CAC",
   },
   BASTIODON: {
     grey:   "#202020 > #101829, #292931 > #182039, #2C2A34 > #312973, #41394A > #31295A, #443A4C > #312973, #62626A > #41628B, #8B8B9C > #8B8B9C, #D5D5D5 > #D5D5D5",
@@ -230,7 +235,7 @@ SHINY_ZONES = {
     grey:   "#626262 > #626262, #C5C5C5 > #C5C5C5, #FFFFFF > #FFFFFF",
     red:    "#AC3100 > #AC3100",
     black:  "#101010 > #101010",
-    lends:  "#F6E64A > #FFBD8B, #527B08 > #C59400",
+    lends:  "#DEBD29 > #EE9C6A, #527B08 > #C59400",
   },
   BEAUTIFLY: {
     dark_grey:  "#393931 > #31004A, #6A6262 > #6A3173",
@@ -269,13 +274,13 @@ SHINY_ZONES = {
     green: "#416A10 > #9C6A08, #62A441 > #C5A408, #7BC552 > #DED539, #ACEE94 > #F6FF52",
     pink:  "#732000 > #835A73, #B44131 > #AC83A4, #D5626A > #D5ACC5, #E68B94 > #F6C5E6, #FFFFFF > #FFFFFF",
     black: "#000000 > #000000, #040204 > #000000",
-    lends: "#7BC552 > #DED539, #AC7B41 > #AC7B41",
+    lends: "#62A441 > #C5A408, #D5BD62 > #DEC518",
   },
   BEWEAR: {
     pink:  "#993D4C > #80590D, #D97787 > #CC9629, #FFA6B5 > #FFC44C",
     grey:  "#262626 > #262626, #404040 > #404040, #595959 > #595959, #737373 > #737373, #BFBFBF > #BFBFBF, #F8F8F8 > #F8F8F8",
     black: "#101010 > #101010",
-    lends: "#D97787 > #CC9629, #595959 > #595959",
+    lends: "#595959 > #595959, #FFA6B5 > #FFC44C",
   },
   BIBAREL: {
     brown: "#5A3931 > #6A5231, #8B5A31 > #947339, #BD834A > #C5A452",
@@ -386,14 +391,14 @@ SHINY_ZONES = {
     dark_green:  "#003910 > #732018, #186A31 > #A43118, #31944A > #CD4A41, #62BD6A > #EE7B62",
     yellow:      "#8B6A39 > #946A29, #F6BD18 > #FFD518, #FFE639 > #FFFF5A",
     black:       "#101010 > #101010",
-    lends:       "#94C552 > #DEAC39, #31944A > #CD4A41",
+    lends:       "#739C39 > #BD9418, #31944A > #CD4A41",
   },
   CACTURNE: {
     light_green: "#205200 > #7B5A00, #4A7310 > #A47B10, #7BA462 > #BD8B29, #8BBD62 > #D5AC62, #A4D573 > #EED583, #BDEE83 > #FFEEA4",
     dark_green:  "#186A20 > #7B0800, #319452 > #8B2920, #4AA452 > #CD6A52, #62B46A > #E68362",
     brown:       "#525252 > #6A6A6A, #8B6A39 > #8B6A39, #F6CD00 > #F6CD00",
     black:       "#101010 > #101010",
-    lends:       "#A4D573 > #EED583, #319452 > #8B2920",
+    lends:       "#7BA462 > #BD8B29, #319452 > #8B2920",
   },
   CAMERUPT: {
     orange: "#732939 > #393952, #C53920 > #4A4A62, #EE6A4A > #73738B, #F68B62 > #9494AC",
@@ -417,7 +422,7 @@ SHINY_ZONES = {
     dark_blue:  "#29295A > #416A00, #314A9C > #739C18, #417BBD > #9CC518",
     light_blue: "#A4BDD5 > #A4BDD5, #FFFFFF > #FFFFFF",
     black:      "#101010 > #101010",
-    lends:      "#417BBD > #9CC518, #BD3941 > #52AC9C, #EEBD29 > #EEBD29",
+    lends:      "#CD9429 > #CD9429, #BD3941 > #52AC9C, #314A9C > #739C18",
   },
   CASCOON: {
     purple: "#6A6273 > #318331, #838394 > #52A452, #B49CCD > #83C529, #ACACB4 > #6AB452, #DEBDE6 > #9CDE62, #EED5EE > #C5FF83, #EEE6FF > #D5FFB4",
@@ -435,7 +440,7 @@ SHINY_ZONES = {
     dark_blue:  "#005AAB > #007A89, #6273BD > #379AA9, #0581E2 > #32B1A4, #738BD5 > #48C2B4, #94B4CD > #5FD4B5, #9EBFD7 > #6BDFC0, #B4C5DE > #85DE7E, #C8EDFF > #78FE5D, #CDEEF6 > #79FF5E",
     grey:       "#4A575E > #4A5055, #5A5A52 > #4F555A, #838D92 > #688191, #948B94 > #6B8494, #B9BDBF > #95ABBC, #C5C5C5 > #9DB4C5, #FFFFFF > #FCFCFC",
     black:      "#181818 > #191919",
-    lends:      "#0581E2 > #32B1A4, #83B4C5 > #84B3C5, #948B94 > #6B8494",
+    lends:      "#83B4C5 > #84B3C5, #948B94 > #6B8494, #94B4CD > #5FD4B5",
   },
   CASTFORM_SNOWY: {
     teal:         "#295239 > #29523C, #4A524A > #4A524B, #52736A > #52736D, #73A48B > #73A590, #7DA3A8 > #77A994, #8BCDAC > #8CCEB3, #BDE6E6 > #BEE3E6, #FFFFFF > #FCFCFC",
@@ -449,7 +454,7 @@ SHINY_ZONES = {
     light_orange: "#CD5A4A > #BF4B6A, #EE7B4A > #DB5070, #E68B2F > #E9405A, #FF9C41 > #FF566C",
     purple:       "#5A5A52 > #5A5155, #D5CDE6 > #CCB3C0, #FFFFFF > #F0DEE7",
     black:        "#181818 > #191919",
-    lends:        "#E6D56A > #E7A17B, #EE7B4A > #DB5070, #D5CDE6 > #CCB3C0",
+    lends:        "#FF9C62 > #FFB463, #D5CDE6 > #CCB3C0, #CD5A4A > #BF4B6A",
   },
   CATERPIE: {
     green: "#185A41 > #945220, #207B4A > #B47B10, #31AC41 > #EEAC29, #4AC529 > #F6C518, #6AD531 > #FFE620, #ACF641 > #FFFF41",
@@ -481,20 +486,22 @@ SHINY_ZONES = {
     lends:      "#FFD5D5 > #FFEECD, #FF835A > #94DE31, #FFACAC > #EECD94",
   },
   CHARIZARD: {
-    orange: "#833118 > #313941, #CD5241 > #5A5A6A, #EE8329 > #837B94, #EEB45A > #BDBDAC, #EEDE7B > #DEDEAC",
+    orange: "#833118 > #313941, #CD5241 > #5A5A6A, #EE8329 > #837B94",
+    cream:  "#EEB45A > #BDBDAC, #EEDE7B > #DEDEAC",
     teal:   "#084152 > #831029, #207394 > #BD2041",
     red:    "#E64110 > #D55210",
     yellow: "#F6A410 > #E6B410, #FFD510 > #E6E610",
     white:  "#626262 > #626262, #CDCDCD > #CDCDCD, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000",
-    lends:  "#EE8329 > #837B94, #084152 > #831029",
+    lends:  "#EE8329 > #837B94, #084152 > #831029, #EEDE7B > #DEDEAC",
   },
   CHARMANDER: {
-    yellow: "#8B2900 > #944A00, #E63900 > #FF5A20, #DE5239 > #EE9C00, #FF9441 > #FFDE29, #F6A400 > #FFB410, #E6AC5A > #E6CD52, #FFC562 > #FFF6A4, #FFD508 > #FFDE10, #FFD57B > #FFF673, #FFFFFF > #FFFFFF",
+    yellow: "#8B2900 > #944A00, #E63900 > #FF5A20, #DE5239 > #EE9C00, #FF9441 > #FFDE29, #F6A400 > #FFB410, #FFD508 > #FFDE10",
+    cream:  "#E6AC5A > #E6CD52, #FFC562 > #FFF6A4, #FFD57B > #FFF673, #FFFFFF > #FFFFFF",
     teal:   "#188BB4 > #418B94, #31ACEE > #94C5E6",
     blue:   "#08398B > #18314A",
     black:  "#101010 > #101010",
-    lends:  "#FF9441 > #FFDE29",
+    lends:  "#FF9441 > #FFDE29, #FFD57B > #FFF673",
   },
   CHARMELEON: {
     orange: "#942010 > #945200, #CD3939 > #DEA429, #FF524A > #FFE600, #FF836A > #FFEE8B, #FFA400 > #FFB410, #FFD56A > #FFF6AC, #FFDE29 > #FFE631",
@@ -503,7 +510,7 @@ SHINY_ZONES = {
     grey:   "#6A6A6A > #6A6A6A, #B4B4B4 > #B4B4B4, #FFFFFF > #FFFFFF",
     blue:   "#005AFF > #297329",
     black:  "#101010 > #101010",
-    lends:  "#FF524A > #FFE600",
+    lends:  "#FF524A > #FFE600, #CDAC7B > #F6EE83",
   },
   CHESNAUGHT: {
     brown: "#8D704E > #2E4526, #B59A7A > #486D3A, #F7DBAA > #62944F",
@@ -518,7 +525,7 @@ SHINY_ZONES = {
     brown:  "#543525 > #4D2F26, #7D5037 > #734638, #BB8665 > #B88A6D, #FEB183 > #F7B58D, #F8F8F8 > #F8F8F8",
     orange: "#F26130 > #ECEC4D",
     black:  "#101010 > #101010",
-    lends:  "#75992E > #863430, #FEB183 > #F7B58D",
+    lends:  "#A6D941 > #B8413B, #BB8665 > #B88A6D",
   },
   CHIKORITA: {
     yellow: "#395A08 > #836A00, #415A18 > #836A00, #738B10 > #BDAC20, #839452 > #BDAC20, #B4CD6A > #CDCD39, #D5F68B > #F6FF62, #EEFFC5 > #FFFFCD",
@@ -526,7 +533,7 @@ SHINY_ZONES = {
     red:    "#C52929 > #C52929, #EE7B7B > #EE7B7B",
     grey:   "#62415A > #62415A, #C5C5C5 > #C5C5C5, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#D5F68B > #F6FF62, #83E631 > #FFDE94",
+    lends:  "#D5F68B > #F6FF62, #6AB429 > #EEA46A",
   },
   CHIMCHAR: {
     brown:  "#7B4110 > #6A1029, #B46A29 > #AC1852, #DE8300 > #D53162, #FFAC52 > #F65A7B",
@@ -534,21 +541,21 @@ SHINY_ZONES = {
     red:    "#9C3131 > #A4414A, #E63131 > #E63141, #E63941 > #E63941, #EE6A6A > #F68B4A",
     white:  "#626273 > #626273, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#FFAC52 > #F65A7B, #FFE6AC > #F6EE9C, #E63941 > #E63941",
+    lends:  "#DE8300 > #D53162, #FFE6AC > #F6EE9C",
   },
   CHIMECHO: {
     blue:   "#414A6A > #39834A, #6A94B4 > #6ABD7B, #9CC5E6 > #94E694, #C5E6FF > #CDFFCD, #FFFFFF > #FFFFFF",
     pink:   "#7B2941 > #9C4100, #B4415A > #CD6A00, #F6527B > #FFBD29, #F45A74 > #F69400, #CD8BB4 > #F69400",
     orange: "#A47352 > #A47352, #E6A44A > #E6A44A, #FFD55A > #FFCD5A, #FFE694 > #FFE694",
     black:  "#000000 > #101010, #101010 > #101010",
-    lends:  "#C5E6FF > #CDFFCD, #F6527B > #FFBD29, #E6A44A > #E6A44A",
+    lends:  "#9CC5E6 > #94E694, #F6527B > #FFBD29",
   },
   CHINCHOU: {
     blue:   "#08295A > #00295A, #295294 > #105A9C, #5A73C5 > #317BD5, #6AA4E6 > #39ACF6, #7BBDE6 > #5AC5E6, #94CDE6 > #83DEEE, #94CEE4 > #83FFFF",
     yellow: "#522918 > #204108, #836252 > #396A10, #C59400 > #8BC541, #E6B429 > #ACE639, #FFCD52 > #C5FF31, #FFEE83 > #EEFF7B, #F8F8D8 > #F8FF85",
     red:    "#B40000 > #B40000",
     black:  "#000000 > #000000, #040204 > #000000, #101010 > #000000",
-    lends:  "#6AA4E6 > #39ACF6, #FFEE83 > #EEFF7B",
+    lends:  "#5A73C5 > #317BD5, #FFCD52 > #C5FF31",
   },
   CHINGLING: {
     yellow: "#62524A > #625A39, #836A4A > #837B4A, #BD9C4A > #BDB452, #FFD55A > #F6F662, #FFE694 > #FFFF8B",
@@ -647,7 +654,7 @@ SHINY_ZONES = {
     grey:  "#394A5A > #6A6A4A, #627383 > #838362, #737B8B > #737B8B, #83949C > #9C9C83, #A4B4BD > #BDBDA4, #D5DEE6 > #D5DEE6, #FFFFFF > #FFFFFF",
     red:   "#BD1010 > #AC4141, #E64A4A > #CD6262",
     black: "#101010 > #101010",
-    lends: "#4A83BD > #BD4152, #83949C > #9C9C83",
+    lends: "#83949C > #9C9C83, #4A83BD > #BD4152",
   },
   CRAWDAUNT: {
     red:    "#8B2929 > #AC4A08, #CD3131 > #DE6A08, #EE5252 > #FF9400, #E66A00 > #FF9400, #F68B8B > #F6BD00",
@@ -776,7 +783,7 @@ SHINY_ZONES = {
     light_grey: "#737373 > #8C2D63, #BFBFBF > #C24885, #F2F2F2 > #FE5C9B",
     yellow:     "#B58351 > #B58351, #FFE566 > #FFE566",
     black:      "#101010 > #101010",
-    lends:      "#F291B2 > #F291B2, #FAF6F7 > #FAF6F7, #807380 > #635A63",
+    lends:      "#B3A1B3 > #8C7D8C, #F291B2 > #F291B2, #F2F2F2 > #FE5C9B",
   },
   DIGLETT: {
     light_brown: "#5A3118 > #523129, #A45A5A > #9C5A6A, #C57341 > #BD7352, #DE9C5A > #D59C6A",
@@ -839,7 +846,7 @@ SHINY_ZONES = {
     light_blue: "#78C0F0 > #EADA55, #7BCDFF > #F6E662",
     red:        "#830839 > #830839, #B4084A > #B4084A",
     black:      "#000000 > #000000",
-    lends:      "#7BACFF > #EE9CDE, #DED5DE > #DED5DE",
+    lends:      "#5A8BEE > #DE83C5, #DED5DE > #DED5DE",
   },
   DRAGONITE: {
     orange: "#5A3920 > #102908, #9C5A4A > #415A18, #DE7339 > #527B31, #D58B31 > #527B31, #EE9C39 > #73A45A, #EEB44A > #73A45A, #F6BD5A > #94C58B",
@@ -853,7 +860,7 @@ SHINY_ZONES = {
     blue:  "#293183 > #941862, #5A62BD > #B43983, #7383D5 > #D55ABD, #8B9CF6 > #EE83CD, #B4CDFF > #FFA4EE",
     white: "#5A5A5A > #5A5A5A, #9C948B > #9C948B, #DED5DE > #DED5DE, #FFFFFF > #FFFFFF",
     black: "#000000 > #000000",
-    lends: "#8B9CF6 > #EE83CD, #FFFFFF > #FFFFFF",
+    lends: "#7383D5 > #D55ABD, #FFFFFF > #FFFFFF",
   },
   DRIFBLIM: {
     dark_purple:  "#41395A > #5A5218, #443A5C > #413900, #5A417B > #AC9420, #8352AC > #DECD08, #9C73DE > #EEE652, #A483C5 > #EEE652, #D5B4FF > #F6F694",
@@ -986,7 +993,7 @@ SHINY_ZONES = {
     red:   "#831010 > #103183, #C52941 > #394AD5, #E63931 > #3162EE, #FF5220 > #2073FF",
     pink:  "#D58394 > #838BDE, #F6A48B > #94ACEE",
     black: "#101010 > #101010",
-    lends: "#C52941 > #394AD5, #EEEEEE > #EEEEEE",
+    lends: "#EEEEEE > #EEEEEE, #C52941 > #394AD5",
   },
   ELEKID: {
     yellow: "#7B5200 > #736A08, #B46A00 > #AC9400, #CD8B00 > #D5B408, #E6AC18 > #DECD20, #E4AE04 > #D5B408, #F6B400 > #FFF673, #FFCD31 > #E6DE39",
@@ -1045,7 +1052,7 @@ SHINY_ZONES = {
     dark_green:  "#009C20 > #739C20, #41DE41 > #ACE64A",
     white:       "#D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     black:       "#101010 > #101010",
-    lends:       "#836A20 > #CD6A5A, #BD7318 > #C57320",
+    lends:       "#B49452 > #E68B7B, #C5CD83 > #C5C57B",
   },
   FEAROW: {
     brown: "#3D2416 > #504E00, #623920 > #623920, #673C24 > #6F6F07, #8B5231 > #8B8B31, #B47320 > #B4BD20, #FF836A > #FFEE41, #D5A45A > #D5DE5A",
@@ -1059,7 +1066,7 @@ SHINY_ZONES = {
     blue:  "#525273 > #524A62, #83A4C5 > #9C9CAC, #B4CDFF > #CDD5EE, #E6DEE6 > #E6DEE6, #FFFFFF > #FFFFFF",
     pink:  "#CD5273 > #B46A6A, #FF7B83 > #E67B62",
     black: "#000000 > #181818, #181818 > #181818",
-    lends: "#947B62 > #9C7394, #83A4C5 > #9C9CAC",
+    lends: "#AC9C6A > #A47BAC, #83A4C5 > #9C9CAC",
   },
   FENNEKIN: {
     yellow: "#736028 > #595959, #CCAB47 > #A6A6A6, #FFD659 > #D9D9D9",
@@ -1075,7 +1082,7 @@ SHINY_ZONES = {
     yellow:    "#6A5200 > #948300, #CDBD62 > #CDC529, #FFE68B > #EEEE6A",
     white:     "#C5C5C5 > #C5C5C5, #FFFFFF > #FFFFFF",
     black:     "#101010 > #101010",
-    lends:     "#5AB4F6 > #4ADEC5, #CE2919 > #2152CE",
+    lends:     "#5AB4F6 > #4ADEC5, #F6525A > #4A7BFF, #FFE68B > #EEEE6A",
   },
   FERROSEED: {
     green:  "#104120 > #103941, #206A41 > #205A6A, #00B45A > #008BB4",
@@ -1089,7 +1096,7 @@ SHINY_ZONES = {
     green:  "#185231 > #621829, #208B52 > #9C2941, #00B45A > #CD4A5A",
     yellow: "#C58B29 > #C58B29, #EEBD4A > #EEBD4A",
     black:  "#000000 > #000000",
-    lends:  "#B4BDBD > #CDC573, #208B52 > #9C2941",
+    lends:  "#83838B > #948B4A, #208B52 > #9C2941",
   },
   FLAAFFY: {
     red:    "#A40010 > #AC5262, #DE4162 > #C57394, #FF7373 > #DE94A4, #FFA4A4 > #FFB4C5, #FFB4CD > #FFB4C5, #FFBDBD > #FFD5E6",
@@ -1139,7 +1146,7 @@ SHINY_ZONES = {
     red:    "#831031 > #735200, #BD2941 > #9C7B29, #F66273 > #BD9C4A, #FF9C9C > #DEBD6A, #FFBDCD > #DEBD6A",
     white:  "#6A6A6A > #6A6A6A, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#C5A4DE > #D5C562, #F66273 > #BD9C4A",
+    lends:  "#C5A4DE > #D5C562, #BD2941 > #9C7B29",
   },
   FRAXURE: {
     green: "#314A29 > #4A3939, #416A39 > #626241, #4A8B4A > #7B8B4A",
@@ -1163,7 +1170,7 @@ SHINY_ZONES = {
     grey:   "#737373 > #737373, #BFBFBF > #BFBFBF, #F8F8F8 > #F8F8F8",
     yellow: "#FFEC72 > #FFEC8C",
     black:  "#101010 > #101010",
-    lends:  "#006BA6 > #1D448B, #41CCF5 > #AAECF9, #F8F8F8 > #F8F8F8",
+    lends:  "#2896B5 > #7BAFBA, #BFBFBF > #BFBFBF, #006BA6 > #1D448B",
   },
   FROSLASS: {
     blue:      "#41416A > #395A6A, #41528B > #4A5A83, #527BB4 > #6283A4, #8B8BAC > #8BA4AC, #73B4D5 > #83B4CD, #C5CDDE > #B4C5CD, #FFFFFF > #FFFFFF",
@@ -1172,7 +1179,7 @@ SHINY_ZONES = {
     dark_red:  "#6A3131 > #7B4173, #E67B4A > #EE7BB4",
     yellow:    "#DE9439 > #DE9439, #FFD55A > #FFD55A",
     black:     "#101010 > #101010",
-    lends:     "#FFFFFF > #FFFFFF",
+    lends:     "#C5CDDE > #B4C5CD, #C52920 > #BD418B",
   },
   FURRET: {
     yellow: "#522920 > #730039, #7B4139 > #A4316A, #9C624A > #DE5A8B, #AC8329 > #DE737B, #C59C41 > #EE9CA4, #E6C54A > #FFB4BD, #FFEE94 > #FFEEDE, #FFFFC5 > #FFEEF6",
@@ -1210,7 +1217,7 @@ SHINY_ZONES = {
     pink:  "#BD317B > #B46A18, #EE52A4 > #FFBD5A",
     teal:  "#186A83 > #399C41, #00ACD5 > #52EE6A",
     black: "#000000 > #000000",
-    lends: "#296A4A > #29A4A4, #A48B73 > #948B83",
+    lends: "#A48B73 > #948B83, #296A4A > #29A4A4",
   },
   GARCHOMP: {
     blue:   "#292952 > #182039, #41418B > #394173, #5A62AC > #5A6A9C, #7B7BCD > #738BBD",
@@ -1226,7 +1233,7 @@ SHINY_ZONES = {
     green: "#317B41 > #107BAC, #73BD73 > #4AA4CD, #8BE68B > #8BCDE6, #B4F694 > #C5F6F6",
     pink:  "#83294A > #7B5231, #D54A73 > #E68331, #FF7B94 > #FFC55A",
     black: "#000000 > #000000",
-    lends: "#CDCDE6 > #D5ACDE, #B4F694 > #C5F6F6",
+    lends: "#EEEEFF > #FFF6FF, #73BD73 > #4AA4CD",
   },
   GASTLY: {
     light_grey: "#8B6283 > #5A9CD5, #BD94B4 > #7BC5EE, #D5ACCD > #A4E6FF, #DEDEDE > #DEDEDE, #FFFFFF > #FFFFFF",
@@ -1248,7 +1255,7 @@ SHINY_ZONES = {
     pink:   "#6A3952 > #6A3952, #AC6294 > #E66A62, #FF8BC5 > #FFACA4",
     grey:   "#4A3939 > #4A3939, #736262 > #736262, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#A48B39 > #A47B39, #FF8BC5 > #FFACA4",
+    lends:  "#AC6294 > #E66A62, #A48B39 > #A47B39",
   },
   GENESECT: {
     dark_purple:  "#52294A > #522018, #73418B > #943129, #9C5AC5 > #D5414A",
@@ -1315,7 +1322,7 @@ SHINY_ZONES = {
     grey:  "#4A5A73 > #5A5A5A, #ACBDC5 > #C5CDD5, #FFFFFF > #FFFFFF",
     brown: "#BD6A5A > #D55A39, #FFA483 > #FF946A",
     black: "#101010 > #101010",
-    lends: "#DE83B4 > #8B9CE6",
+    lends: "#DE83B4 > #8B9CE6, #4A73BD > #4A5ABD",
   },
   GLISCOR: {
     blue:   "#293162 > #105273, #5A62A4 > #207BAC, #737BC5 > #399CDE, #9C8BEE > #7BB4EE, #B4A4FF > #9CC5F6",
@@ -1324,7 +1331,7 @@ SHINY_ZONES = {
     yellow: "#AC9400 > #AC8B00, #FFDE00 > #FFD500",
     pink:   "#C55294 > #C54A7B",
     black:  "#101010 > #101010",
-    lends:  "#9C8BEE > #7BB4EE, #6A6A7B > #4A4A52",
+    lends:  "#737BC5 > #399CDE, #414152 > #313139",
   },
   GLOOM: {
     brown:  "#5A2900 > #734100, #833918 > #8B6A18, #8B3918 > #7B4A00, #AC5239 > #BD8B41, #C57329 > #A47B18, #CD734A > #E6B46A, #FF7300 > #E6AC41, #FFBD41 > #F6D56A, #F6EEBD > #F6EEBD",
@@ -1346,7 +1353,7 @@ SHINY_ZONES = {
     teal:   "#006A62 > #006A62, #41ACA4 > #41ACA4",
     red:    "#AC5273 > #FF8B94, #F6838B > #E65A5A",
     black:  "#101010 > #101010",
-    lends:  "#EE7B41 > #FFA420, #FFFFFF > #FFFFFF",
+    lends:  "#D5D5DE > #DEDECD, #EE7B41 > #FFA420",
   },
   GOLDUCK: {
     purple:    "#31526A > #39526A, #34526C > #315AA4, #7B7BB4 > #627BD5, #8BACD5 > #6AB4FF, #A4C5FF > #94DEFF, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
@@ -1354,7 +1361,7 @@ SHINY_ZONES = {
     dark_red:  "#8B0000 > #8B0000, #DE1818 > #DE1818",
     light_red: "#F66A6A > #FFACAC",
     black:     "#101010 > #101010",
-    lends:     "#8BACD5 > #6AB4FF",
+    lends:     "#7B7BB4 > #627BD5",
   },
   GOLEM: {
     green: "#414A10 > #733900, #626A20 > #946208, #8B9441 > #B48B31, #B4BD62 > #D5AC52",
@@ -1362,7 +1369,7 @@ SHINY_ZONES = {
     white: "#737373 > #737373, #CDCDCD > #CDCDCD, #FFFFFF > #FFFFFF",
     red:   "#B40000 > #B40000, #FF5252 > #FF5252",
     black: "#101010 > #101010",
-    lends: "#B4BD62 > #D5AC52, #9C8B52 > #C59C7B",
+    lends: "#8B9441 > #B48B31, #9C8B52 > #C59C7B",
   },
   GOLETT: {
     light_teal: "#106A62 > #20524A, #298B8B > #417373, #5AACA4 > #6A9C94, #83CDCD > #94BDBD",
@@ -1392,7 +1399,7 @@ SHINY_ZONES = {
     dark_green:  "#307922 > #3D375B, #46B030 > #7262C3",
     light_green: "#647543 > #645E86, #98BD51 > #827AB5, #D2E79E > #BAB7DF",
     black:       "#101010 > #101010",
-    lends:       "#E6D4E7 > #F6F6AF, #8E71BB > #CC8F7A",
+    lends:       "#BFACBF > #CCCC85, #B791F0 > #FFB399",
   },
   GOOMY: {
     grey:   "#701203 > #4C4C2D, #4D454D > #59593A, #C93D12 > #89895F, #807380 > #8C8C62, #BFACBF > #CCCC85, #F2DAF2 > #FFFFA6, #F5DBFF > #FFFFA9, #FFFFFF > #FFFFC2",
@@ -1420,7 +1427,7 @@ SHINY_ZONES = {
     dark_grey:  "#39414A > #414A52, #6A7373 > #7B8383, #D5D5DE > #D5D5DE, #FFFFFF > #FFFFFF",
     red:        "#6A2018 > #833900",
     black:      "#101010 > #101010",
-    lends:      "#AC83AC > #BD9494",
+    lends:      "#AC83AC > #BD9494, #6A7373 > #7B8383",
   },
   GRAVELER: {
     grey:  "#4A4131 > #5A1000, #6A6A52 > #7B3900, #948B7B > #9C5A00, #B4B49C > #BD8300, #D5D5AC > #C5AC20",
@@ -1441,7 +1448,7 @@ SHINY_ZONES = {
     purple: "#5A3173 > #4A7B29, #944A9C > #629441, #9C6A9C > #83B462, #BD7BBD > #83B462, #CD8BC5 > #9CCD83, #EEACE6 > #BDE694, #EEDEEE > #CDF6A4",
     grey:   "#414A5A > #414A5A, #838B9C > #838B9C, #ACB4BD > #ACB4BD, #D5D5DE > #D5D5DE, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#CD8BC5 > #9CCD83",
+    lends:  "#BD7BBD > #83B462",
   },
   GROTLE: {
     dark_green:  "#395A29 > #415A29, #398B41 > #628B4A, #62B46A > #8BBD73",
@@ -1449,14 +1456,14 @@ SHINY_ZONES = {
     light_green: "#6A8B4A > #8B7B41, #94AC5A > #C5C539, #ACC562 > #EEF641",
     white:       "#949494 > #949494, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     black:       "#101018 > #101018",
-    lends:       "#DEB441 > #83CDB4, #94AC5A > #C5C539, #62B46A > #8BBD73",
+    lends:       "#62B46A > #8BBD73, #94AC5A > #C5C539, #DEB441 > #83CDB4",
   },
   GROUDON: {
     red:    "#7B2029 > #415A08, #9C2929 > #738B39, #912E63 > #546F24, #BD3131 > #9CAC31, #BF305B > #9FAF35, #E14F63 > #C9D733, #FF2029 > #C5CD31, #ED6A64 > #D9E94A, #FF736A > #E6F65A, #FF9566 > #F7FF6D, #FFBDBD > #EEFF8B",
     grey:   "#393939 > #393939, #736262 > #73625A, #94838B > #9C8B8B, #AC9CA4 > #ACA4A4, #BDBDD5 > #CDCDC5, #FFFFFF > #FFFFFF",
     yellow: "#9C6A31 > #9C6A31, #FFCD31 > #FFCD31",
     black:  "#000000 > #101010, #101010 > #101010, #181818 > #181818",
-    lends:  "#BD3131 > #9CAC31, #AC9CA4 > #ACA4A4",
+    lends:  "#BD3131 > #9CAC31, #736262 > #73625A, #101010 > #101010",
   },
   GROVYLE: {
     light_green: "#10524A > #104A52, #396231 > #104A52, #5A7339 > #39737B, #4A8352 > #4A8373, #529439 > #4A8373, #62AC4A > #5AAC83, #73BD73 > #5AAC83, #8BCD7B > #8BE6D5, #BDFFB4 > #BDFFEE",
@@ -1478,7 +1485,7 @@ SHINY_ZONES = {
     grey:   "#4A4A52 > #41414A, #626273 > #5A5A6A, #7B7B83 > #83838B, #9C9CA4 > #ACACB4, #FFFFFF > #FFFFFF",
     pink:   "#A4415A > #94394A, #CD5A7B > #CD526A, #EE7B94 > #E6738B, #F6A4B4 > #FF9CAC",
     black:  "#101010 > #101010",
-    lends:  "#D583CD > #DEC55A, #626273 > #5A5A6A, #CD5A7B > #CD526A",
+    lends:  "#626273 > #5A5A6A, #D583CD > #DEC55A",
   },
   GULPIN: {
     green:  "#4A6A39 > #315A9C, #73A462 > #5273C5, #8BBD73 > #739CEE, #A4DE94 > #8BBDFF, #CDEEB4 > #B4DEFF",
@@ -1514,7 +1521,7 @@ SHINY_ZONES = {
     cream:        "#8B6A52 > #9C7341, #D5B483 > #EEBD52, #E6D5A4 > #FFDE8B, #F6E6C5 > #FFEEAC, #FFFFFF > #FFFFFF",
     light_orange: "#AC7B4A > #8B2900, #D5A462 > #B44139, #ECA66C > #B44139, #FFD57B > #FF624A",
     black:        "#000000 > #181818, #181818 > #181818",
-    lends:        "#D5835A > #C594B4, #39416A > #313162, #E6D5A4 > #FFDE8B, #D5A462 > #B44139",
+    lends:        "#B46A52 > #A47394, #D5A462 > #B44139, #E6D5A4 > #FFDE8B",
   },
   HAUNTER: {
     grey:   "#835A6A > #835A73, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
@@ -1530,7 +1537,7 @@ SHINY_ZONES = {
     brown:  "#804913 > #4A591B, #BF6E1D > #7E992E, #F28B24 > #A8CC3D",
     yellow: "#D99B21 > #D99B21, #FFDB26 > #FFDB26",
     black:  "#101010 > #101010",
-    lends:  "#D93651 > #595959, #F8F8F8 > #CC3D55, #52CCA3 > #887ACC, #BF6E1D > #7E992E",
+    lends:  "#3D997A > #665C99, #D93651 > #595959, #F8F8F8 > #CC3D55",
   },
   HAXORUS: {
     green: "#414100 > #312920, #626A10 > #4A4A41, #A4AC18 > #6A6A6A, #BDC552 > #838383",
@@ -1538,7 +1545,7 @@ SHINY_ZONES = {
     grey:  "#292939 > #181818, #39394A > #313141, #525262 > #525262, #FFFFFF > #FFFFFF",
     brown: "#73414A > #292939",
     black: "#000000 > #000000",
-    lends: "#626A10 > #4A4A41, #39394A > #313141",
+    lends: "#626A10 > #4A4A41, #525262 > #525262, #8B0000 > #8B0000",
   },
   HERACROSS: {
     blue:   "#313962 > #8B2994, #416294 > #B452C5, #5A7BA4 > #CD5ACD, #6A94C5 > #E683DE, #94BDFF > #FFA4FF",
@@ -1574,7 +1581,7 @@ SHINY_ZONES = {
     red:    "#4A2020 > #4A2020, #8B3139 > #8B3139, #DE525A > #DE525A",
     yellow: "#5A5A39 > #5A5A39, #AC9439 > #AC9439, #F6DE39 > #F6DE39",
     black:  "#101010 > #101010",
-    lends:  "#39395A > #94317B, #EEEEF6 > #EEEEF6",
+    lends:  "#39395A > #94317B, #A4A4B4 > #A4A4B4",
   },
   HONEDGE: {
     grey:   "#16304C > #732230, #194267 > #883541, #565656 > #480613, #316B9F > #D9415A, #717171 > #65232A, #838282 > #773339, #A8A8A8 > #A92835, #C5C5C5 > #C9474F, #ECECEC > #DB3D50, #FFFFFF > #F05160",
@@ -1590,7 +1597,7 @@ SHINY_ZONES = {
     green:  "#416A39 > #B42008, #109410 > #B42008, #41D552 > #FF5A10, #B4FFBD > #FFAC00",
     grey:   "#6A6A6A > #6A6A6A, #C5C5C5 > #C5C5C5, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#BD4110 > #E68B00, #FFB410 > #CDCDD5, #41D552 > #FF5A10",
+    lends:  "#FF5A10 > #FFC500, #DEAC00 > #A4A4AC, #41D552 > #FF5A10",
   },
   HOOTHOOT: {
     brown:  "#523100 > #7B4A10, #734A18 > #C58B4A, #7C5A54 > #C58B4A, #9C6A31 > #DEBD4A, #BD8B41 > #EED541, #CDA47B > #FFEE7B, #DEBD9C > #EEFF83, #DCBE9C > #E6CD62, #FFE6C5 > #F6FFC5",
@@ -1598,13 +1605,13 @@ SHINY_ZONES = {
     grey:   "#414141 > #414141, #7B7B7B > #7B7B7B, #FFFFFF > #FFFFFF",
     cream:  "#EEAC94 > #EEAC94",
     black:  "#101010 > #101010",
-    lends:  "#CDA47B > #FFEE7B, #BD5A29 > #BD5A29",
+    lends:  "#BD8B41 > #EED541, #BD5A29 > #BD5A29",
   },
   HOPPIP: {
     green: "#415A10 > #417310, #297310 > #417310, #528339 > #6AA418, #62A431 > #6AA418, #62BD5A > #9CD552, #9CDE5A > #BDE65A, #FFC500 > #FFC500, #FFFF00 > #FFFF00",
     pink:  "#8B0839 > #086A00, #9C0214 > #086A00, #B46273 > #52A418, #F63931 > #52A418, #F65A5A > #6AC518, #FF7B83 > #94DE29, #FF7B94 > #6AC518, #F69CB4 > #94DE29",
     black: "#000000 > #000000, #040204 > #000000, #BD2941 > #000000",
-    lends: "#62BD5A > #9CD552, #B46273 > #52A418",
+    lends: "#FF7B94 > #6AC518, #62BD5A > #9CD552",
   },
   HORSEA: {
     grey:   "#395262 > #006A5A, #6A94B4 > #108B8B, #A4C5EE > #29C5B4, #BDDEFF > #5AF6E6",
@@ -1650,7 +1657,7 @@ SHINY_ZONES = {
     grey:   "#525A6A > #6A5A52, #8394A4 > #A49483, #9CACBD > #BDAC9C, #CDDEEE > #EEDECD, #FFFFFF > #FFFFFF",
     brown:  "#5A4129 > #5A4129, #8B6231 > #834129, #A4835A > #8B4A31",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#F6DE00 > #EE94B4, #9CACBD > #BDAC9C",
+    lends:  "#DEBD41 > #CD6AA4, #CDDEEE > #EEDECD",
   },
   IGGLYBUFF: {
     pink:  "#9C1852 > #9C3152, #B45273 > #C55A83, #E6839C > #E683B4, #FFACBD > #FFBDF6, #FFCDD5 > #FFE6FF, #FFFFFF > #FFFFFF",
@@ -1725,7 +1732,7 @@ SHINY_ZONES = {
     green: "#29834A > #31945A, #83CD7B > #83CD7B",
     red:   "#C53141 > #C54100, #EE4152 > #EE5A00",
     black: "#101010 > #101010",
-    lends: "#FFFFDE > #FFDEF6, #3973C5 > #EE8BAC",
+    lends: "#FFF6B4 > #EECDEE, #739CFF > #FFA4BD",
   },
   JYNX: {
     yellow: "#8B5A39 > #8B8B52, #DEAC31 > #DEC594, #FFE652 > #F6E6B4, #FFF6BD > #FFFFDE",
@@ -1765,12 +1772,13 @@ SHINY_ZONES = {
     lends:  "#F6CD31 > #ACFF00",
   },
   KANGASKHAN: {
-    light_brown: "#524110 > #736252, #9C7B73 > #9C8B7B, #C5A47B > #BDB49C, #D5BD83 > #E6D5C5, #DECD94 > #EED594, #FFFF94 > #FFFFA4",
+    light_brown: "#524110 > #736252, #9C7B73 > #9C8B7B, #C5A47B > #BDB49C",
+    cream:       "#D5BD83 > #E6D5C5, #DECD94 > #EED594, #FFFF94 > #FFFFA4",
     dark_brown:  "#6A6A52 > #4A5A29, #846854 > #50602F, #8B9462 > #738B39, #A4AC7B > #8BAC52",
     white:       "#946A8B > #946A8B, #B68CAD > #B68CAD, #DEB4D5 > #DEB4D5, #CDCDCD > #CDCDCD, #FFFFFF > #FFFFFF",
     red:         "#BD1818 > #BD1818",
     black:       "#101010 > #101010",
-    lends:       "#C5A47B > #BDB49C",
+    lends:       "#9C7B73 > #9C8B7B, #DECD94 > #EED594, #8B9462 > #738B39",
   },
   KECLEON: {
     teal:   "#41625A > #41625A, #5A9473 > #5A9473, #5ABD73 > #5ABD73, #7BD583 > #7BD583, #A4EE9C > #A4EE9C",
@@ -1785,7 +1793,7 @@ SHINY_ZONES = {
     yellow: "#AC6A00 > #AC6200, #E6AC39 > #E6A439, #F6E64A > #F6DE4A",
     red:    "#BD3931 > #BD3931",
     black:  "#101010 > #101010",
-    lends:  "#629CCD > #A46AC5",
+    lends:  "#629CCD > #A46AC5, #FFFFFF > #FFFFFF",
   },
   KINGLER: {
     orange: "#832908 > #4A5A00, #C56A5A > #6A7331, #EE8B4A > #8B9C4A",
@@ -1908,7 +1916,7 @@ SHINY_ZONES = {
     dark_grey:  "#52526A > #52526A, #A49494 > #A49494, #D5CDC5 > #D5CDC5, #F6EEE6 > #F6EEE6",
     light_grey: "#8BA494 > #8B5AC5",
     black:      "#000000 > #000000",
-    lends:      "#41A4E6 > #AC83F6, #DEC583 > #F6BD94, #A49494 > #A49494",
+    lends:      "#397BA4 > #6A319C, #DEC583 > #F6BD94, #D5CDC5 > #D5CDC5",
   },
   LARVESTA: {
     white: "#313139 > #313139, #52525A > #52525A, #83838B > #83838B, #B4B4B4 > #B4B4B4, #DEDEE6 > #DEDEE6, #FFFFFF > #FFFFFF",
@@ -1930,7 +1938,7 @@ SHINY_ZONES = {
     blue:   "#5A73B4 > #41AC62, #73ACEE > #73DE94",
     yellow: "#CDA44A > #41A420, #FFCD5A > #00BD4A",
     black:  "#000000 > #101010, #101010 > #101010",
-    lends:  "#FF6262 > #FFDE00, #CDCDEE > #CDCDE6",
+    lends:  "#BD4141 > #E68300, #CDCDEE > #CDCDE6",
   },
   LATIOS: {
     blue:  "#293173 > #006252, #4A62B4 > #209C7B, #5273D5 > #4ABD9C, #5AA4FF > #73EECD, #9CCDFF > #9CFFCD",
@@ -1975,7 +1983,7 @@ SHINY_ZONES = {
     orange: "#9C2010 > #8B3939, #9C4A62 > #8B3939, #E64A18 > #DE6262, #FF8352 > #FF837B, #FFA494 > #FFACA4, #C5C5C5 > #DED5DE, #FFBDDE > #FF837B, #FFFFFF > #FFFFFF",
     yellow: "#E6D573 > #E6D573, #FFFFA4 > #FFFFA4",
     black:  "#101010 > #101010",
-    lends:  "#FFA49C > #EEEE5A, #FF8352 > #FF837B",
+    lends:  "#EE736A > #C5BD29, #FF8352 > #FF837B",
   },
   LILEEP: {
     pink:   "#83395A > #BD6210, #BD5283 > #EE7B39, #CD7394 > #FFAC6A, #EE7B39 > #EE7B39, #EEACB4 > #FFD58B, #FFAC6A > #FFAC6A, #FFD58B > #FFD58B",
@@ -1990,14 +1998,14 @@ SHINY_ZONES = {
     brown: "#413920 > #413920, #6A6262 > #413120, #846A5C > #83625A, #737373 > #737373, #94837B > #83625A, #AC9C8B > #C5A494, #C5B494 > #C5A494, #DECDBD > #DECDB4, #FFFFFF > #FFFFFF",
     blue:  "#296A94 > #DE9C00, #6AACC5 > #FFDE00",
     black: "#000000 > #000000, #040204 > #000000",
-    lends: "#A48B7B > #DE8331, #AC9C8B > #C5A494",
+    lends: "#DECDBD > #DECDB4, #836A5A > #CD6220",
   },
   LITWICK: {
     purple: "#392973 > #295A73, #7352E6 > #52BDE6, #9C8BE6 > #73CDEE, #C5BDF6 > #ACE6F6",
     white:  "#737373 > #737373, #CDC5CD > #C5BDB4, #E6E6FF > #E6E6FF, #FFFFFF > #FFFFFF",
     brown:  "#7B6A08 > #4A7B00, #FFE620 > #ACFF20",
     black:  "#000000 > #000000",
-    lends:  "#C5BDF6 > #ACE6F6, #CDC5CD > #C5BDB4",
+    lends:  "#CDC5CD > #C5BDB4, #C5BDF6 > #ACE6F6",
   },
   LOMBRE: {
     green: "#415220 > #316273, #6A8B39 > #418394, #8BAC39 > #629CAC, #ACD562 > #7BACC5",
@@ -2019,7 +2027,7 @@ SHINY_ZONES = {
     teal:   "#39526A > #730831, #3183A4 > #9C3162, #629CDE > #C5737B, #94B4DE > #E6949C, #FFFFFF > #FFFFFF",
     yellow: "#947B41 > #947B41, #DEB439 > #DEB439, #FFDE7B > #FFDE7B",
     black:  "#000000 > #000000",
-    lends:  "#83CD7B > #A4E6E6, #3183A4 > #9C3162",
+    lends:  "#317B41 > #418B94, #3183A4 > #9C3162",
   },
   LOUDRED: {
     purple: "#41416A > #62206A, #736294 > #8352A4, #8383BD > #B47BC5, #B4ACE6 > #DEA4DE",
@@ -2038,10 +2046,10 @@ SHINY_ZONES = {
     lends: "#29739C > #ACA429, #5A5A5A > #527383",
   },
   LUDICOLO: {
-    green: "#292929 > #292929, #4A6A4A > #185A5A, #73945A > #418B7B, #9CC562 > #62A49C, #ACE673 > #8BCDCD, #CDFF8B > #A4DEDE",
+    green: "#4A6A4A > #185A5A, #73945A > #418B7B, #9CC562 > #62A49C, #ACE673 > #8BCDCD, #CDFF8B > #A4DEDE",
     brown: "#7B6A5A > #946A4A, #8B6A52 > #B46A41, #AC8B6A > #C58373, #BDAC73 > #DEAC5A, #D5B44A > #D5B44A, #F6AC7B > #F6A462, #DED58B > #FFCD73, #F6EE9C > #FFF694, #FFFFFF > #FFFFFF",
     red:   "#A44A52 > #A44A52, #E683A4 > #E683A4",
-    black: "#000000 > #000000",
+    black: "#000000 > #000000, #292929 > #292929",
     lends: "#9CC562 > #62A49C, #BDAC73 > #DEAC5A",
   },
   LUGIA: {
@@ -2049,12 +2057,12 @@ SHINY_ZONES = {
     blue:   "#29318B > #941039, #004183 > #AC294A, #0062BD > #D5528B, #525AAC > #DE5A8B, #5A73FF > #FF7B9C, #8383C5 > #FF8BBD, #7BA4F6 > #EEB4C5",
     red:    "#9C394A > #9C4100, #EE4A39 > #EE5A00",
     black:  "#101010 > #101010",
-    lends:  "#9CACE6 > #9CB4F6, #7BA4F6 > #EEB4C5",
+    lends:  "#D5E6F6 > #DEEEFF, #0062BD > #D5528B",
   },
   LUNATONE: {
-    yellow: "#394139 > #394139, #836A41 > #836A41, #948339 > #A49441, #B4A452 > #C5AC62, #C5B462 > #C5AC62, #CDBD6A > #DECD5A, #EEDE8B > #F6E673",
+    yellow: "#836A41 > #836A41, #948339 > #A49441, #B4A452 > #C5AC62, #C5B462 > #C5AC62, #CDBD6A > #DECD5A, #EEDE8B > #F6E673",
     red:    "#831029 > #0839AC, #B42039 > #3162D5, #D55A73 > #73B4FF",
-    black:  "#101010 > #101010",
+    black:  "#101010 > #101010, #394139 > #394139",
     lends:  "#B4A452 > #C5AC62",
   },
   LURANTIS: {
@@ -2077,7 +2085,7 @@ SHINY_ZONES = {
     yellow: "#736252 > #624139, #B49C5A > #C5734A, #FFE65A > #FF8320",
     red:    "#943952 > #943952, #E64A52 > #E64A52",
     black:  "#101010 > #101010",
-    lends:  "#627BB4 > #AC9431, #4A4A62 > #4A4A62",
+    lends:  "#4A4A62 > #4A4A62, #627BB4 > #AC9431, #FFE65A > #FF8320",
   },
   LUXRAY: {
     grey:  "#313141 > #313141, #4A4A62 > #4A4A62, #62627B > #62627B, #736252 > #624139, #B49C5A > #C5734A, #FFE65A > #FFAC41",
@@ -2121,14 +2129,14 @@ SHINY_ZONES = {
     yellow: "#6A5220 > #6A5220, #AC9C5A > #AC9C5A, #CDBD62 > #CDBD62, #EEE68B > #EEE68B",
     red:    "#B40000 > #B40000, #EE5252 > #EE5252, #FF838B > #FF838B",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#73A4A4 > #948B5A",
+    lends:  "#73A4A4 > #948B5A, #AC9C5A > #AC9C5A",
   },
   MAGBY: {
     orange: "#943120 > #AC4A00, #D55239 > #EE8B00, #FF7B62 > #FFDE31",
     yellow: "#AC8300 > #BD8B10, #D5AC00 > #F6CD20, #F6D539 > #FFF65A, #FFFFB4 > #FFFFC5",
     grey:   "#73737B > #73737B, #C5C5C5 > #C5C5C5, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#D55239 > #EE8B00",
+    lends:  "#D55239 > #EE8B00, #F6D539 > #FFF65A",
   },
   MAGCARGO: {
     orange: "#942000 > #94398B, #DE5A20 > #C562BD, #FF834A > #E694DE, #FFBD6A > #F6BDFF",
@@ -2142,7 +2150,7 @@ SHINY_ZONES = {
     brown: "#7B6252 > #7B6252, #C5AC73 > #C5AC73, #FFE6C5 > #FFFFB4, #FFEEA4 > #FFEEA4",
     white: "#525262 > #525262, #8B8BA4 > #8B8BA4, #CDCDD5 > #CDCDD5, #FFFFFF > #FFFFFF",
     black: "#000000 > #000000",
-    lends: "#BD4141 > #EE9C18, #FFEEA4 > #FFEEA4, #CDCDD5 > #CDCDD5",
+    lends: "#F66218 > #FFDE00, #FFFFFF > #FFFFFF, #C5AC73 > #C5AC73",
   },
   MAGMAR: {
     red:    "#6A2020 > #AC3131, #CD1041 > #DE4152, #FF4A31 > #FF6A7B",
@@ -2181,7 +2189,7 @@ SHINY_ZONES = {
     yellow: "#AC8318 > #BDB452, #F6CD52 > #F6EE8B",
     red:    "#732929 > #5A7383, #A43929 > #5A94AC, #D54A29 > #62B4CD",
     black:  "#101010 > #101010",
-    lends:  "#9CBDEE > #DEE6E6, #ACACB4 > #BDACB4",
+    lends:  "#6A739C > #B4B4BD, #ACACB4 > #BDACB4",
   },
   MAKUHITA: {
     orange: "#7B5A39 > #7B5A39, #A48341 > #BD945A, #DEB462 > #DEA462, #EEC573 > #F6C56A, #FFDE6A > #FFEE7B, #FFEE8B > #FFFF9C",
@@ -2216,7 +2224,7 @@ SHINY_ZONES = {
     blue:   "#31395A > #08399C, #414162 > #08397B, #4A5294 > #1852BD, #4A6283 > #4A73DE, #5A6ADE > #2962DE, #5A6BDE > #398BF6",
     purple: "#525A6A > #5A5A73, #6A949C > #73A4FF, #AC9CC5 > #A4ACE6, #ACB4CD > #B4CDFF, #DECDE6 > #CDDEFF, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#5A6BDE > #398BF6, #AC9CC5 > #A4ACE6",
+    lends:  "#AC9CC5 > #A4ACE6, #4A5294 > #1852BD",
   },
   MANTYKE: {
     dark_blue:  "#102952 > #003962, #10397B > #005273, #1052AC > #0083AC, #3973C5 > #089CC5, #629CD5 > #6AB4E6, #9CB4DE > #6AACDE",
@@ -2229,7 +2237,7 @@ SHINY_ZONES = {
     purple: "#753E7B > #852C34, #9265A3 > #D5445E, #BA8DBE > #F16B54, #ACB4CA > #EB926C, #DCAFD6 > #F79D77, #D1EBEA > #D1EBEA, #FDFDFD > #FDFDFD",
     yellow: "#BE7C34 > #BE7C34, #DAAC23 > #DAAC23, #F9E07D > #F9E07D",
     black:  "#101010 > #101010",
-    lends:  "#6098B7 > #C43C75, #BA8DBE > #F16B54",
+    lends:  "#9FD9D6 > #E96BA0, #BA8DBE > #F16B54",
   },
   MAREEP: {
     cream:      "#9C6220 > #AC188B, #837352 > #9C527B, #CD9C52 > #D562BD, #CDB48B > #CD94B4, #EECD73 > #EE9CDE, #E6CDA4 > #E6B4DE, #FFE6BD > #FFCDFF",
@@ -2238,7 +2246,7 @@ SHINY_ZONES = {
     grey:       "#525252 > #525252, #A4A4A4 > #A4A4A4, #FFFFFF > #FFFFFF",
     dark_blue:  "#004A94 > #104A94",
     black:      "#101010 > #101010",
-    lends:      "#FFE6BD > #FFCDFF",
+    lends:      "#E6CDA4 > #E6B4DE, #41ACE6 > #52ACE6",
   },
   MARILL: {
     dark_blue:  "#183973 > #317B39, #34425C > #005A08, #316AAC > #4ACD73, #4183CD > #62E673, #5A9CEE > #94FF94, #7BB4F6 > #94FF94, #8BBDF6 > #C5FFBD",
@@ -2262,7 +2270,7 @@ SHINY_ZONES = {
     orange:     "#944110 > #DE8300, #775937 > #E1860A, #CD5A20 > #DE8300, #E66A08 > #FFBD00, #D7848C > #FFA23B, #EE8B31 > #FFF600",
     light_grey: "#A4ACCD > #BDBDCD, #B4CDEE > #DEDEEE, #FFFFFF > #FFFFFF",
     black:      "#000000 > #000000",
-    lends:      "#83839C > #9C52AC, #E66A08 > #FFBD00, #ACEEEE > #FFB4FF",
+    lends:      "#4AB4AC > #DE7BEE, #E66A08 > #FFBD00, #417B9C > #622983",
   },
   MASQUERAIN: {
     blue:   "#205A73 > #107320, #6A83AC > #5AA452, #8BA4CD > #5AA452, #9CACCD > #6ACD62, #B4CEEC > #94EEA4, #C5CDE6 > #7BD573, #DEDEE6 > #CDDE00, #D5E6F6 > #C5FFBD, #EEF6FF > #BDF6AC, #FFFFF6 > #F6FF7B",
@@ -2315,7 +2323,7 @@ SHINY_ZONES = {
     dark_brown:  "#734139 > #412031, #AC5239 > #B4298B, #EE7352 > #EE52C5",
     pink:        "#C5315A > #AC5239, #F6527B > #CD6241, #FF83AC > #EE7352",
     black:       "#101010 > #101010",
-    lends:       "#AC5239 > #B4298B, #625A52 > #5A5A62",
+    lends:       "#83736A > #73737B, #AC5239 > #B4298B",
   },
   MEOWTH: {
     light_yellow: "#945A00 > #945A00, #8B6A00 > #9C4100, #CDA400 > #CDA400, #DEBD39 > #DE9C39, #FFD500 > #FFD500, #FFE683 > #FFCD83, #FFFFB4 > #FFEEB4",
@@ -2323,7 +2331,7 @@ SHINY_ZONES = {
     red:          "#D55A39 > #D55A39, #FF7352 > #FF7352",
     white:        "#E6E6E6 > #E6E6E6, #FFFFFF > #FFFFFF",
     black:        "#101010 > #101010",
-    lends:        "#FFE683 > #FFCD83, #C57B08 > #D5526A",
+    lends:        "#DEBD39 > #DE9C39, #C57B08 > #D5526A",
   },
   METAGROSS: {
     blue:  "#313962 > #4A4152, #416294 > #736A7B, #4A83C5 > #A49CAC, #7BA4F6 > #C5C5CD, #A4C5F6 > #E6E6EE, #CDDEF6 > #FFFFFF",
@@ -2368,11 +2376,11 @@ SHINY_ZONES = {
     lends:      "#4A4A4A > #835218",
   },
   MILOTIC: {
-    cream:     "#313131 > #524139, #54423C > #524139, #843A3C > #833939, #7B5252 > #946A6A, #946A6A > #946A6A, #DEBD8B > #D5AC7B, #FFE6B4 > #FFDEA4, #FFFFE6 > #FFF6CD",
+    cream:     "#843A3C > #833939, #7B5252 > #946A6A, #946A6A > #946A6A, #DEBD8B > #D5AC7B, #FFE6B4 > #FFDEA4, #FFFFE6 > #FFF6CD",
     dark_red:  "#622929 > #415A8B, #833939 > #5A73A4, #B43952 > #839CCD, #EC4A4C > #B4C5FF, #EE6A7B > #B4C5FF",
     teal:      "#087B9C > #C58300, #39ACD5 > #EEBD00",
     light_red: "#E65262 > #DE4131",
-    black:     "#000000 > #101020, #101020 > #101020",
+    black:     "#000000 > #101020, #101020 > #101020, #313131 > #524139, #54423C > #524139",
     lends:     "#DEBD8B > #D5AC7B, #EC4A4C > #B4C5FF, #087B9C > #C58300",
   },
   MILTANK: {
@@ -2382,7 +2390,7 @@ SHINY_ZONES = {
     white: "#ACACB4 > #ACACB4, #FFFFFF > #FFFFFF",
     blue:  "#207BCD > #207BCD",
     black: "#000000 > #000000, #040204 > #000000",
-    lends: "#F6B4A4 > #C5DEFF, #313131 > #6A1800, #FFD583 > #D5D5BD",
+    lends: "#D58B83 > #94ACD5, #FFEEB4 > #F6F6E6, #313131 > #6A1800",
   },
   MIMEJR: {
     blue:       "#29315A > #295A41, #314A94 > #39946A, #526AD5 > #5AC58B",
@@ -2394,10 +2402,10 @@ SHINY_ZONES = {
     lends:      "#314A94 > #39946A, #FFC5D5 > #FFD5DE, #DE7BAC > #E69CBD, #73204A > #7B397B",
   },
   MIMIKYU: {
-    light_brown: "#404040 > #404040, #665F3D > #595959, #B3A76B > #A6A6A6, #F2E291 > #E5E5E5",
+    light_brown: "#665F3D > #595959, #B3A76B > #A6A6A6, #F2E291 > #E5E5E5",
     dark_brown:  "#4D361F > #4D361F, #805933 > #805933, #B37D47 > #B37D47",
     orange:      "#A55C18 > #636363, #F28B24 > #8E8E8E",
-    black:       "#101010 > #101010",
+    black:       "#101010 > #101010, #404040 > #404040",
     lends:       "#F2E291 > #E5E5E5, #805933 > #805933",
   },
   MINIOR_C: {
@@ -2525,7 +2533,7 @@ SHINY_ZONES = {
     teal:  "#396A94 > #416200, #189C94 > #739410, #418BE6 > #739410",
     red:   "#BD314A > #BD314A, #FF5241 > #FF5241",
     black: "#101010 > #101010",
-    lends: "#D5D5FF > #E6BDEE",
+    lends: "#ACACCD > #BD94C5",
   },
   NIDORANmA: {
     purple: "#62416A > #4A5A9C, #9C4AAC > #7B8BCD, #BD62C5 > #94A4CD, #E69CD5 > #B4CDFF, #EEBDEE > #D5E6FF",
@@ -2568,7 +2576,7 @@ SHINY_ZONES = {
     yellow: "#836241 > #8B6A41, #E6AC4A > #D5A44A, #FFD562 > #F6D552, #FFE9AF > #FFE665",
     red:    "#833939 > #833939, #9C2041 > #B43920, #B43920 > #B43920, #C53152 > #F66A10, #DE315A > #DE4A10",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#FFFFFF > #FFFFFF, #FFD562 > #F6D552, #DE315A > #DE4A10",
+    lends:  "#ACB4B4 > #E6D594, #E6AC4A > #D5A44A, #9C2041 > #B43920",
   },
   NOCTOWL: {
     orange: "#9C735A > #737B00, #AC7B4A > #A4AC31, #BD9462 > #A4AC31, #D59462 > #CDD54A, #DEB46A > #CDD54A, #EEDE6A > #E6E673, #FFF6B4 > #F6FF94",
@@ -2592,7 +2600,7 @@ SHINY_ZONES = {
     red:    "#801A1A > #443285, #E52E2E > #7760C2",
     yellow: "#FFE14C > #FFE14C",
     black:  "#101010 > #101010",
-    lends:  "#3B3B3B > #5D976D, #4CD9C1 > #C2355F, #BD70CC > #765F5C",
+    lends:  "#575757 > #77DB93, #BD70CC > #765F5C",
   },
   NOSEPASS: {
     blue:  "#31314A > #4A3908, #41529C > #836A29, #627BBD > #C59C52, #8BA4E6 > #F6D55A, #84B6DC > #F6D55A, #ACBDF6 > #FFEE9C",
@@ -2626,7 +2634,7 @@ SHINY_ZONES = {
     grey:  "#29394A > #106200, #5A6A83 > #399400, #7394A4 > #5AC500, #94B4C5 > #8BF641",
     red:   "#EE3931 > #EE3931",
     black: "#101010 > #101010",
-    lends: "#8BAC31 > #94C531, #94B4C5 > #8BF641",
+    lends: "#8BAC31 > #94C531, #7394A4 > #5AC500",
   },
   OMANYTE: {
     brown: "#625231 > #6A5229, #9C836A > #A48362, #C5AC73 > #CDA46A, #E6DE83 > #EECD7B, #FFEEC5 > #FFE6BD",
@@ -2654,7 +2662,7 @@ SHINY_ZONES = {
     light_grey: "#637469 > #637469, #B9B9B9 > #B9B9B9, #FCFCFC > #FCFCFC",
     purple:     "#5E34D8 > #5E34D8",
     black:      "#101010 > #101010",
-    lends:      "#D23131 > #524949, #524949 > #D23131",
+    lends:      "#F14B50 > #736767, #524949 > #D23131",
   },
   ORICORIO_2: {
     dark_yellow:  "#815514 > #637469, #D2A817 > #B9B9B9, #FEE430 > #F8F8F8",
@@ -2662,7 +2670,7 @@ SHINY_ZONES = {
     grey:         "#637469 > #815514, #B9B9B9 > #D2A817, #F8F8F8 > #FEE430",
     pink:         "#733F48 > #733F48, #BF6978 > #BF6978, #FFA6B5 > #FFA6B5",
     black:        "#101010 > #101010",
-    lends:        "#D2A817 > #B9B9B9, #FFF793 > #FFF793",
+    lends:        "#FEE430 > #F8F8F8, #FFF793 > #FFF793",
   },
   ORICORIO_3: {
     cream:      "#9F6B66 > #9E3648, #DDAF86 > #DF5A7C, #FEECC7 > #FC989E",
@@ -2684,7 +2692,7 @@ SHINY_ZONES = {
     dark_grey:  "#393939 > #4A3939, #5A5A5A > #5A5A5A, #73737B > #6A5A62, #8B8B94 > #8B8B94, #9C9CA4 > #B4B4BD, #BDCDDE > #B4ACDE, #DEE6EE > #DEDEFF, #EEE6FF > #FFDEEE, #F6EEFF > #F6EEFF, #FFFFFF > #FFFFFF",
     red:        "#F65241 > #F65241",
     black:      "#101010 > #101010",
-    lends:      "#EEE6FF > #FFDEEE, #A49CB4 > #CD6A73",
+    lends:      "#CDB4D5 > #DEA4A4, #EEE6FF > #FFDEEE",
   },
   PALOSSAND: {
     brown: "#4D3013 > #242426, #734B22 > #3D3D40, #A6703A > #5C5C66, #F2AA61 > #8A8A99, #F2CED7 > #F2CED7",
@@ -2707,14 +2715,14 @@ SHINY_ZONES = {
     yellow:    "#D5CD31 > #D5CD31, #FFD552 > #FFD552",
     white:     "#9C8BA4 > #9C8BA4, #D5D5D5 > #D5D5D5, #FFF6FF > #FFF6FF",
     black:     "#101010 > #101010",
-    lends:     "#DE6A31 > #DEA431, #B44139 > #AC6A41, #FF8352 > #FFC552",
+    lends:     "#EE3131 > #EE8B31, #B44139 > #AC6A41",
   },
   PAWNIARD: {
     grey:   "#292929 > #292929, #292931 > #292931, #414152 > #414152, #52525A > #52525A, #626262 > #626262, #9C949C > #9C949C, #FFFFFF > #FFFFFF",
     red:    "#620000 > #001062, #8B2018 > #10208B, #BD4141 > #4152BD",
     orange: "#8B5A39 > #8B7339, #E68B41 > #E6CD41",
     black:  "#000000 > #000000",
-    lends:  "#8B2018 > #10208B, #9C949C > #9C949C",
+    lends:  "#BD4141 > #4152BD, #9C949C > #9C949C",
   },
   PELIPPER: {
     yellow:     "#8B4131 > #8B4A39, #C57B31 > #D58B18, #F6B431 > #F6BD41, #FFDE4A > #FFDE83, #FFFFAC > #FFF6C5",
@@ -2757,7 +2765,7 @@ SHINY_ZONES = {
     red:   "#8B3920 > #C56200, #D53118 > #F6A400, #EE6241 > #FFD500",
     white: "#C5B4C5 > #C5B4C5, #FFFFFF > #FFFFFF",
     black: "#101010 > #101010",
-    lends: "#FFE68B > #FFFF7B, #D53118 > #F6A400",
+    lends: "#E6B462 > #FFD552, #D53118 > #F6A400",
   },
   PIDGEOTTO: {
     yellow: "#412920 > #526210, #835231 > #738331, #AC7B5A > #949C52, #FFAC73 > #FFFFAC, #E6BD5A > #DEDE94, #FFE68B > #F6FFAC",
@@ -2824,7 +2832,7 @@ SHINY_ZONES = {
     blue:   "#73A4FF > #BDCDFF",
     pink:   "#FF94C5 > #FF94C5",
     black:  "#101010 > #101010",
-    lends:  "#6AA410 > #6A94D5, #D5B462 > #E68BE6",
+    lends:  "#8BCD18 > #73C5FF, #D5B462 > #E68BE6",
   },
   POLIWAG: {
     blue:  "#183973 > #204AA4, #395A83 > #5273D5, #3973AC > #6294EE, #5283C5 > #73ACFF, #8BA4E6 > #A4D5F6, #ACB4DE > #A4D5F6",
@@ -2850,7 +2858,7 @@ SHINY_ZONES = {
     cream:  "#733131 > #835241, #8B5231 > #B48373, #8C5234 > #9C6A4A, #C59C6A > #CDAC7B, #E6CD8B > #EEDE9C, #FFEECD > #FFFFDE",
     blue:   "#414A83 > #414A52, #737BA4 > #737B83, #C5C5D5 > #C5C5C5, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#FF9C18 > #73ACF6, #FFEECD > #FFFFDE",
+    lends:  "#E6CD8B > #EEDE9C, #E65A29 > #4A94EE",
   },
   POOCHYENA: {
     dark_grey:  "#414141 > #522000, #5A5A62 > #7B4A18, #626262 > #AC7B31, #837B8B > #AC7B31, #A4A4A4 > #CD9C62, #C5C5C5 > #EED57B",
@@ -2873,7 +2881,7 @@ SHINY_ZONES = {
     blue:  "#313962 > #A46A83, #296283 > #A46A83, #31739C > #C594B4, #4A9CD5 > #DEB4D5, #88D0F8 > #FFF6FF, #8BD5FF > #FFD5F6",
     white: "#6A6A7B > #6A6A7B, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     black: "#101010 > #101010",
-    lends: "#EE5A62 > #6294FF, #8BD5FF > #FFD5F6",
+    lends: "#EE5A62 > #6294FF, #31739C > #C594B4",
   },
   PORYGONZ: {
     blue:   "#313962 > #945A73, #31739C > #B47B94, #4A9CD5 > #E6C5D5, #8BD5FF > #FFCDE6, #FFFFFF > #FFFFFF",
@@ -2891,10 +2899,11 @@ SHINY_ZONES = {
     lends:  "#E6BD9C > #DE9C6A, #9C6A6A > #837B20",
   },
   PRINPLUP: {
-    blue:   "#20416A > #105A73, #205A94 > #207B94, #397BB4 > #20737B, #629CF6 > #62BDAC, #83B4FF > #8BD5CD, #9CCDFF > #B4F6EE, #BDCDDE > #BDCDDE, #DEEEFF > #DEEEFF, #FFFFFF > #FFFFFF",
-    yellow: "#7B5241 > #737339, #BD8B6A > #949441, #EECD62 > #E6DE5A, #FFE683 > #FFF683",
-    black:  "#101010 > #101010",
-    lends:  "#629CF6 > #62BDAC, #EECD62 > #E6DE5A",
+    blue:      "#397BB4 > #20737B, #629CF6 > #62BDAC, #83B4FF > #8BD5CD, #9CCDFF > #B4F6EE, #BDCDDE > #BDCDDE, #DEEEFF > #DEEEFF, #FFFFFF > #FFFFFF",
+    dark_blue: "#20416A > #105A73, #205A94 > #207B94",
+    yellow:    "#7B5241 > #737339, #BD8B6A > #949441, #EECD62 > #E6DE5A, #FFE683 > #FFF683",
+    black:     "#101010 > #101010",
+    lends:     "#629CF6 > #62BDAC, #205A94 > #207B94, #EECD62 > #E6DE5A",
   },
   PROBOPASS: {
     red:   "#5A2920 > #5A2920, #7B3129 > #7B3129, #BD3152 > #BD2952, #E65A62 > #E64A5A, #EE7B8B > #EE7B8B",
@@ -2921,7 +2930,7 @@ SHINY_ZONES = {
     grey:   "#ACACAC > #ACACAC, #FFFFFF > #FFFFFF",
     orange: "#B44100 > #B44100",
     black:  "#101010 > #101010",
-    lends:  "#8BC5EE > #BD94F6",
+    lends:  "#739CC5 > #A46AD5",
   },
   PYUKUMUKU: {
     dark_grey:  "#262626 > #268044, #404040 > #36B35F, #737373 > #7EE5A1",
@@ -2970,9 +2979,9 @@ SHINY_ZONES = {
   RAIKOU: {
     yellow: "#8B6210 > #8B4A08, #D59C29 > #D57B10, #FFCD41 > #FFA439, #FFEE94 > #FFCD8B",
     purple: "#4A2941 > #839C08, #52296A > #837B08, #836AA4 > #C5A439, #AC628B > #EEEE5A, #BD8BC5 > #E6CD5A",
-    grey:   "#393939 > #393939, #6A6A6A > #6A6A6A, #A4A4A4 > #A4A4A4, #9CD5FF > #CDCDD5, #A4DEEE > #ACCDD5, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
+    grey:   "#6A6A6A > #6A6A6A, #A4A4A4 > #A4A4A4, #9CD5FF > #CDCDD5, #A4DEEE > #ACCDD5, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     red:    "#C50000 > #C50000",
-    black:  "#101010 > #101010",
+    black:  "#101010 > #101010, #393939 > #393939",
     lends:  "#FFCD41 > #FFA439, #836AA4 > #C5A439, #A4A4A4 > #A4A4A4",
   },
   RALTS: {
@@ -3193,7 +3202,7 @@ SHINY_ZONES = {
     grey:   "#39394A > #006A18, #73738B > #4AB46A, #9494A4 > #4AB46A, #B4B4CD > #C5D5C5, #BDBDDE > #9CFFAC, #FFFFFF > #FFFFFF",
     yellow: "#9C6A20 > #BD8B29, #DEC510 > #FFD510",
     black:  "#101010 > #101010",
-    lends:  "#D53939 > #CDE631, #9494A4 > #4AB46A",
+    lends:  "#A42929 > #94A420, #9494A4 > #4AB46A",
   },
   SCOLIPEDE: {
     dark_red:  "#4A0000 > #4A0000, #621010 > #621010, #9C1041 > #9C0000, #C5185A > #CD2900",
@@ -3258,7 +3267,7 @@ SHINY_ZONES = {
     yellow: "#6A5A10 > #6A5A10, #B49441 > #B49441, #DEC573 > #D5BD6A, #F6E6BD > #F6E6BD",
     orange: "#8B3120 > #8B3120, #D5735A > #D5735A, #FFACAC > #FFACAC",
     black:  "#101010 > #101010",
-    lends:  "#D5CDEE > #D5D5CD",
+    lends:  "#D5CDEE > #D5D5CD, #F6E6BD > #F6E6BD",
   },
   SENTRET: {
     light_brown: "#8B5A41 > #C59C6A, #A4734A > #DEBD83, #BD8352 > #DEBD83, #BD835A > #FFD583, #CDA483 > #F6EEAC, #CDCDC5 > #E6D5AC, #FFF6BD > #FFFFFF, #FFFFFF > #FFFFFF",
@@ -3289,7 +3298,7 @@ SHINY_ZONES = {
     grey:   "#5A5241 > #623931, #736A5A > #8B624A, #837362 > #B4836A, #94837B > #B4836A, #AC9C8B > #DEA48B, #BDB4AC > #F6C58B",
     purple: "#7B7B7B > #947B94, #8394AC > #947B94, #A4A4CD > #CDB4CD, #BCBEBC > #CDB4CD, #D5D5E6 > #F6DEF6, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#DEB473 > #F6E6A4, #A4A4CD > #CDB4CD, #736A5A > #8B624A",
+    lends:  "#B4945A > #EEBD83, #94837B > #B4836A, #D5D5E6 > #F6DEF6",
   },
   SHELGON: {
     light_grey: "#4A4139 > #4A4139, #525A52 > #625A4A, #7B7B73 > #7B7B62, #ACACB4 > #8BC58B, #D5D5D5 > #B4D5B4, #EEE662 > #C5C500, #EEEED5 > #D5F6CD, #FFFFCD > #F6F600",
@@ -3303,7 +3312,7 @@ SHINY_ZONES = {
     orange: "#7B1031 > #7B2010, #7B2010 > #7B2010, #CD4A20 > #CD4A20, #C5626A > #CD4A20, #FF7B41 > #FF7B41, #EEACB4 > #FF7B41",
     white:  "#6A6A6A > #6A6A6A, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#9C8BC5 > #DE7B00",
+    lends:  "#9C8BC5 > #DE7B00, #CD4A20 > #CD4A20",
   },
   SHELLOS_E: {
     dark_blue:  "#52527B > #626A7B, #626294 > #737B94, #6A7BAC > #7B94AC, #BDCDEE > #C5DEEE, #FFFFFF > #FFFFFF",
@@ -3327,7 +3336,7 @@ SHINY_ZONES = {
     dark_grey:  "#2C2A34 > #312973, #41394A > #31296A",
     white:      "#4A3939 > #4A3939, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     black:      "#101010 > #101010",
-    lends:      "#C59C5A > #BDC531, #62626A > #395A8B, #41394A > #31296A",
+    lends:      "#62626A > #395A8B, #C59C5A > #BDC531, #41394A > #31296A",
   },
   SHIFTRY: {
     blue:  "#737B83 > #B46A39, #BDB4CD > #CDBD62, #E6DEFF > #EEDE9C, #FFFFFF > #FFFFEE",
@@ -3413,7 +3422,7 @@ SHINY_ZONES = {
     red:   "#7B3952 > #9C1020, #BD5A6A > #E64A4A, #E68B94 > #FF737B",
     white: "#7C7C7C > #7C7C7C, #9C9C9C > #9C9C9C, #CDCDCD > #CDCDCD, #FFFFFF > #FFFFFF",
     black: "#000000 > #000000",
-    lends: "#DECDBD > #EEA4F6, #E68B94 > #FF737B",
+    lends: "#B49C7B > #A45AAC, #CDCDCD > #CDCDCD",
   },
   SLIGGOO: {
     grey:        "#4D454D > #59593A, #807380 > #8C8C62, #BFACBF > #CCCC85, #F2DAF2 > #FFFFA6",
@@ -3421,7 +3430,7 @@ SHINY_ZONES = {
     light_green: "#647543 > #645E86, #98BD51 > #827AB5, #D2E79E > #BAB7DF",
     dark_green:  "#307922 > #3D375B, #46B030 > #7262C3",
     black:       "#101010 > #101010",
-    lends:       "#BFACBF > #CCCC85, #B8A1E5 > #FFB399",
+    lends:       "#BFACBF > #CCCC85, #8F7DB3 > #CC8F7A",
   },
   SLOWBRO: {
     pink:  "#7B3131 > #6A41AC, #E66A7B > #836ABD, #FF9494 > #AC94FF, #FFBDAC > #CDBDFF",
@@ -3444,7 +3453,7 @@ SHINY_ZONES = {
     orange: "#8B5A18 > #8B6A10, #DEA462 > #DEB45A, #EEC58B > #EED583, #FFE6B4 > #FFF6B4",
     white:  "#6A6262 > #6A6262, #D5CDCD > #D5CDCD, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#DE627B > #C58BA4",
+    lends:  "#DE627B > #C58BA4, #EEC58B > #EED583",
   },
   SLUGMA: {
     red:   "#7B1800 > #52524A, #CD3918 > #83837B, #F66231 > #B4B4AC, #FF9C31 > #DEDED5, #F6A400 > #F6A400, #FFD573 > #FFD573, #FFFFFF > #FFFFFF",
@@ -3456,7 +3465,7 @@ SHINY_ZONES = {
     white: "#CCADAD > #BF9973, #FFF2F2 > #FFD9B2, #F8F8F8 > #F8F8F8",
     red:   "#661A2D > #590D20, #A62949 > #991737, #E53964 > #D9214F, #FF8CA9 > #FF7396",
     black: "#101010 > #101010",
-    lends: "#FFCCD9 > #B36B47, #F8F8F8 > #F8F8F8, #E53964 > #D9214F",
+    lends: "#FFCCD9 > #B36B47, #FFF2F2 > #FFD9B2, #E53964 > #D9214F",
   },
   SMEARGLE: {
     brown:  "#4A3910 > #523110, #6A5A31 > #735231, #8B8352 > #9C835A, #ACAC8B > #E6C562, #DEDEBD > #FFF6A4",
@@ -3473,7 +3482,7 @@ SHINY_ZONES = {
     cream:  "#8B834A > #9C945A, #DEC583 > #F6DE9C, #FFC5A4 > #FFD5B4, #F6E6AC > #FFFFD5",
     white:  "#B4B4B4 > #B4B4B4, #D5D5D5 > #D5D5D5, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#BDAC29 > #DEC54A, #FF94A4 > #FFBDBD, #DEC583 > #F6DE9C",
+    lends:  "#DECD31 > #FFFF62, #DE4A7B > #F67394, #DEC583 > #F6DE9C",
   },
   SNEASEL: {
     teal:  "#20315A > #9C184A, #2C4A6C > #9C184A, #316273 > #CD529C, #3C6A9C > #CD529C, #41839C > #E67BA4, #3994AC > #EE9CC5, #8BC5CD > #FFC5EE",
@@ -3481,14 +3490,14 @@ SHINY_ZONES = {
     grey:  "#4A4A4A > #5A5A5A, #BDBDC5 > #BDBDC5, #F6F6FF > #F6F6FF",
     brown: "#A47B39 > #73ACEE, #DECD73 > #C5F6FF",
     black: "#000000 > #000000, #040204 > #000000",
-    lends: "#3994AC > #EE9CC5, #C52973 > #DEAC5A, #BDBDC5 > #BDBDC5",
+    lends: "#316273 > #CD529C, #C52973 > #DEAC5A, #BDBDC5 > #BDBDC5",
   },
   SNORLAX: {
     teal:  "#103941 > #08317B, #315A7B > #204AA4, #528BAC > #317BC5, #73A4BD > #418BCD",
     cream: "#624120 > #624A18, #735A20 > #736210, #A47352 > #A47B4A, #C59C5A > #C5A452, #E6C5AC > #E6CD9C, #F6D5BD > #EEDEA4, #F6E6BD > #F6E6AC",
     white: "#737373 > #737373, #CDCDCD > #CDCDCD, #FFFFFF > #FFFFFF",
     black: "#000000 > #000000",
-    lends: "#528BAC > #317BC5, #F6E6BD > #F6E6AC",
+    lends: "#F6E6BD > #F6E6AC, #315A7B > #204AA4",
   },
   SNORUNT: {
     yellow: "#94624A > #107B8B, #CD8B5A > #4AB4C5, #EEC56A > #83E6FF, #FFEEA4 > #ACF6FF",
@@ -3503,7 +3512,7 @@ SHINY_ZONES = {
     grey:   "#4A5A5A > #9C2952, #738383 > #CD5A8B, #448AAC > #DE6AAC, #73ACE6 > #EE9CCD, #B4DEF6 > #EEBDE6",
     orange: "#5A3108 > #6A0031, #444254 > #6A0031, #BD6A08 > #A42929, #FFB452 > #FF8329",
     black:  "#101010 > #101010",
-    lends:  "#FFACB4 > #C5C5E6, #738383 > #CD5A8B",
+    lends:  "#EE6A7B > #9494B4, #73ACE6 > #EE9CCD",
   },
   SOLOSIS: {
     dark_green:  "#316241 > #31627B, #418B5A > #20838B, #5AB47B > #5AB4AC, #94E6AC > #8BDEFF",
@@ -3525,7 +3534,7 @@ SHINY_ZONES = {
     red:    "#7B2929 > #BD6A00, #AC414A > #EEA400, #EE524A > #FFD500",
     grey:   "#4A4139 > #625A4A, #62524A > #625A4A, #8B7B62 > #8B8362, #C5B49C > #C5BD9C, #E6D5B4 > #E6DEB4, #FFD5CD > #FFFFC5, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000, #040204 > #000000",
-    lends:  "#9C5218 > #94A418, #8B7B62 > #8B8362, #AC414A > #EEA400",
+    lends:  "#C56A20 > #BDAC20, #AC414A > #EEA400, #8B7B62 > #8B8362",
   },
   SPHEAL: {
     blue:  "#394A7B > #73317B, #4A6ABD > #B462AC, #6A8BDE > #CD83DE, #7C9EE4 > #CD83DE, #94ACF6 > #EEACF6, #ACC5FF > #FFCDFF",
@@ -3594,7 +3603,7 @@ SHINY_ZONES = {
     red:   "#D55241 > #D55241",
     pink:  "#FF00FF > #FF00FF",
     black: "#101010 > #101010",
-    lends: "#BDCDC5 > #EEE67B",
+    lends: "#7B94A4 > #CDB462",
   },
   STUFFUL: {
     pink:  "#993D4C > #A2570D, #D97787 > #CC9629, #FFA6B5 > #FFC44C",
@@ -3637,7 +3646,7 @@ SHINY_ZONES = {
     green:  "#206210 > #416210, #52A439 > #83A439, #73D529 > #ACD529, #A4F639 > #D5F639",
     white:  "#73738B > #73738B, #5A8383 > #73738B, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#FFFF00 > #FFDE00, #A4F639 > #D5F639",
+    lends:  "#D5CD31 > #E6BD31, #52A439 > #83A439",
   },
   SURSKIT: {
     blue:   "#20528B > #31416A, #24528C > #182952, #3994BD > #31416A, #31A4D5 > #52628B, #83C5E6 > #7383AC, #FFFFFF > #FFFFFF",
@@ -3688,7 +3697,7 @@ SHINY_ZONES = {
     pink:  "#805963 > #4D2E1F, #CC99A6 > #804D33, #DEB7C9 > #9B5532, #F3B3C3 > #9F5835, #FFCCD9 > #B36B47",
     red:   "#A62949 > #991737, #AA4E65 > #AD2E47, #E53964 > #D9214F, #D76D88 > #EB385D, #E88EA4 > #FF5775",
     black: "#101010 > #101010",
-    lends: "#F8F8F8 > #F8F8F8, #FFCCD9 > #B36B47",
+    lends: "#FFF2F2 > #FFD9B2, #FFCCD9 > #B36B47",
   },
   SWOOBAT: {
     dark_grey:  "#313131 > #4A2000, #4A4A52 > #623110, #52526A > #9C4100, #415AA4 > #C56A08, #317B94 > #EE9410, #18A4CD > #FFC531",
@@ -3703,7 +3712,7 @@ SHINY_ZONES = {
     blue:       "#235A99 > #99215B, #528FCC > #CC5191, #64C8F3 > #F364C6",
     pink:       "#F18A78 > #F18A78",
     black:      "#101010 > #101010",
-    lends:      "#FA8CAA > #76DBF1, #D9C3C3 > #C4C4D9, #528FCC > #CC5191",
+    lends:      "#FFF5F5 > #F5F5FF, #D85A7A > #44A6BE, #528FCC > #CC5191",
   },
   TAILLOW: {
     blue:  "#202952 > #084A41, #314A7B > #087352, #395AA4 > #299C62, #5262AC > #4ABD73, #5A6A9C > #299C62, #738BB4 > #7BE6C5",
@@ -3740,7 +3749,7 @@ SHINY_ZONES = {
     brown:  "#4A3929 > #005A00, #624A31 > #319C00, #8B6A52 > #62CD31, #AC8B73 > #A4FF6A",
     grey:   "#39394A > #39394A, #6A6A83 > #6A6A83, #9C9CAC > #9C9CAC, #CDCDDE > #CDCDDE, #FFFFFF > #FFFFFF",
     black:  "#000000 > #000000",
-    lends:  "#DEA44A > #E6EE4A, #8B6A52 > #62CD31, #6A6A83 > #6A6A83",
+    lends:  "#B48331 > #CDBD29, #624A31 > #319C00, #6A6A83 > #6A6A83",
   },
   TEDDIURSA: {
     orange: "#6A4118 > #398339, #B46220 > #62AC6A, #DE7331 > #8BD573, #FF8339 > #A4EE83, #EEAC52 > #FFE66A, #DECD9C > #D5F694, #FFE6A4 > #FFFFB4",
@@ -3767,7 +3776,7 @@ SHINY_ZONES = {
     dark_blue:  "#525AAC > #BD1808, #4183EE > #DE4139, #94B4FF > #E68362",
     red:        "#733129 > #1062BD, #CD4A31 > #2994E6, #BD8383 > #73B4D5",
     black:      "#101010 > #101010",
-    lends:      "#EEEEFF > #FFFFFF",
+    lends:      "#BDC5DE > #D5D59C",
   },
   TOGEPI: {
     brown:     "#734A4A > #7B4A4A, #94735A > #9C6A5A, #CD9C73 > #CD8B6A, #F6D5A4 > #F6BD94, #F6EEC5 > #F6D5C5",
@@ -3796,7 +3805,7 @@ SHINY_ZONES = {
     orange: "#5A3139 > #5A3139, #6A2929 > #C58308, #AC5239 > #AC6A00, #CD624A > #DE9C29, #EE8341 > #FFE65A, #FFAC6A > #FFFF8B",
     red:    "#FF2020 > #FF3900",
     black:  "#000000 > #101010, #101010 > #101010",
-    lends:  "#CD624A > #DE9C29, #EEDED5 > #F6E6DE",
+    lends:  "#BDACA4 > #BDACA4, #CD624A > #DE9C29",
   },
   TORTERRA: {
     green: "#395A29 > #316241, #186218 > #316220, #318B39 > #628B4A, #41AC41 > #8BBD73",
@@ -3826,7 +3835,7 @@ SHINY_ZONES = {
     orange:     "#734141 > #184A39, #C55A4A > #5A7B6A, #EE7341 > #7BAC9C, #EE9C4A > #7BAC9C, #FF947B > #A4D5BD",
     dark_grey:  "#202020 > #202020, #414131 > #414131, #FFFFFF > #FFFFFF",
     light_grey: "#838383 > #399418, #A4ACA4 > #5AB439, #CDCDC5 > #83DE62",
-    lends:      "#C55A4A > #5A7B6A",
+    lends:      "#EE7341 > #7BAC9C, #202020 > #202020",
   },
   TREECKO: {
     light_green: "#418376 > #3E9972, #739C62 > #5AB48B, #5AB46A > #6AC39A, #94B439 > #5AB48B, #ACDE6A > #8BDEBD, #CDF68B > #B4E6EE, #FFFFFF > #FFFFFF",
@@ -3838,11 +3847,11 @@ SHINY_ZONES = {
     lends:       "#ACDE6A > #8BDEBD, #5A9C5A > #FF6A5A, #527339 > #526283",
   },
   TREVENANT: {
-    brown: "#2D241B > #595959, #262626 > #262626, #4D361F > #595959, #503D29 > #808080, #73502E > #808080, #735738 > #A6A6A6, #996B3D > #A6A6A6, #A37A4C > #D9D9D9, #CC8F52 > #D9D9D9, #FFA6A6 > #D2A6FF",
+    brown: "#2D241B > #595959, #4D361F > #595959, #503D29 > #808080, #73502E > #808080, #735738 > #A6A6A6, #996B3D > #A6A6A6, #A37A4C > #D9D9D9, #CC8F52 > #D9D9D9, #FFA6A6 > #D2A6FF",
     green: "#004321 > #802626, #007541 > #B33636, #1EA762 > #E54545",
     red:   "#FF4C4C > #A64CFF",
-    black: "#101010 > #101010",
-    lends: "#735738 > #A6A6A6, #007541 > #B33636",
+    black: "#101010 > #101010, #262626 > #262626, #393636 > #393636",
+    lends: "#735738 > #A6A6A6, #007541 > #B33636, #262626 > #262626",
   },
   TROPIUS: {
     green: "#206220 > #417B00, #398B4A > #7BAC00, #52AC52 > #9CD510, #6AC56A > #B4F600",
@@ -3960,7 +3969,7 @@ SHINY_ZONES = {
     grey:   "#625239 > #624A39, #A4837B > #A47B7B, #C5AC8B > #C5A48B, #E6D5AC > #E6CDAC",
     white:  "#ACC5C5 > #B4BDC5, #E6E6E6 > #E6DEE6, #FFFFFF > #FFFFFF",
     black:  "#101010 > #101010",
-    lends:  "#EEC5FF > #9CBDFF",
+    lends:  "#D5ACDE > #83A4E6, #A4837B > #A47B7B",
   },
   VENONAT: {
     purple: "#312952 > #31295A, #624A7B > #624A83, #8B6AA4 > #8B6AAC, #A48BBD > #A48BC5, #FFACB4 > #ACE6FF",
@@ -3997,7 +4006,7 @@ SHINY_ZONES = {
     red:   "#733131 > #7B3908, #9C414A > #C54A18, #D53931 > #DE5210, #CD6294 > #EE7B5A, #FF4A5A > #FF8B20",
     brown: "#524120 > #524A20, #735239 > #735A29, #8B6A4A > #8B7341, #A48362 > #AC8B62",
     black: "#101010 > #101010",
-    lends: "#FFFFFF > #FFFFEE",
+    lends: "#D5D5D5 > #EED583, #9C414A > #C54A18",
   },
   VILEPLUME: {
     red:    "#731810 > #834110, #9C3941 > #C57339, #DE4A5A > #EE8B31, #FF6262 > #FFAC62, #F67373 > #FFB441, #F68B8B > #FFBD62, #F6ACB4 > #F6D5B4, #FFCDD5 > #FFEED5",
@@ -4068,7 +4077,7 @@ SHINY_ZONES = {
     grey:   "#6A627B > #6A627B, #C5BDCD > #C5BDCD, #FFFFFF > #FFFFFF",
     yellow: "#C58B08 > #B48B29, #FFD541 > #EECD62",
     black:  "#101010 > #101010",
-    lends:  "#C52973 > #DEAC5A, #6A6AAC > #E67BA4",
+    lends:  "#6A6AAC > #E67BA4, #C52973 > #DEAC5A",
   },
   WEEDLE: {
     orange: "#6A3908 > #BD6A00, #945A08 > #DE8B10, #CD7310 > #FFB400, #EEAC41 > #FFEE00, #FFE67B > #FFFFAC",
@@ -4101,12 +4110,12 @@ SHINY_ZONES = {
     lends:  "#E6DECD > #FFF6EE",
   },
   WHIRLIPEDE: {
-    grey:   "#292929 > #292929, #313139 > #202029, #414152 > #31314A, #5A4A62 > #41394A, #73627B > #4A395A, #83739C > #625283, #AC94C5 > #836AA4",
+    grey:   "#414152 > #31314A, #5A4A62 > #41394A, #73627B > #4A395A, #83739C > #625283, #AC94C5 > #836AA4",
     red:    "#A40052 > #298B5A, #C5185A > #31C57B",
     pink:   "#943973 > #4A7373, #BD5294 > #5A9C8B",
     yellow: "#E6AC10 > #D5315A, #FFFF00 > #FF8BBD",
-    black:  "#000000 > #000000",
-    lends:  "#83739C > #625283, #C5185A > #31C57B",
+    black:  "#000000 > #000000, #292929 > #292929, #313139 > #202029",
+    lends:  "#83739C > #625283, #313139 > #202029",
   },
   WHISCASH: {
     dark_blue:  "#394A9C > #39415A, #4A5A9C > #39425A, #4162B4 > #4A627B, #5A73B4 > #5A6373, #627BCD > #7B7B8B, #628BBD > #7B7B8C, #7BB4E6 > #949CA4, #FFFFFF > #FFFFFF",
@@ -4121,7 +4130,7 @@ SHINY_ZONES = {
     yellow: "#A47318 > #186220, #D59C00 > #529C5A, #FFAC41 > #62D562, #FFCD41 > #62D562, #FFE68B > #ACF68B",
     red:    "#CD4173 > #CD4173",
     black:  "#000000 > #000000",
-    lends:  "#D583CD > #E673B4, #FFCD41 > #62D562",
+    lends:  "#EEACE6 > #F6ACE6, #FFCD41 > #62D562",
   },
   WIGGLYTUFF: {
     pink:  "#8B4141 > #833983, #CD6A62 > #A46AAC, #F67B94 > #D594CD, #FFACBD > #EEB4F6",
@@ -4137,7 +4146,7 @@ SHINY_ZONES = {
     grey:   "#3F5252 > #60736F, #5C7877 > #829794, #867B73 > #867B73, #8A9F9E > #AAB9B6, #BED3CF > #E7EBEA, #F7F7F7 > #F7F7F7",
     yellow: "#EDE650 > #EDE650",
     black:  "#080808 > #080808",
-    lends:  "#A65E97 > #E84038, #8A9F9E > #AAB9B6",
+    lends:  "#A65E97 > #E84038, #BED3CF > #E7EBEA",
   },
   WINGULL: {
     purple: "#313131 > #313131, #414141 > #414141, #525252 > #525252, #949494 > #949494, #D5CDE6 > #E6D5FF, #D4CEE4 > #CDACDE, #FFFFFF > #FFFFFF",
@@ -4159,14 +4168,14 @@ SHINY_ZONES = {
     pink:  "#8B4A52 > #8B4A52, #C56A7B > #C56A7B, #F6ACB4 > #F6ACB4",
     red:   "#831839 > #831839, #CD2941 > #CD2941",
     black: "#101010 > #101010, #181820 > #181820",
-    lends: "#73ACC5 > #A4D573, #292931 > #293141",
+    lends: "#6A94AC > #7BBD39, #414A5A > #4A5283",
   },
   WOOPER: {
     blue:   "#142A74 > #83314A, #104A83 > #B46273, #397BC5 > #D59CA4, #529CE6 > #E6B4BD, #73BDFF > #F6CDD5, #FFFFFF > #FFFFFF",
     purple: "#62396A > #942908, #D55AD5 > #EE7352, #EE73E6 > #FFA47B",
     red:    "#B44141 > #B44141, #FF6A73 > #FF6A73",
     black:  "#101010 > #101010",
-    lends:  "#529CE6 > #E6B4BD, #62396A > #942908",
+    lends:  "#397BC5 > #D59CA4, #D55AD5 > #EE7352",
   },
   WURMPLE: {
     red:         "#832929 > #7B396A, #D52952 > #A4528B, #CD525A > #A4528B, #E6315A > #CD6AD5, #F6626A > #EEA4EE, #F67B62 > #CD6AD5, #F6A48B > #EEA4EE",
@@ -4225,7 +4234,7 @@ SHINY_ZONES = {
     light_brown: "#7B6A18 > #7B6A18, #9C8B31 > #9C8B31",
     white:       "#6A6A6A > #6A6A6A, #DEDEDE > #DEDEDE, #FFFFFF > #FFFFFF",
     black:       "#000000 > #000000, #101010 > #000000, #393939 > #393939",
-    lends:       "#FFD541 > #FFC500, #F69418 > #F66218",
+    lends:       "#D5AC08 > #D59400, #C56A18 > #C53918",
   },
   ZEKROM: {
     grey:  "#202029 > #313939, #313139 > #395A62, #52525A > #397383, #DECDCD > #DECDCD",
@@ -4247,7 +4256,7 @@ SHINY_ZONES = {
     dark_red:   "#4A1029 > #292941, #CD4A5A > #B49CDE",
     teal:       "#318383 > #A46210, #18B4B4 > #E6CD20",
     black:      "#101010 > #101010",
-    lends:      "#7B2941 > #41299C, #4A4A52 > #4A4A52",
+    lends:      "#4A4A52 > #4A4A52, #7B2941 > #41299C",
   },
   ZORUA: {
     grey:  "#202031 > #202031, #313141 > #313141, #414152 > #4A3131, #5A5A73 > #624A4A, #FFFFFF > #FFFFFF",

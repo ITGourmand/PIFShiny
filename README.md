@@ -28,8 +28,9 @@ CHARIZARD: {
 - `lends`: some fusions hardly show one of their halves. When this half is shiny, it lends the zones of these colors: the
   first one to the largest part of the sprite, the second one to the next. The color goes to the middle of the part, and
   the other colors of its zone go to its shadows and its lights. A black part refuses a light color and a light part
-  refuses a black one: the color goes to the next part. The best choice is the middle color of each large zone, from the
-  largest zone to the smallest.
+  refuses a black one: the color goes to the next part. The best choice is the main color of each large zone, from the
+  largest zone to the smallest: the bright color of a vivid zone, not its shadow. When one zone makes most of the
+  Pokémon, a second color of this zone can come before the small zones.
 
 When both halves are shiny, a color that both of them change becomes the mix of its two shiny colors.
 
